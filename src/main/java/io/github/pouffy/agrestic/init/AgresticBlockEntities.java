@@ -1,10 +1,7 @@
 package io.github.pouffy.agrestic.init;
 
 import io.github.pouffy.agrestic.Agrestic;
-import io.github.pouffy.agrestic.client.renderer.CondenserRenderer;
-import io.github.pouffy.agrestic.client.renderer.CrushingTubRenderer;
-import io.github.pouffy.agrestic.client.renderer.EvaporatingBasinRenderer;
-import io.github.pouffy.agrestic.client.renderer.FluidBarrelRenderer;
+import io.github.pouffy.agrestic.client.renderer.*;
 import io.github.pouffy.agrestic.common.block.entity.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -27,6 +24,7 @@ public class AgresticBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrewingBarrelBlockEntity>> BREWING_BARREL = HELPER.register("brewing_barrel", () -> BlockEntityType.Builder.of(BrewingBarrelBlockEntity::new, AgresticBlocks.BREWING_BARREL.get()).build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CondenserBlockEntity>> BASIC_CONDENSER = HELPER.register("basic_condenser", () -> BlockEntityType.Builder.of(CondenserBlockEntity::new, AgresticBlocks.BASIC_CONDENSER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvancedCondenserBlockEntity>> ADVANCED_CONDENSER = HELPER.register("advanced_condenser", () -> BlockEntityType.Builder.of(AdvancedCondenserBlockEntity::new, AgresticBlocks.ADVANCED_CONDENSER.get()).build(null));
 
     public static void addBlockEntities(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.SIGN, AgresticBlocks.OLIVE.sign().get(), AgresticBlocks.OLIVE.wallSign().get(), AgresticBlocks.IRONWOOD.sign().get(), AgresticBlocks.IRONWOOD.wallSign().get());
@@ -42,6 +40,7 @@ public class AgresticBlockEntities {
         FluidBarrelBlockEntity.registerCapabilities(event);
         BrewingBarrelBlockEntity.registerCapabilities(event);
         CondenserBlockEntity.registerCapabilities(event);
+        AdvancedCondenserBlockEntity.registerCapabilities(event);
     }
 
     @EventBusSubscriber(Dist.CLIENT)
@@ -52,6 +51,7 @@ public class AgresticBlockEntities {
             event.registerBlockEntityRenderer(EVAPORATING_BASIN.get(), EvaporatingBasinRenderer::new);
             event.registerBlockEntityRenderer(FLUID_BARREL.get(), FluidBarrelRenderer::new);
             event.registerBlockEntityRenderer(BASIC_CONDENSER.get(), CondenserRenderer::new);
+            event.registerBlockEntityRenderer(ADVANCED_CONDENSER.get(), AdvancedCondenserRenderer::new);
         }
     }
 }

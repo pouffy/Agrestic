@@ -70,7 +70,9 @@ public class ModLanguageProvider extends KrystalLanguageProvider {
         add("block.agrestic.tank.drained", "Drained %s mb %s");
         add("block.agrestic.tank.filled", "Filled %s mb %s");
 
+        add("container.agrestic.brewing_barrel", "Brewing Barrel");
         add("container.agrestic.basic_condenser", "Basic Condenser");
+        add("container.agrestic.advanced_condenser", "Advanced Condenser");
 
         add("gui.agrestic.fluid.bucket", "%s buckets");
         add("gui.agrestic.fluid.bottle", "%s bottles");

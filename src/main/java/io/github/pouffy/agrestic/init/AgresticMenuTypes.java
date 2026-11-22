@@ -1,6 +1,7 @@
 package io.github.pouffy.agrestic.init;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.client.ui.AdvancedCondenserMenu;
 import io.github.pouffy.agrestic.client.ui.BrewingBarrelMenu;
 import io.github.pouffy.agrestic.client.ui.CondenserMenu;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,9 @@ public class AgresticMenuTypes {
 
     public static final Supplier<MenuType<CondenserMenu>> BASIC_CONDENSER = MENU_TYPES
             .register("basic_condenser", () -> IMenuTypeExtension.create(CondenserMenu::new));
+
+    public static final Supplier<MenuType<AdvancedCondenserMenu>> ADVANCED_CONDENSER = MENU_TYPES
+            .register("advanced_condenser", () -> IMenuTypeExtension.create(AdvancedCondenserMenu::new));
 
     public static void staticInit() {}
 }

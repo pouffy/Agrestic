@@ -51,6 +51,7 @@ public class CondenserScreen extends AbstractContainerScreen<CondenserMenu> impl
         RenderSystem.setShaderTexture(0, AgresticSprites.CONDENSER.location);
 
         AgresticSprites.BLANK_CONTAINER.blitWithInventory(guiGraphics, this.leftPos, this.topPos);
+
         AgresticSprites.ALCHEMY_ARROW_BASE.blit(guiGraphics, this.leftPos + 44, this.topPos + 29);
         AgresticSprites.LIT_BASE.blit(guiGraphics, this.leftPos + 66, this.topPos + 45);
 

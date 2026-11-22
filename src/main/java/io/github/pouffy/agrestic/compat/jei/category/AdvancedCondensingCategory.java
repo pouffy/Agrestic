@@ -98,8 +98,8 @@ public class AdvancedCondensingCategory extends AbstractRecipeCategory<RecipeHol
     public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<AdvancedCondensingRecipe> recipeHolder, IFocusGroup focuses) {
         AdvancedCondensingRecipe recipe = recipeHolder.value();
         if (recipe.getModifier().isPresent()) {
-            builder.addDrawableWidget(AgresticJEIConstants.asDrawable(AgresticSprites.ADV_ALCHEMY_ARROW_BASE_MOD)).setPosition(23, 15);
-            IDrawableStatic arrow1 = new DrawableResource(AgresticSprites.ADV_ALCHEMY_ARROW_MOD.location, 0, 0, AgresticSprites.ADV_ALCHEMY_ARROW_MOD.width, AgresticSprites.ADV_ALCHEMY_ARROW_MOD.height, 0, 0, 0, 0, AgresticSprites.ADV_ALCHEMY_ARROW_MOD.width, AgresticSprites.ADV_ALCHEMY_ARROW_MOD.height);
+            builder.addDrawableWidget(AgresticJEIConstants.asDrawable(AgresticSprites.ADV_ALCHEMY_ARROW_BASE_MOD_JEI)).setPosition(23, 15);
+            IDrawableStatic arrow1 = new DrawableResource(AgresticSprites.ADV_ALCHEMY_ARROW_MOD_JEI.location, 0, 0, AgresticSprites.ADV_ALCHEMY_ARROW_MOD_JEI.width, AgresticSprites.ADV_ALCHEMY_ARROW_MOD_JEI.height, 0, 0, 0, 0, AgresticSprites.ADV_ALCHEMY_ARROW_MOD_JEI.width, AgresticSprites.ADV_ALCHEMY_ARROW_MOD_JEI.height);
             IDrawableAnimated animatedFill1 = new DrawableAnimated(arrow1, recipe.getTime(), IDrawableAnimated.StartDirection.LEFT, false);
             builder.addDrawableWidget(animatedFill1).setPosition(23, 14);
         }

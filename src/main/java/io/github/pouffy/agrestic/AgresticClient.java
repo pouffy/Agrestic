@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.pouffy.agrestic.client.ClientTextHelper;
 import io.github.pouffy.agrestic.client.renderer.AgresticBoatRenderer;
 import io.github.pouffy.agrestic.client.renderer.FullmetalRenderLayer;
+import io.github.pouffy.agrestic.client.ui.AdvancedCondenserScreen;
 import io.github.pouffy.agrestic.client.ui.BrewingBarrelScreen;
 import io.github.pouffy.agrestic.client.ui.CondenserScreen;
 import io.github.pouffy.agrestic.common.entity.CustomBoat;
@@ -159,6 +160,7 @@ public class AgresticClient {
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
         event.register(AgresticMenuTypes.BREWING_BARREL.get(), BrewingBarrelScreen::new);
         event.register(AgresticMenuTypes.BASIC_CONDENSER.get(), CondenserScreen::new);
+        event.register(AgresticMenuTypes.ADVANCED_CONDENSER.get(), AdvancedCondenserScreen::new);
     }
 
 

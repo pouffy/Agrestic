@@ -1,9 +1,7 @@
 package io.github.pouffy.agrestic.common.recipe;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.pouffydev.krystal_core.foundation.dynamicpack.data.recipe.custom.farmersdelight.CookingPotRecipe;
 import io.github.pouffy.agrestic.init.AgresticRecipeTypes;
 import lombok.Getter;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +16,6 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
 

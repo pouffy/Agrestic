@@ -1,7 +1,6 @@
 package io.github.pouffy.agrestic.datagen.server.recipe.builder;
 
 import io.github.pouffy.agrestic.common.recipe.AdvancedCondensingRecipe;
-import io.github.pouffy.agrestic.common.recipe.BasicCondensingRecipe;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
@@ -25,7 +24,7 @@ public class AdvancedCondensingRecipeBuilder implements RecipeBuilder {
     private Optional<Ingredient> container;
     private Optional<Ingredient> modifier;
     private final ItemStack output;
-    private int time = 400;
+    private int time = 300;
 
     public AdvancedCondensingRecipeBuilder(SizedFluidIngredient base, ItemStack output) {
         this.ingredients = NonNullList.create();

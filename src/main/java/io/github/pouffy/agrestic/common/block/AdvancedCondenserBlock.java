@@ -1,6 +1,7 @@
 package io.github.pouffy.agrestic.common.block;
 
 import com.mojang.serialization.MapCodec;
+import io.github.pouffy.agrestic.common.block.entity.AdvancedCondenserBlockEntity;
 import io.github.pouffy.agrestic.common.block.entity.CondenserBlockEntity;
 import io.github.pouffy.agrestic.init.AgresticBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -130,9 +131,9 @@ public class AdvancedCondenserBlock extends BaseEntityBlock {
         if (oldState.getBlock() == state.getBlock() || moved)
             return;
 
-        //if (level.getBlockEntity(pos) instanceof CondenserBlockEntity blockEntity && state.getValue(HALF) == Half.TOP) {
-        //    blockEntity.setController(pos.below());
-        //}
+        if (level.getBlockEntity(pos) instanceof AdvancedCondenserBlockEntity blockEntity && state.getValue(HALF) == Half.TOP) {
+            blockEntity.setController(pos.below());
+        }
     }
 
     @Override
@@ -141,11 +142,11 @@ public class AdvancedCondenserBlock extends BaseEntityBlock {
             return;
         }
 
-        //asController(level, pos, (be) -> {
-        //    for (ItemStack stack : be.getAllStacks()) {
-        //        level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack));
-        //    }
-        //});
+        asController(level, pos, (be) -> {
+            for (ItemStack stack : be.getAllStacks()) {
+                level.addFreshEntity(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, stack));
+            }
+        });
 
         super.onRemove(state, level, pos, newState, isMoving);
     }
@@ -208,11 +209,10 @@ public class AdvancedCondenserBlock extends BaseEntityBlock {
         if (state.getValue(HALF) == Half.TOP) {
             return null;
         }
-        //if (!world.isClientSide()) {
-        //    return createTickerHelper(type, AgresticBlockEntities.BASIC_CONDENSER.get(), (l, pos, st, be) -> be.serverTick());
-        //}
-        //return createTickerHelper(type, AgresticBlockEntities.BASIC_CONDENSER.get(), (l, pos, st, be) -> be.clientTick());
-        return null;
+        if (!world.isClientSide()) {
+            return createTickerHelper(type, AgresticBlockEntities.ADVANCED_CONDENSER.get(), (l, pos, st, be) -> be.serverTick());
+        }
+        return createTickerHelper(type, AgresticBlockEntities.ADVANCED_CONDENSER.get(), (l, pos, st, be) -> be.clientTick());
     }
 
     protected RenderShape getRenderShape(BlockState state) {
@@ -221,37 +221,37 @@ public class AdvancedCondenserBlock extends BaseEntityBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
-        return null;//new CondenserBlockEntity(blockPos, blockState);
+        return new AdvancedCondenserBlockEntity(blockPos, blockState);
     }
 
-    protected void asController(BlockGetter world, BlockPos pos, Consumer<CondenserBlockEntity> action) {
+    protected void asController(BlockGetter world, BlockPos pos, Consumer<AdvancedCondenserBlockEntity> action) {
         getControllerBlockEntity(world, pos).ifPresent(action);
     }
 
-    protected InteractionResult onBlockEntityUse(BlockGetter world, BlockPos pos, Function<CondenserBlockEntity, InteractionResult> action) {
+    protected InteractionResult onBlockEntityUse(BlockGetter world, BlockPos pos, Function<AdvancedCondenserBlockEntity, InteractionResult> action) {
         return getControllerBlockEntity(world, pos).map(action)
                 .orElse(InteractionResult.PASS);
     }
 
-    protected ItemInteractionResult onBlockEntityUseItemOn(BlockGetter world, BlockPos pos, Function<CondenserBlockEntity, ItemInteractionResult> action) {
+    protected ItemInteractionResult onBlockEntityUseItemOn(BlockGetter world, BlockPos pos, Function<AdvancedCondenserBlockEntity, ItemInteractionResult> action) {
         return getControllerBlockEntity(world, pos).map(action)
                 .orElse(ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION);
     }
 
-    protected Optional<CondenserBlockEntity> getControllerBlockEntity(BlockGetter world, BlockPos pos) {
-        return Optional.ofNullable(getBlockEntity(world, pos)).map(CondenserBlockEntity::getControllerBE);
+    protected Optional<AdvancedCondenserBlockEntity> getControllerBlockEntity(BlockGetter world, BlockPos pos) {
+        return Optional.ofNullable(getBlockEntity(world, pos)).map(AdvancedCondenserBlockEntity::getControllerBE);
     }
 
     @Nullable
-    protected CondenserBlockEntity getBlockEntity(BlockGetter worldIn, BlockPos pos) {
+    protected AdvancedCondenserBlockEntity getBlockEntity(BlockGetter worldIn, BlockPos pos) {
         BlockEntity blockEntity = worldIn.getBlockEntity(pos);
-        Class<CondenserBlockEntity> expectedClass = CondenserBlockEntity.class;
+        Class<AdvancedCondenserBlockEntity> expectedClass = AdvancedCondenserBlockEntity.class;
 
         if (blockEntity == null)
             return null;
         if (!expectedClass.isInstance(blockEntity))
             return null;
 
-        return (CondenserBlockEntity) blockEntity;
+        return (AdvancedCondenserBlockEntity) blockEntity;
     }
 }

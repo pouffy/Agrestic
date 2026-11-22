@@ -56,6 +56,11 @@ public class AdvancedCondensingRecipe implements Recipe<AdvancedCondensingRecipe
     public boolean matches(AdvancedCondensingRecipeInput input, Level level) {
         FluidStack in = input.getFluid();
         boolean items = false;
+        if (this.modifier.isPresent()) {
+            if (!this.modifier.get().test(input.modifier())) {
+                return false;
+            }
+        }
         for (int i = 0; i < ingredients.size(); i++) {
             if (ingredients.get(i).test(input.getItem(i))) {
                 items = true;
@@ -68,11 +73,7 @@ public class AdvancedCondensingRecipe implements Recipe<AdvancedCondensingRecipe
         if (container.isPresent()) {
             c = container.get().test(input.container());
         }
-        boolean m = modifier.isEmpty();
-        if (modifier.isPresent()) {
-            m = modifier.get().test(input.modifier());
-        }
-        return items && base.test(in) && c && m;
+        return items && base.test(in) && c;
     }
 
     @Override

@@ -492,7 +492,9 @@ public class CondenserBlockEntity extends AgresticContainerBlockEntity implement
             }
 
             container.getStackInSlot(0).shrink(1);
-            container.getStackInSlot(1).shrink(1);
+            if (recipe.value().getIngredients().size() > 1) {
+                container.getStackInSlot(1).shrink(1);
+            }
             getTank().drain(recipe.value().getBase().amount(), IFluidHandler.FluidAction.EXECUTE);
             if (recipe.value().getContainer().isPresent()) {
                 container.getStackInSlot(3).shrink(1);

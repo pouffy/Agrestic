@@ -25,10 +25,12 @@ public enum AgresticSprites {
 
     ADV_ALCHEMY_ARROW_BASE("animated/adv_alchemy_arrow_base", 50, 52),
     ADV_ALCHEMY_ARROW_BASE_MOD("animated/adv_alchemy_arrow_base_mod", 50, 52),
+    ADV_ALCHEMY_ARROW_BASE_MOD_JEI("animated/adv_alchemy_arrow_base_mod_jei", 50, 52),
     ADV_ALCHEMY_ARROW_BASE_TWO("animated/adv_alchemy_arrow_base_two", 50, 52),
     ADV_ALCHEMY_ARROW_BASE_THREE("animated/adv_alchemy_arrow_base_three", 50, 52),
     ADV_ALCHEMY_ARROW("animated/adv_alchemy_arrow", 50, 53),
     ADV_ALCHEMY_ARROW_MOD("animated/adv_alchemy_arrow_mod", 50, 53),
+    ADV_ALCHEMY_ARROW_MOD_JEI("animated/adv_alchemy_arrow_mod_jei", 50, 53),
     ADV_ALCHEMY_ARROW_TWO("animated/adv_alchemy_arrow_two", 50, 53),
     ADV_ALCHEMY_ARROW_THREE("animated/adv_alchemy_arrow_three", 50, 53),
 
@@ -36,7 +38,8 @@ public enum AgresticSprites {
     PLAYER_INVENTORY("container/player_inventory", 256, 256, 176, 84),
     BLANK_CONTAINER("container/blank", 256, 256, 176, 83),
     BREWING_BARREL("container/brewing_barrel", 176, 166),
-    CONDENSER("container/condenser", 176, 166)
+    CONDENSER("container/condenser", 176, 166),
+    ADVANCED_CONDENSER("container/advanced_condenser", 176, 166)
     ;
 
     public final ResourceLocation location;
