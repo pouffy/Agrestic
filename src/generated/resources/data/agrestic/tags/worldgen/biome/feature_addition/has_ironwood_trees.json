@@ -1,10 +1,12 @@
 {
+  "remove": [
+    "#c:is_dry"
+  ],
   "values": [
-    "minecraft:plains",
-    "minecraft:meadow",
-    "minecraft:forest",
-    "minecraft:swamp",
-    "minecraft:windswept_hills",
-    "minecraft:jungle"
+    "#c:is_plains",
+    "#c:is_forest",
+    "#c:is_swamp",
+    "#c:is_hill",
+    "#c:is_jungle"
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#agrestic:feature_addition/has_ginseng",
+  "features": "agrestic:ginseng",
+  "step": "vegetal_decoration"
+}

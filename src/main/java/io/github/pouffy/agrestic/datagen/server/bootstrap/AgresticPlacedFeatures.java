@@ -9,16 +9,29 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.placement.NoiseBasedCountPlacement;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
 
 public class AgresticPlacedFeatures {
     public static final ResourceKey<PlacedFeature> IRONWOOD_TREE = makeKey("ironwood_tree");
     public static final ResourceKey<PlacedFeature> OLIVE_TREE = makeKey("olive_tree");
+
+    public static final ResourceKey<PlacedFeature> ALOE_VERA = makeKey("aloe_vera");
+    public static final ResourceKey<PlacedFeature> BLOOD_ORCHID = makeKey("blood_orchid");
+    public static final ResourceKey<PlacedFeature> CHAMOMILE = makeKey("chamomile");
+    public static final ResourceKey<PlacedFeature> CLOUDSBLUFF = makeKey("cloudsbluff");
+    public static final ResourceKey<PlacedFeature> COHOSH = makeKey("cohosh");
+
+
+    public static final ResourceKey<PlacedFeature> GINSENG = makeKey("ginseng");
+    public static final ResourceKey<PlacedFeature> HORSETAIL = makeKey("horsetail");
+    public static final ResourceKey<PlacedFeature> MARSH_MALLOW = makeKey("marsh_mallow");
+
+    public static final ResourceKey<PlacedFeature> VANTA_LILY = makeKey("vanta_lily");
+    public static final ResourceKey<PlacedFeature> WIND_THISTLE = makeKey("wind_thistle");
 
     private static ResourceKey<PlacedFeature> makeKey(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Agrestic.location(name));
@@ -32,6 +45,21 @@ public class AgresticPlacedFeatures {
 
         // Olive Tree
         register(context, OLIVE_TREE, featureLookup.getOrThrow(AgresticConfiguredFeatures.OLIVE_TREE), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), AgresticBlocks.OLIVE_SAPLING.block()));
+
+        //Herbs
+        register(context, ALOE_VERA, featureLookup.getOrThrow(AgresticConfiguredFeatures.ALOE_VERA), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, BLOOD_ORCHID, featureLookup.getOrThrow(AgresticConfiguredFeatures.BLOOD_ORCHID), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, CHAMOMILE, featureLookup.getOrThrow(AgresticConfiguredFeatures.CHAMOMILE), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, CLOUDSBLUFF, featureLookup.getOrThrow(AgresticConfiguredFeatures.CLOUDSBLUFF), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, COHOSH, featureLookup.getOrThrow(AgresticConfiguredFeatures.COHOSH), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+
+
+        register(context, GINSENG, featureLookup.getOrThrow(AgresticConfiguredFeatures.GINSENG), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, HORSETAIL, featureLookup.getOrThrow(AgresticConfiguredFeatures.HORSETAIL), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, MARSH_MALLOW, featureLookup.getOrThrow(AgresticConfiguredFeatures.MARSH_MALLOW), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+
+        register(context, VANTA_LILY, featureLookup.getOrThrow(AgresticConfiguredFeatures.VANTA_LILY), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
+        register(context, WIND_THISTLE, featureLookup.getOrThrow(AgresticConfiguredFeatures.WIND_THISTLE), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());
     }
 
     private static void register(BootstrapContext<PlacedFeature> context, ResourceKey<PlacedFeature> key, Holder<ConfiguredFeature<?, ?>> configuration, List<PlacementModifier> modifiers) {

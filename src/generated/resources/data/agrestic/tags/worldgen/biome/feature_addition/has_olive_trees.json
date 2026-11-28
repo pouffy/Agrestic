@@ -1,7 +1,10 @@
 {
+  "remove": [
+    "#c:is_snowy"
+  ],
   "values": [
-    "minecraft:plains",
-    "minecraft:forest",
-    "minecraft:windswept_hills"
+    "#c:is_plains",
+    "#c:is_forest",
+    "#c:is_hill"
   ]
 }

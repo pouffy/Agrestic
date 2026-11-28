@@ -84,6 +84,20 @@ public class AgresticTags {
         public static final TagKey<Biome> HAS_IRONWOOD_TREES = createBiomeTag("feature_addition/has_ironwood_trees");
         public static final TagKey<Biome> HAS_OLIVE_TREES = createBiomeTag("feature_addition/has_olive_trees");
 
+        public static final TagKey<Biome> HAS_ALOE_VERA = createBiomeTag("feature_addition/has_aloe_vera");
+        public static final TagKey<Biome> HAS_BLOOD_ORCHID = createBiomeTag("feature_addition/has_blood_orchid");
+        public static final TagKey<Biome> HAS_CHAMOMILE = createBiomeTag("feature_addition/has_chamomile");
+        public static final TagKey<Biome> HAS_CLOUDSBLUFF = createBiomeTag("feature_addition/has_cloudsbluff");
+        public static final TagKey<Biome> HAS_COHOSH = createBiomeTag("feature_addition/has_cohosh");
+
+
+        public static final TagKey<Biome> HAS_GINSENG = createBiomeTag("feature_addition/has_ginseng");
+        public static final TagKey<Biome> HAS_HORSETAIL = createBiomeTag("feature_addition/has_horsetail");
+        public static final TagKey<Biome> HAS_MARSH_MALLOW = createBiomeTag("feature_addition/has_marsh_mallow");
+
+        public static final TagKey<Biome> HAS_VANTA_LILY = createBiomeTag("feature_addition/has_vanta_lily");
+        public static final TagKey<Biome> HAS_WIND_THISTLE = createBiomeTag("feature_addition/has_wind_thistle");
+
         public FeatureAddition() {
         }
     }

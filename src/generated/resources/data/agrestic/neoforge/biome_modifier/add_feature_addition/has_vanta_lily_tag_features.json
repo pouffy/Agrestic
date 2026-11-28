@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#agrestic:feature_addition/has_vanta_lily",
+  "features": "agrestic:vanta_lily",
+  "step": "vegetal_decoration"
+}

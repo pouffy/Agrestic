@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#agrestic:feature_addition/has_cohosh",
+  "features": "agrestic:cohosh",
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,11 @@
+{
+  "remove": [
+    "#c:is_snowy"
+  ],
+  "values": [
+    "#c:is_jungle",
+    "#c:is_plains",
+    "#c:is_forest",
+    "#c:is_swamp"
+  ]
+}

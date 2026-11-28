@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#agrestic:feature_addition/has_blood_orchid",
+  "features": "agrestic:blood_orchid",
+  "step": "vegetal_decoration"
+}

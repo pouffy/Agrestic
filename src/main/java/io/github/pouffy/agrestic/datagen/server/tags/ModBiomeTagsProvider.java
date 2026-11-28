@@ -6,6 +6,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.world.level.biome.Biomes;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -17,8 +18,23 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
         super(output, provider, Agrestic.MODID, existingFileHelper);
     }
 
+    @SuppressWarnings("unchecked")
     protected void addTags(HolderLookup.Provider provider) {
-        this.tag(AgresticTags.FeatureAddition.HAS_IRONWOOD_TREES).add(Biomes.PLAINS, Biomes.MEADOW, Biomes.FOREST, Biomes.SWAMP, Biomes.WINDSWEPT_HILLS, Biomes.JUNGLE);
-        this.tag(AgresticTags.FeatureAddition.HAS_OLIVE_TREES).add(Biomes.PLAINS, Biomes.FOREST, Biomes.WINDSWEPT_HILLS);
+        this.tag(AgresticTags.FeatureAddition.HAS_IRONWOOD_TREES).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST, Tags.Biomes.IS_SWAMP, Tags.Biomes.IS_HILL, Tags.Biomes.IS_JUNGLE).remove(Tags.Biomes.IS_DRY);
+        this.tag(AgresticTags.FeatureAddition.HAS_OLIVE_TREES).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST, Tags.Biomes.IS_HILL).remove(Tags.Biomes.IS_SNOWY);
+
+        this.tag(AgresticTags.FeatureAddition.HAS_ALOE_VERA).addTags(Tags.Biomes.IS_SANDY, Tags.Biomes.IS_SAVANNA, Tags.Biomes.IS_BADLANDS);
+        this.tag(AgresticTags.FeatureAddition.HAS_BLOOD_ORCHID).addTags(Tags.Biomes.IS_JUNGLE);
+        this.tag(AgresticTags.FeatureAddition.HAS_CHAMOMILE).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST, Tags.Biomes.IS_SWAMP).remove(Tags.Biomes.IS_SNOWY);
+        this.tag(AgresticTags.FeatureAddition.HAS_CLOUDSBLUFF).addTags(Tags.Biomes.IS_MOUNTAIN).remove(Tags.Biomes.IS_SNOWY);
+        this.tag(AgresticTags.FeatureAddition.HAS_COHOSH).addTags(Tags.Biomes.IS_FOREST).remove(Tags.Biomes.IS_SNOWY);
+
+
+        this.tag(AgresticTags.FeatureAddition.HAS_GINSENG).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST).remove(Tags.Biomes.IS_SNOWY);
+        this.tag(AgresticTags.FeatureAddition.HAS_HORSETAIL).addTags(Tags.Biomes.IS_JUNGLE, Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST, Tags.Biomes.IS_SWAMP).remove(Tags.Biomes.IS_SNOWY);
+        this.tag(AgresticTags.FeatureAddition.HAS_MARSH_MALLOW).addTags(Tags.Biomes.IS_JUNGLE, Tags.Biomes.IS_SWAMP).remove(Tags.Biomes.IS_SNOWY);
+
+        this.tag(AgresticTags.FeatureAddition.HAS_VANTA_LILY).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST).remove(Tags.Biomes.IS_SNOWY);
+        this.tag(AgresticTags.FeatureAddition.HAS_WIND_THISTLE).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_MOUNTAIN).remove(Tags.Biomes.IS_SNOWY);
     }
 }

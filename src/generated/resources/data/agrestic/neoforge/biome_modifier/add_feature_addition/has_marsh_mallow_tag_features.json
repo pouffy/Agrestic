@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#agrestic:feature_addition/has_marsh_mallow",
+  "features": "agrestic:marsh_mallow",
+  "step": "vegetal_decoration"
+}
