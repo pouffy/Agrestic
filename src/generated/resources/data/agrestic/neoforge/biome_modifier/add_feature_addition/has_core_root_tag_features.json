@@ -2,5 +2,5 @@
   "type": "neoforge:add_features",
   "biomes": "#agrestic:feature_addition/has_core_root",
   "features": "agrestic:core_root",
-  "step": "underground_decoration"
+  "step": "vegetal_decoration"
 }

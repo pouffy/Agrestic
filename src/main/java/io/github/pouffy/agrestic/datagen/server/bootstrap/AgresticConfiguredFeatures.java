@@ -72,7 +72,7 @@ public class AgresticConfiguredFeatures {
         register(context, CHAMOMILE, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.CHAMOMILE, BlockTags.DIRT));
         register(context, CLOUDSBLUFF, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.CLOUDSBLUFF, BlockTags.DIRT));
         register(context, COHOSH, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.COHOSH, BlockTags.DIRT));
-        register(context, DEATHSTALK, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.DEATHSTALK, Tags.Blocks.STONES, Tags.Blocks.GRAVELS));
+        register(context, DEATHSTALK, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.DEATHSTALK, BlockTags.BASE_STONE_NETHER, Tags.Blocks.GRAVELS));
         register(context, CORE_ROOT, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.CORE_ROOT, 10, 7, 3, Tags.Blocks.STONES, Tags.Blocks.GRAVELS));
         register(context, GINSENG, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.GINSENG, BlockTags.DIRT));
         register(context, HORSETAIL, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.HORSETAIL, BlockTags.DIRT));

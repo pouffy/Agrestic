@@ -10,7 +10,8 @@
     "MobEffectInstanceAccessor",
     "ModelBuilderMixin",
     "RecipeManagerAccessor",
-    "appleskin.FoodHelperMixin"
+    "appleskin.FoodHelperMixin",
+    "mantle.MantleAttributesMixin"
   ],
   "client": [
     "PoseStackMixin"

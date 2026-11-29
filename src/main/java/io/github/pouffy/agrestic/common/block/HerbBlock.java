@@ -2,6 +2,7 @@ package io.github.pouffy.agrestic.common.block;
 
 import io.github.pouffy.agrestic.init.AgresticTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,6 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.util.TriState;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -57,6 +60,11 @@ public abstract class HerbBlock extends CropBlock {
     public HerbBlock(Properties properties, int minimumLight) {
         this(properties);
         this.minimumLight = minimumLight;
+    }
+
+    public HerbBlock(Properties properties, int minimumLight, Predicate<BlockState> placementCheck) {
+        this(properties, minimumLight);
+        this.survivalPredicates = List.of(placementCheck);
     }
 
     public HerbBlock(Properties properties, boolean prickly, boolean dense) {
@@ -101,6 +109,18 @@ public abstract class HerbBlock extends CropBlock {
                     }
                 }
             }
+        }
+    }
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos blockpos = pos.below();
+        BlockState belowBlockState = level.getBlockState(blockpos);
+        TriState soilDecision = belowBlockState.canSustainPlant(level, blockpos, Direction.UP, state);
+        if (!soilDecision.isDefault()) {
+            return soilDecision.isTrue();
+        } else {
+            return level.getRawBrightness(pos, 0) >= minimumLight && this.mayPlaceOn(belowBlockState, level, blockpos);
         }
     }
 

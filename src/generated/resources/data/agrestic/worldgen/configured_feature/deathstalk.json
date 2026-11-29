@@ -41,7 +41,7 @@
                       -1,
                       0
                     ],
-                    "tag": "c:stones"
+                    "tag": "minecraft:base_stone_nether"
                   },
                   {
                     "type": "minecraft:matching_block_tag",

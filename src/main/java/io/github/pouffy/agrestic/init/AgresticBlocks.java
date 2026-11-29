@@ -10,6 +10,7 @@ import io.github.pouffy.agrestic.core.SharedTag;
 import io.github.pouffy.agrestic.core.block.DoorBlockLootType;
 import io.github.pouffy.agrestic.core.block.ILightEmitting;
 import io.github.pouffy.agrestic.core.block.SlabBlockLootType;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -18,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
@@ -83,13 +85,13 @@ public class AgresticBlocks {
             return this::asItem;
         }
     });
-    public static final BlockDefinition<HerbBlock> CORE_ROOT = registerNoItem("core_root", () -> new HerbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)) {
+    public static final BlockDefinition<HerbBlock> CORE_ROOT = registerNoItem("core_root", () -> new HerbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), 0, (state) -> state.is(Tags.Blocks.STONES) || state.is(Tags.Blocks.GRAVELS)) {
         @Override
         public @NotNull Supplier<? extends Item> getHerb() {
             return AgresticItems.CORE_ROOT;
         }
     });
-    public static final BlockDefinition<HerbBlock> DEATHSTALK = register("deathstalk", () -> new HerbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)) {
+    public static final BlockDefinition<HerbBlock> DEATHSTALK = register("deathstalk", () -> new HerbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), 0, (state) -> state.is(BlockTags.BASE_STONE_NETHER) || state.is(Tags.Blocks.GRAVELS)) {
         @Override
         public @NotNull Supplier<? extends Item> getHerb() {
             return this::asItem;
@@ -113,7 +115,7 @@ public class AgresticBlocks {
             return AgresticItems.MARSH_MALLOW;
         }
     });
-    public static final BlockDefinition<HerbBlock> MOONCAP = register("mooncap", () -> new HerbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), 8) {
+    public static final BlockDefinition<HerbBlock> MOONCAP = register("mooncap", () -> new HerbBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS), 4, (state) -> state.is(Tags.Blocks.STONES)) {
         @Override
         public @NotNull Supplier<? extends Item> getHerb() {
             return this::asItem;

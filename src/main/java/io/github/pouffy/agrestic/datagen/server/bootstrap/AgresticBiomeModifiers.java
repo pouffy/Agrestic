@@ -46,13 +46,13 @@ public class AgresticBiomeModifiers {
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_CHAMOMILE, vegetalDecoration, AgresticPlacedFeatures.CHAMOMILE);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_CLOUDSBLUFF, vegetalDecoration, AgresticPlacedFeatures.CLOUDSBLUFF);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_COHOSH, vegetalDecoration, AgresticPlacedFeatures.COHOSH);
-        addFeaturesToTag(AgresticTags.FeatureAddition.HAS_DEATHSTALK, vegetalDecoration, AgresticPlacedFeatures.DEATHSTALK);
-        addFeaturesToTag(AgresticTags.FeatureAddition.HAS_CORE_ROOT, caveDecoration, AgresticPlacedFeatures.CORE_ROOT);
+        addFeaturesToTag(AgresticTags.FeatureAddition.HAS_DEATHSTALK, caveDecoration, AgresticPlacedFeatures.DEATHSTALK);
+        addFeaturesToTag(AgresticTags.FeatureAddition.HAS_CORE_ROOT, vegetalDecoration, AgresticPlacedFeatures.CORE_ROOT);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_GINSENG, vegetalDecoration, AgresticPlacedFeatures.GINSENG);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_HORSETAIL, vegetalDecoration, AgresticPlacedFeatures.HORSETAIL);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_MARSH_MALLOW, vegetalDecoration, AgresticPlacedFeatures.MARSH_MALLOW);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_SURFACE_MOONCAP, vegetalDecoration, AgresticPlacedFeatures.MOONCAP_SURFACE);
-        addFeaturesToTag(AgresticTags.FeatureAddition.HAS_CAVE_MOONCAP, caveDecoration, AgresticPlacedFeatures.MOONCAP_CAVE);
+        addFeaturesToTag(AgresticTags.FeatureAddition.HAS_CAVE_MOONCAP, vegetalDecoration, AgresticPlacedFeatures.MOONCAP_CAVE);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_VANTA_LILY, vegetalDecoration, AgresticPlacedFeatures.VANTA_LILY);
         addFeaturesToTag(AgresticTags.FeatureAddition.HAS_WIND_THISTLE, vegetalDecoration, AgresticPlacedFeatures.WIND_THISTLE);
 
