@@ -42,12 +42,12 @@ public class AgresticConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHAMOMILE = makeKey("chamomile");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CLOUDSBLUFF = makeKey("cloudsbluff");
     public static final ResourceKey<ConfiguredFeature<?, ?>> COHOSH = makeKey("cohosh");
-
-
+    public static final ResourceKey<ConfiguredFeature<?, ?>> DEATHSTALK = makeKey("deathstalk");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CORE_ROOT = makeKey("core_root");
     public static final ResourceKey<ConfiguredFeature<?, ?>> GINSENG = makeKey("ginseng");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HORSETAIL = makeKey("horsetail");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MARSH_MALLOW = makeKey("marsh_mallow");
-
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MOONCAP = makeKey("mooncap");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VANTA_LILY = makeKey("vanta_lily");
     public static final ResourceKey<ConfiguredFeature<?, ?>> WIND_THISTLE = makeKey("wind_thistle");
 
@@ -72,12 +72,12 @@ public class AgresticConfiguredFeatures {
         register(context, CHAMOMILE, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.CHAMOMILE, BlockTags.DIRT));
         register(context, CLOUDSBLUFF, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.CLOUDSBLUFF, BlockTags.DIRT));
         register(context, COHOSH, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.COHOSH, BlockTags.DIRT));
-
-
+        register(context, DEATHSTALK, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.DEATHSTALK, Tags.Blocks.STONES, Tags.Blocks.GRAVELS));
+        register(context, CORE_ROOT, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.CORE_ROOT, 10, 7, 3, Tags.Blocks.STONES, Tags.Blocks.GRAVELS));
         register(context, GINSENG, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.GINSENG, BlockTags.DIRT));
         register(context, HORSETAIL, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.HORSETAIL, BlockTags.DIRT));
         register(context, MARSH_MALLOW, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.MARSH_MALLOW, BlockTags.DIRT));
-
+        register(context, MOONCAP, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.MOONCAP, 8, 7, 3, Tags.Blocks.STONES, BlockTags.DIRT));
         register(context, VANTA_LILY, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.VANTA_LILY, BlockTags.DIRT));
         register(context, WIND_THISTLE, Feature.RANDOM_PATCH, createHerb(AgresticBlocks.WIND_THISTLE, BlockTags.DIRT));
 
@@ -99,6 +99,16 @@ public class AgresticConfiguredFeatures {
     private static RandomPatchConfiguration createHerb(BlockDefinition<HerbBlock> block, TagKey<Block>... supportTags) {
         BlockPredicate[] supports = Arrays.stream(supportTags).map((t) -> BlockPredicate.matchesTag(Direction.DOWN.getNormal(), t)).toArray(BlockPredicate[]::new);
         return new RandomPatchConfiguration(96, 7, 3,
+                PlacementUtils.filtered(
+                        Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(block.block().defaultBlockState().setValue(HerbBlock.AGE, 6)))),
+                        BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.anyOf(supports))));
+    }
+
+    @SafeVarargs
+    private static RandomPatchConfiguration createHerb(BlockDefinition<HerbBlock> block, int tries, int xzSpread, int ySpread, TagKey<Block>... supportTags) {
+        BlockPredicate[] supports = Arrays.stream(supportTags).map((t) -> BlockPredicate.matchesTag(Direction.DOWN.getNormal(), t)).toArray(BlockPredicate[]::new);
+        return new RandomPatchConfiguration(tries, xzSpread, ySpread,
                 PlacementUtils.filtered(
                         Feature.SIMPLE_BLOCK,
                         new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(block.block().defaultBlockState().setValue(HerbBlock.AGE, 6)))),

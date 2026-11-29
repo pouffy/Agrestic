@@ -89,12 +89,13 @@ public class AgresticTags {
         public static final TagKey<Biome> HAS_CHAMOMILE = createBiomeTag("feature_addition/has_chamomile");
         public static final TagKey<Biome> HAS_CLOUDSBLUFF = createBiomeTag("feature_addition/has_cloudsbluff");
         public static final TagKey<Biome> HAS_COHOSH = createBiomeTag("feature_addition/has_cohosh");
-
-
+        public static final TagKey<Biome> HAS_DEATHSTALK = createBiomeTag("feature_addition/has_deathstalk");
+        public static final TagKey<Biome> HAS_CORE_ROOT = createBiomeTag("feature_addition/has_core_root");
         public static final TagKey<Biome> HAS_GINSENG = createBiomeTag("feature_addition/has_ginseng");
         public static final TagKey<Biome> HAS_HORSETAIL = createBiomeTag("feature_addition/has_horsetail");
         public static final TagKey<Biome> HAS_MARSH_MALLOW = createBiomeTag("feature_addition/has_marsh_mallow");
-
+        public static final TagKey<Biome> HAS_SURFACE_MOONCAP = createBiomeTag("feature_addition/has_mooncap/surface");
+        public static final TagKey<Biome> HAS_CAVE_MOONCAP = createBiomeTag("feature_addition/has_mooncap/cave");
         public static final TagKey<Biome> HAS_VANTA_LILY = createBiomeTag("feature_addition/has_vanta_lily");
         public static final TagKey<Biome> HAS_WIND_THISTLE = createBiomeTag("feature_addition/has_wind_thistle");
 
