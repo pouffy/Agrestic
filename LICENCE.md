@@ -10,7 +10,7 @@ Copyright (c) 2026 PouffyDev. All Rights Reserved.
 
 ## You may
 
-- Include this mod in any private modpack, free or paid, provided it is obtained for all players through official sites. Credit is appreciated but not required.
+- Include this mod in any public or private modpack, free or paid, provided it is obtained for all players through official sites. Credit is appreciated but not required.
 - Use the mod for personal play.
 - Read the source code on this repository.
 
