@@ -15,26 +15,6 @@ import java.util.UUID;
 public class ClientTextHelper {
 
     public static Component getQualityTooltip(float quality) {
-        int qualityVariant = 0;
-
-        Minecraft mc = Minecraft.getInstance();
-        UUID playerId = null;
-        if (mc.player != null) {
-            playerId = mc.player.getUUID();
-        } else {
-            GameProfile profile = mc.getGameProfile();
-            if (profile.getId() != null) {
-                playerId = profile.getId();
-            }
-        }
-        if (playerId != null) {
-            if (playerId.equals(Agrestic.KRYSTAL_UUID)) {
-                qualityVariant = 7;
-            } else {
-                qualityVariant = playerId.hashCode() & 7;
-            }
-        }
-
         String tier;
         ChatFormatting qualityColor;
 
@@ -58,7 +38,30 @@ public class ClientTextHelper {
             qualityColor = ChatFormatting.DARK_RED;
         }
 
-        return Component.translatable("ui.agrestic.tooltip.quality.%s.%s".formatted(tier, qualityVariant), String.format("%.0f%%", quality * 100)).withStyle(qualityColor);
+        return Component.translatable("ui.agrestic.tooltip.quality.%s.%s".formatted(tier, getQualityVariant()), String.format("%.0f%%", quality * 100)).withStyle(qualityColor);
+    }
+
+    private static int getQualityVariant() {
+        int qualityVariant = 0;
+
+        Minecraft mc = Minecraft.getInstance();
+        UUID playerId = null;
+        if (mc.player != null) {
+            playerId = mc.player.getUUID();
+        } else {
+            GameProfile profile = mc.getGameProfile();
+            if (profile.getId() != null) {
+                playerId = profile.getId();
+            }
+        }
+        if (playerId != null) {
+            if (playerId.equals(Agrestic.KRYSTAL_UUID)) {
+                qualityVariant = 7;
+            } else {
+                qualityVariant = playerId.hashCode() & 7;
+            }
+        }
+        return qualityVariant;
     }
 
     public static int getQualityLabelColor(float quality) {
