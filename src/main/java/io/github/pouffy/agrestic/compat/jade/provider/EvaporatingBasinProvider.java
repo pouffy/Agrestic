@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026. PouffyDev. All Rights Reserved
+ */
+
 package io.github.pouffy.agrestic.compat.jade.provider;
 
 import io.github.pouffy.agrestic.common.block.entity.EvaporatingBasinBlockEntity;
