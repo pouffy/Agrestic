@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026. PouffyDev. All Rights Reserved
+ */
+
 package io.github.pouffy.agrestic.common.entity;
 
 import io.github.pouffy.agrestic.init.AgresticEntities;

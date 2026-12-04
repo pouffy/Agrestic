@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026. PouffyDev. All Rights Reserved
+ */
+
 plugins {
     id("java-library")
     id("maven-publish")

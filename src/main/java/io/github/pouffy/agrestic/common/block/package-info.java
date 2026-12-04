@@ -1,4 +1,8 @@
 
+/*
+ * Copyright (c) 2026. PouffyDev. All Rights Reserved
+ */
+
 @MethodsReturnNonnullByDefault
 @ParametersAreNonnullByDefault
 package io.github.pouffy.agrestic.common.block;

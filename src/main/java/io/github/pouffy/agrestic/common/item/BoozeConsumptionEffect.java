@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026. PouffyDev. All Rights Reserved
+ */
+
 package io.github.pouffy.agrestic.common.item;
 
 import net.minecraft.world.entity.player.Player;
