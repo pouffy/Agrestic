@@ -13,16 +13,10 @@ import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticEffects;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
-import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemNameBlockItem;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import slimeknights.mantle.registration.object.FluidObject;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class ModLanguageProvider extends KrystalLanguageProvider {
 
@@ -102,6 +96,8 @@ public class ModLanguageProvider extends KrystalLanguageProvider {
         config("section.agrestic.client.toml", "Agrestic Client Configuration");
         config("foodEffectTooltips", "Food Effect Tooltips");
         config("foodEffectTooltips.tooltip", "whether to show tooltips for food effects on Agrestic foods");
+        config("loginMessage", "Login Message");
+        config("loginMessage.tooltip", "whether to show the login message. This will not disable the theft message");
 
         config("section.agrestic.server.toml", "Agrestic Server Configuration");
         config("minQualityChange", "Minimum Change To Brew Quality");

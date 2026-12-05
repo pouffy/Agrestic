@@ -30,6 +30,8 @@ import slimeknights.mantle.fluid.MantleFluids;
 
 import java.util.UUID;
 
+import static io.github.pouffy.agrestic.common.VersionHandler.isOfficialBuild;
+
 @Mod(Agrestic.MODID)
 public class Agrestic {
     public static final UUID KRYSTAL_UUID = UUID.fromString("37b8527a-8e9b-4b23-9d3b-6196c9d70551");
@@ -77,10 +79,10 @@ public class Agrestic {
     }
 
     private void loadComplete(FMLLoadCompleteEvent event) {
-        if (!isDevelopmentEnvironment && VersionHandler.suspiciousStatus()) {
-            LOGGER.warn("Dev build of Agrestic detected!");
-            LOGGER.warn("You are using dev build {} outside of a dev environment.", VersionHandler.getCurrentVersion());
-            LOGGER.warn("I will not stop you from using this build, but please consider obtaining builds legitimately.");
+        if (!isOfficialBuild() && !isDevelopmentEnvironment) {
+            LOGGER.warn("Unofficial early-access build of Agrestic detected!");
+            LOGGER.warn("You are using an unofficial early-access build ({}) outside of a dev environment.", VersionHandler.getCurrentVersion());
+            LOGGER.warn("I will not stop you from using this build, but please consider obtaining builds legitimately through Ko-fi (https://ko-fi.com/pouffy)");
         }
     }
 

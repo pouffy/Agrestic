@@ -195,6 +195,28 @@ java {
     withSourcesJar()
 }
 
+tasks.named<Jar>("jar") {
+    doLast {
+        val ksPath = findProperty("signing.keyStore")?.toString() ?: System.getenv("KEYSTORE_PATH")
+        val ksPass = findProperty("signing.password")?.toString() ?: System.getenv("KEYSTORE_PASS")
+        val ksAlias = findProperty("signing.alias")?.toString() ?: System.getenv("KEYSTORE_ALIAS")
+
+        if (!ksPath.isNullOrBlank() && !ksPass.isNullOrBlank() && !ksAlias.isNullOrBlank()) {
+            ant.invokeMethod(
+                "signjar",
+                mapOf(
+                    "jar" to archiveFile.get().asFile,
+                    "keystore" to ksPath,
+                    "storepass" to ksPass,
+                    "alias" to ksAlias,
+                    "preservelastmodified" to "true"
+                )
+            )
+            logger.lifecycle("Signed JAR: ${archiveFile.get().asFile.name}")
+        }
+    }
+}
+
 publishing {
     publications {
         register<MavenPublication>("mavenJava") {

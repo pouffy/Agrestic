@@ -8,24 +8,40 @@ import io.github.pouffy.agrestic.Agrestic;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.VersionChecker;
 import net.neoforged.fml.i18n.MavenVersionTranslator;
+import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
+import net.neoforged.neoforgespi.language.IModFileInfo;
 import net.neoforged.neoforgespi.language.IModInfo;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 
 import javax.annotation.Nullable;
-import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.net.URLConnection;
 import java.util.Objects;
 
-import static net.neoforged.fml.VersionChecker.Status.FAILED;
 import static net.neoforged.fml.VersionChecker.Status.PENDING;
 
 public class VersionHandler {
 
+    private static final String OFFICIAL_FINGERPRINT = "42:12:7B:49:E3:D1:1E:E7:34:63:AC:41:CD:D7:10:C9:D9:33:97:26:88:C2:C8:79:57:EE:59:50:70:72:91:39";
+
     @Nullable
     private static IModInfo getAgresticInfo() {
         return ModList.get().getMods().stream().filter((i) -> Objects.equals(i.getModId(), Agrestic.MODID)).findFirst().orElse(null);
+    }
+
+    public static boolean isOfficialBuild() {
+        try {
+            if (getAgresticInfo() == null) {
+                Agrestic.LOGGER.error("Agrestic mod info is null. This should not happen!");
+                return false;
+            }
+            IModFileInfo fileInfo = getAgresticInfo().getOwningFile();
+            if (((ModFileInfo) fileInfo).getCodeSigningFingerprint().isPresent()) {
+                return !((ModFileInfo) fileInfo).getCodeSigningFingerprint().get().equals(OFFICIAL_FINGERPRINT);
+            }
+
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public static String getCurrentVersion() {
@@ -50,27 +66,5 @@ public class VersionHandler {
 
     public static String getChanges() {
         return getVersionCheck().changes().get(getTarget());
-    }
-
-    public static boolean suspiciousStatus() {
-        if (getStatus() == FAILED && !netIsAvailable()) return false;
-        return switch (getStatus()) {
-            case FAILED, PENDING, AHEAD -> true;
-            default -> false;
-        };
-    }
-
-    private static boolean netIsAvailable() {
-        try {
-            final URL url = new URL("https://github.com/pouffy/Agrestic");
-            final URLConnection conn = url.openConnection();
-            conn.connect();
-            conn.getInputStream().close();
-            return true;
-        } catch (MalformedURLException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            return false;
-        }
     }
 }

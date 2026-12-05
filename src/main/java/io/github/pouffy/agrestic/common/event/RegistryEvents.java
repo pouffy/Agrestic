@@ -10,17 +10,13 @@ import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.item.AgresticBoatItem;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticFlammables;
-import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
-import io.github.pouffy.agrestic.mixin.BoatItemAccessor;
 import io.github.pouffy.agrestic.network.FirePowerAttackPayload;
+import io.github.pouffy.agrestic.network.LoginMessagePayload;
 import io.github.pouffy.agrestic.network.ShameFXPayload;
 import net.minecraft.core.Registry;
-import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -31,7 +27,6 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @EventBusSubscriber(modid = Agrestic.MODID)
@@ -65,6 +60,7 @@ public class RegistryEvents {
         final PayloadRegistrar registrar = event.registrar(Agrestic.MODID).versioned("1.0");
 
         registrar.playToClient(ShameFXPayload.TYPE, ShameFXPayload.STREAM_CODEC, ShameFXPayload::handle);
+        registrar.playToClient(LoginMessagePayload.TYPE, LoginMessagePayload.STREAM_CODEC, LoginMessagePayload::handle);
 
         registrar.playToServer(FirePowerAttackPayload.TYPE, FirePowerAttackPayload.STREAM_CODEC, FirePowerAttackPayload::handle);
     }

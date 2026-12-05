@@ -4,6 +4,8 @@
   "agrestic.configuration.all.general.tooltip": "General settings",
   "agrestic.configuration.foodEffectTooltips": "Food Effect Tooltips",
   "agrestic.configuration.foodEffectTooltips.tooltip": "whether to show tooltips for food effects on Agrestic foods",
+  "agrestic.configuration.loginMessage": "Login Message",
+  "agrestic.configuration.loginMessage.tooltip": "whether to show the login message. This will not disable the theft message",
   "agrestic.configuration.maxQualityChange": "Maximum Change To Brew Quality",
   "agrestic.configuration.maxQualityChange.tooltip": "the maximum amount of increase that booze culture will provide to the new brew, in percent",
   "agrestic.configuration.minQualityChange": "Minimum Change To Brew Quality",

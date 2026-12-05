@@ -26,10 +26,12 @@ public class AgresticConfig {
 
     public static class Client {
         public final ModConfigSpec.BooleanValue foodEffectTooltips;
+        public final ModConfigSpec.BooleanValue loginMessage;
 
         Client(ModConfigSpec.Builder builder) {
             builder.push(CATEGORY_GENERAL);
             foodEffectTooltips = builder.define("foodEffectTooltips", true);
+            loginMessage = builder.define("loginMessage", true);
         }
     }
 
