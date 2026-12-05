@@ -47,8 +47,8 @@ public class PlayerEvents {
 
     private static void checkForUpdate(ServerPlayer player) {
         Component message = switch (VersionHandler.getStatus()) {
-            case UP_TO_DATE, BETA -> Component.literal("Agrestic is up to date!").withStyle(ChatFormatting.GREEN);
-            case OUTDATED, BETA_OUTDATED -> Component.literal("New version of Agrestic is available. Get it here: %s".formatted(VersionHandler.getChanges())).withStyle(ChatFormatting.DARK_GREEN);
+            case UP_TO_DATE, BETA -> Component.literal("Agrestic is up to date! (%s)".formatted(VersionHandler.getCurrentVersion())).withStyle(ChatFormatting.GREEN);
+            case OUTDATED, BETA_OUTDATED -> Component.literal("New version of Agrestic is available (%s). Get it here: %s".formatted(VersionHandler.getTarget().toString(), VersionHandler.getChanges())).withStyle(ChatFormatting.DARK_GREEN);
             case AHEAD -> Component.literal("Dev build of Agrestic detected.").withStyle(ChatFormatting.LIGHT_PURPLE);
             default -> Component.literal("Failed to retrieve Agrestic version check. You might not be connected to the internet.").withStyle(ChatFormatting.GRAY);
         };
