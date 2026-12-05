@@ -1,0 +1,10 @@
+{
+  "homepage": "https://github.com/pouffy/Agrestic",
+  "1.21.1": {
+    "1.0.0": "https://ko-fi.com/pouffy/posts"
+  },
+  "promos": {
+    "1.21.1-latest": "1.0.0",
+    "1.21.1-recommended": "1.0.0"
+  }
+}

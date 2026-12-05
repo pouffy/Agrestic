@@ -7,6 +7,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 logoFile="icon.png"
+updateJSONURL="https://github.com/pouffy/Agrestic/raw/refs/heads/1.21.1/updates.json"
 #credits=""
 authors = "${mod_authors}"
 description = '''${mod_description}'''

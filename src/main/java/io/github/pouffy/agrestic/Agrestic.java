@@ -8,6 +8,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.pouffydev.krystal_core.KrystalCore;
 import com.pouffydev.krystal_core.foundation.registry.RegistryHelper;
+import io.github.pouffy.agrestic.common.VersionHandler;
 import io.github.pouffy.agrestic.common.data.EvaporationBoosterManager;
 import io.github.pouffy.agrestic.compat.appleskin.AppleskinIntegration;
 import io.github.pouffy.agrestic.core.CompatManager;
@@ -19,6 +20,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import org.apache.logging.log4j.LogManager;
@@ -66,12 +68,20 @@ public class Agrestic {
         AgresticMenuTypes.staticInit();
 
         modEventBus.addListener(AgresticBlockEntities::addBlockEntities);
-
+        modEventBus.addListener(this::loadComplete);
         modContainer.registerConfig(ModConfig.Type.SERVER, AgresticConfig.serverSpec);
         modContainer.registerConfig(ModConfig.Type.CLIENT, AgresticConfig.clientSpec);
         modContainer.registerConfig(ModConfig.Type.COMMON, AgresticConfig.commonSpec);
 
         registerIntegration();
+    }
+
+    private void loadComplete(FMLLoadCompleteEvent event) {
+        if (!isDevelopmentEnvironment && VersionHandler.suspiciousStatus()) {
+            LOGGER.warn("Dev build of Agrestic detected!");
+            LOGGER.warn("You are using dev build {} outside of a dev environment.", VersionHandler.getCurrentVersion());
+            LOGGER.warn("I will not stop you from using this build, but please consider obtaining builds legitimately.");
+        }
     }
 
     private void registerIntegration() {
