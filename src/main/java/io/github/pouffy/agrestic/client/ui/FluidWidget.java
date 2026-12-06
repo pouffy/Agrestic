@@ -45,6 +45,7 @@ import java.util.function.Supplier;
 
 public class FluidWidget implements Renderable, GuiEventListener, LayoutElement, IAbstractWidgetExtension, NarratableEntry, IFluidTankScreen {
     private final AgresticFluidTank fluidStorage;
+    @SuppressWarnings("FieldCanBeLocal")
     private final AbstractContainerScreen<?> screen;
     private final Supplier<BlockPos> posSupplier;
 

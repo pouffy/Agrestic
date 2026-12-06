@@ -4,7 +4,6 @@
 
 package io.github.pouffy.agrestic.datagen.server.recipe;
 
-import com.pouffydev.krystal_core.KrystalCore;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AgresticRecipeProvider;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.BrewingRecipeBuilder;

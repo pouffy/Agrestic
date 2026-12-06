@@ -1,6 +1,5 @@
 package io.github.pouffy.agrestic.compat.emi.recipe;
 
-import com.pouffydev.krystal_core.foundation.data.recipe.result.ChanceResult;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
@@ -38,15 +37,15 @@ public class EmiCrushingTubRecipe extends BasicEmiRecipe {
     public List<EmiStack> getOutputs() {
         FluidStack result = recipe.getResultFluid(this.registries);
         List<EmiStack> outputs = new ArrayList<>();
-        if (recipe.getByproduct() != ChanceResult.EMPTY) outputs.add(EmiStack.of(recipe.getByproduct().stack()));
+        if (recipe.getByproduct() != RollableResult.EMPTY) outputs.add(EmiStack.of(recipe.getByproduct().stack()));
         outputs.add(EmiStack.of(result.getFluid(), result.getComponentsPatch(), result.getAmount()));
         return outputs;
     }
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
-        ChanceResult byproduct = recipe.getByproduct();
-        boolean hasByproduct = byproduct != ChanceResult.EMPTY;
+        RollableResult byproduct = recipe.getByproduct();
+        boolean hasByproduct = byproduct != RollableResult.EMPTY;
         widgets.addSlot(EmiIngredient.of(recipe.getInput()), 20, 23);
         widgets.addTexture(AgresticEmiPlugin.ARROW_BG, 42, 23);
         FluidStack resultFluid = recipe.getResultFluid(this.registries);

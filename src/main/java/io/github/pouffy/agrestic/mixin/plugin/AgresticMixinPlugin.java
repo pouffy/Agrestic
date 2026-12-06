@@ -64,27 +64,27 @@ public class AgresticMixinPlugin implements IMixinConfigPlugin {
         if (mixinClass.visibleAnnotations != null) {
             for (AnnotationNode node : mixinClass.visibleAnnotations) {
                 if (node.desc.equals(Type.getDescriptor(IfModPresent.class))) {
-                    if (!checkModPresent(node, mixinClassName)) return false;
+                    if (checkModAbsent(node, mixinClassName)) return false;
                     continue;
                 }
 
                 if (node.desc.equals(Type.getDescriptor(IfModPresent.List.class))) {
                     List<AnnotationNode> nested = getAnnotationValue(node, "value", Collections.emptyList());
                     for (AnnotationNode inner : nested) {
-                        if (!checkModPresent(inner, mixinClassName)) return false;
+                        if (checkModAbsent(inner, mixinClassName)) return false;
                     }
                     continue;
                 }
 
                 if (node.desc.equals(Type.getDescriptor(IfModAbsent.class))) {
-                    if (!checkModAbsent(node, mixinClassName)) return false;
+                    if (checkModPresent(node, mixinClassName)) return false;
                     continue;
                 }
 
                 if (node.desc.equals(Type.getDescriptor(IfModAbsent.List.class))) {
                     List<AnnotationNode> nested = getAnnotationValue(node, "value", Collections.emptyList());
                     for (AnnotationNode inner : nested) {
-                        if (!checkModAbsent(inner, mixinClassName)) return false;
+                        if (checkModPresent(inner, mixinClassName)) return false;
                     }
                     continue;
                 }

@@ -14,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class AgresticRecipeCollector {
     private final CompletableFuture<HolderLookup.Provider> lookupProvider;
+    @SuppressWarnings("FieldCanBeLocal")
     private final ExistingFileHelper existingFileHelper;
     private final DataGenerator generator;
     private final PackOutput packOutput;

@@ -34,6 +34,7 @@ import slimeknights.mantle.plugin.jei.MantleJEIConstants;
 
 import java.util.List;
 
+@SuppressWarnings("FieldCanBeLocal")
 @JeiPlugin
 public class AgresticJEIPlugin implements IModPlugin {
     private static final ResourceLocation ID = Agrestic.location("jei_plugin");
@@ -73,11 +74,10 @@ public class AgresticJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        IIngredientManager ingredientManager = registration.getIngredientManager();
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
         ErrorUtil.checkNotNull(level, "minecraft.level");
-        AgresticJEIRecipes agresticRecipes = new AgresticJEIRecipes(ingredientManager);
+        AgresticJEIRecipes agresticRecipes = new AgresticJEIRecipes();
 
         registration.addRecipes(AgresticJEIConstants.CRUSHING_TUB, agresticRecipes.getCrushingRecipes());
         registration.addRecipes(AgresticJEIConstants.EVAPORATING_BASIN, agresticRecipes.getEvaporatingRecipes());

@@ -75,7 +75,7 @@ public record BlockStateConditionSet(List<BlockStateCondition> blockStateConditi
 
     @NoArgsConstructor
     public static class Builder {
-        private Map<String, String> conditions = new HashMap<>();
+        private final Map<String, String> conditions = new HashMap<>();
 
         public Builder with(String key, String value) {
             this.conditions.put(key, value);

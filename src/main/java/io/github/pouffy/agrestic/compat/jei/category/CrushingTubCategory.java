@@ -5,10 +5,10 @@
 package io.github.pouffy.agrestic.compat.jei.category;
 
 import com.mojang.serialization.Codec;
-import com.pouffydev.krystal_core.foundation.data.recipe.result.ChanceResult;
 import io.github.pouffy.agrestic.client.AgresticSprites;
 import io.github.pouffy.agrestic.common.recipe.CrushingTubRecipe;
 import io.github.pouffy.agrestic.compat.jei.AgresticJEIConstants;
+import io.github.pouffy.agrestic.core.recipe.RollableResult;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
@@ -41,8 +41,8 @@ public class CrushingTubCategory extends AbstractRecipeCategory<RecipeHolder<Cru
         ClientLevel level = ErrorUtil.checkNotNull(minecraft.level, "level");
         RegistryAccess registryAccess = level.registryAccess();
 
-        ChanceResult byproduct = recipe.getByproduct();
-        boolean hasByproduct = byproduct != ChanceResult.EMPTY;
+        RollableResult byproduct = recipe.getByproduct();
+        boolean hasByproduct = byproduct != RollableResult.EMPTY;
 
         builder.addInputSlot(20, 23)
                 .setBackground(AgresticJEIConstants.asDrawable(AgresticSprites.SLOT), -1, -1)

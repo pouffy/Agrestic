@@ -6,7 +6,6 @@ package io.github.pouffy.agrestic.init;
 
 import com.pouffydev.krystal_core.foundation.registry.definition.item.ItemDefinition;
 import io.github.pouffy.agrestic.Agrestic;
-import io.github.pouffy.agrestic.AgresticEnumParams;
 import io.github.pouffy.agrestic.common.entity.CustomBoat;
 import io.github.pouffy.agrestic.common.item.*;
 import io.github.pouffy.agrestic.core.TextUtils;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import slimeknights.mantle.registration.deferred.ItemDeferredRegister;
 
 import java.util.ArrayList;

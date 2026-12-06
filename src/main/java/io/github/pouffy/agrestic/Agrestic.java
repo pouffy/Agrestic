@@ -6,7 +6,6 @@ package io.github.pouffy.agrestic;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.pouffydev.krystal_core.KrystalCore;
 import com.pouffydev.krystal_core.foundation.registry.RegistryHelper;
 import io.github.pouffy.agrestic.common.VersionHandler;
 import io.github.pouffy.agrestic.common.data.EvaporationBoosterManager;
@@ -46,10 +45,10 @@ public class Agrestic {
     public static final Logger LOGGER = LogManager.getLogger();
 
     private final IEventBus modEventBus;
+    //TODO: Migrate registry stuff to Agrestic or just use Mantle and find a better way to automate loot/lang
     private final RegistryHelper registryHelper;
 
     public Agrestic(IEventBus modEventBus, ModContainer modContainer) {
-        KrystalCore.disableDebugFeatures();
         //TODO: Drop Krystal Core dependency and just rely on Mantle
         MantleFluids.registerHoney(modEventBus);
         EvaporationBoosterManager.INSTANCE.init();

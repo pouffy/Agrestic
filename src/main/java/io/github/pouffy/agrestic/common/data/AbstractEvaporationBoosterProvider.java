@@ -5,7 +5,7 @@
 package io.github.pouffy.agrestic.common.data;
 
 import com.google.common.collect.Sets;
-import com.pouffydev.krystal_core.foundation.data.provider.server.KrysOutput;
+import io.github.pouffy.agrestic.core.data.SimpleDataOutput;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -30,7 +30,7 @@ public abstract class AbstractEvaporationBoosterProvider implements DataProvider
         this.modid = modid;
     }
 
-    protected abstract void addBoosters(KrysOutput<EvaporationBooster> output, HolderLookup.Provider holderLookup);
+    protected abstract void addBoosters(SimpleDataOutput<EvaporationBooster> output, HolderLookup.Provider holderLookup);
 
     public final CompletableFuture<?> run(CachedOutput output) {
         return this.registries.thenCompose((provider) -> this.run(output, provider));
@@ -50,15 +50,15 @@ public abstract class AbstractEvaporationBoosterProvider implements DataProvider
         return CompletableFuture.allOf(list.toArray(CompletableFuture[]::new));
     }
 
-    protected void addBooster(KrysOutput<EvaporationBooster> output, String name, EvaporationBooster booster, ICondition... conditions) {
+    protected void addBooster(SimpleDataOutput<EvaporationBooster> output, String name, EvaporationBooster booster, ICondition... conditions) {
         save(output, booster, ResourceLocation.fromNamespaceAndPath(this.modid, name), conditions);
     }
 
-    public void save(KrysOutput<EvaporationBooster> output, EvaporationBooster booster, ResourceLocation location) {
+    public void save(SimpleDataOutput<EvaporationBooster> output, EvaporationBooster booster, ResourceLocation location) {
         output.accept(location, booster);
     }
 
-    public void save(KrysOutput<EvaporationBooster> output, EvaporationBooster booster, ResourceLocation location, ICondition... conditions) {
+    public void save(SimpleDataOutput<EvaporationBooster> output, EvaporationBooster booster, ResourceLocation location, ICondition... conditions) {
         output.accept(location, booster, conditions);
     }
 

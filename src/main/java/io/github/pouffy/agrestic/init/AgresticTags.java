@@ -4,9 +4,7 @@
 
 package io.github.pouffy.agrestic.init;
 
-import com.pouffydev.krystal_core.foundation.registry.definition.item.ItemDefinition;
 import io.github.pouffy.agrestic.Agrestic;
-import io.github.pouffy.agrestic.common.item.DrinkableItem;
 import io.github.pouffy.agrestic.core.SharedTag;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;

@@ -30,7 +30,6 @@ import java.util.Objects;
 public class ShapelessNoReturnRecipeBuilder implements RecipeBuilder {
     private final RecipeCategory category;
     private final Item result;
-    private final int count;
     private final ItemStack resultStack;
     private final NonNullList<Ingredient> ingredients;
     private final Map<String, Criterion<?>> criteria;
@@ -43,10 +42,9 @@ public class ShapelessNoReturnRecipeBuilder implements RecipeBuilder {
 
     public ShapelessNoReturnRecipeBuilder(RecipeCategory category, ItemStack result) {
         this.ingredients = NonNullList.create();
-        this.criteria = new LinkedHashMap();
+        this.criteria = new LinkedHashMap<>();
         this.category = category;
         this.result = result.getItem();
-        this.count = result.getCount();
         this.resultStack = result;
     }
 
@@ -72,14 +70,14 @@ public class ShapelessNoReturnRecipeBuilder implements RecipeBuilder {
 
     public ShapelessNoReturnRecipeBuilder requires(ItemLike item, int quantity) {
         for(int i = 0; i < quantity; ++i) {
-            this.requires(Ingredient.of(new ItemLike[]{item}));
+            this.requires(Ingredient.of(item));
         }
 
         return this;
     }
 
     public ShapelessNoReturnRecipeBuilder requires(Ingredient ingredient) {
-        return this.requires((Ingredient)ingredient, 1);
+        return this.requires(ingredient, 1);
     }
 
     public ShapelessNoReturnRecipeBuilder requires(Ingredient ingredient, int quantity) {

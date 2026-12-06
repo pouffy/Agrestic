@@ -5,23 +5,14 @@
 package io.github.pouffy.agrestic;
 
 import com.pouffydev.krystal_core.foundation.registry.CreativeTabRegistryHelper;
-import com.pouffydev.krystal_core.foundation.registry.RegistryHelper;
-import com.pouffydev.krystal_core.foundation.utility.CreativeTabManager;
 import io.github.pouffy.agrestic.common.item.ElixirItem;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticDataComponents;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
-import lombok.Setter;
-import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Objects;
@@ -33,11 +24,11 @@ import java.util.function.Supplier;
 public class AgresticCreativeTab {
     private static final CreativeTabRegistryHelper HELPER = Agrestic.getRegistryHelper().getCreativeTabHelper();
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> AGRICULTURE = registerTab("agriculture", () -> AgresticItems.OLIVES, AgresticCreativeTab::popAgriculture, RegistryHelper.noAction());
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> AGRICULTURE = registerTab("agriculture", () -> AgresticItems.OLIVES, AgresticCreativeTab::popAgriculture, (a) -> {});
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DECORATION = registerTab("decoration", AgresticBlocks.OLIVE::planks, AgresticCreativeTab::popDecoration, RegistryHelper.noAction());
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> DECORATION = registerTab("decoration", AgresticBlocks.OLIVE::planks, AgresticCreativeTab::popDecoration, (a) -> {});
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALCHEMY = registerTab("alchemy", () -> AgresticBlocks.ALOE_VERA, AgresticCreativeTab::popAlchemy, RegistryHelper.noAction());
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALCHEMY = registerTab("alchemy", () -> AgresticBlocks.ALOE_VERA, AgresticCreativeTab::popAlchemy, (a) -> {});
 
     public static void staticInit() {}
 

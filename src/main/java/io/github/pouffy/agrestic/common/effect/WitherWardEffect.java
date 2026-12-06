@@ -4,7 +4,6 @@
 
 package io.github.pouffy.agrestic.common.effect;
 
-import com.pouffydev.krystal_core.core.KCTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectCategory;

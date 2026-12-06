@@ -4,7 +4,6 @@
 
 package io.github.pouffy.agrestic.datagen.server.tags;
 
-import com.pouffydev.krystal_core.datagen.server.KCDamageTagsProvider;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.datagen.server.bootstrap.AgresticDamageTypes;
 import net.minecraft.core.HolderLookup;

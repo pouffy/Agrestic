@@ -6,7 +6,6 @@ package io.github.pouffy.agrestic.compat.jei;
 
 import io.github.pouffy.agrestic.common.recipe.*;
 import io.github.pouffy.agrestic.init.AgresticRecipeTypes;
-import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.common.util.ErrorUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -16,15 +15,13 @@ import java.util.List;
 
 public class AgresticJEIRecipes {
     private final RecipeManager recipeManager;
-    private final IIngredientManager ingredientManager;
 
-    public AgresticJEIRecipes(IIngredientManager ingredientManager) {
+    public AgresticJEIRecipes() {
         Minecraft minecraft = Minecraft.getInstance();
         ErrorUtil.checkNotNull(minecraft, "minecraft");
         ClientLevel world = minecraft.level;
         ErrorUtil.checkNotNull(world, "minecraft world");
         this.recipeManager = world.getRecipeManager();
-        this.ingredientManager = ingredientManager;
     }
 
     public List<RecipeHolder<BrewingBarrelRecipe>> getBrewingRecipes() {

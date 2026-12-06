@@ -4,8 +4,8 @@
 
 package io.github.pouffy.agrestic.datagen.server.recipe.builder;
 
-import com.pouffydev.krystal_core.foundation.data.recipe.result.ChanceResult;
 import io.github.pouffy.agrestic.common.recipe.CrushingTubRecipe;
+import io.github.pouffy.agrestic.core.recipe.RollableResult;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
@@ -15,7 +15,6 @@ import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -26,14 +25,14 @@ import javax.annotation.Nonnull;
 public class CrushingTubRecipeBuilder implements RecipeBuilder {
     private final Ingredient ingredient;
     private final FluidStack output;
-    private ChanceResult byproduct = ChanceResult.EMPTY;
+    private RollableResult byproduct = RollableResult.EMPTY;
 
     public CrushingTubRecipeBuilder(Ingredient ingredient, FluidStack output) {
         this.ingredient = ingredient;
         this.output = output;
     }
 
-    public CrushingTubRecipeBuilder byproduct(@Nonnull ChanceResult byproduct) {
+    public CrushingTubRecipeBuilder byproduct(@Nonnull RollableResult byproduct) {
         this.byproduct = byproduct;
         return this;
     }
