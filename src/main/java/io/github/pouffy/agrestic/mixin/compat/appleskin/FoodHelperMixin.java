@@ -2,7 +2,7 @@
  * Copyright (c) 2026. PouffyDev. All Rights Reserved
  */
 
-package io.github.pouffy.agrestic.mixin.appleskin;
+package io.github.pouffy.agrestic.mixin.compat.appleskin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

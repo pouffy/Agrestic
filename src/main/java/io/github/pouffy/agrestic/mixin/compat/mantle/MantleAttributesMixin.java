@@ -2,7 +2,7 @@
  * Copyright (c) 2026. PouffyDev. All Rights Reserved
  */
 
-package io.github.pouffy.agrestic.mixin.mantle;
+package io.github.pouffy.agrestic.mixin.compat.mantle;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

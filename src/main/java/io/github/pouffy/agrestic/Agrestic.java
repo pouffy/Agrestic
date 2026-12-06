@@ -11,8 +11,10 @@ import io.github.pouffy.agrestic.common.VersionHandler;
 import io.github.pouffy.agrestic.common.data.EvaporationBoosterManager;
 import io.github.pouffy.agrestic.compat.appleskin.AppleskinIntegration;
 import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.core.data.RegistryAccessJsonReloadListener;
 import io.github.pouffy.agrestic.init.*;
 import net.minecraft.Util;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -22,6 +24,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Contract;
@@ -68,6 +71,7 @@ public class Agrestic {
         AgresticAttachmentTypes.staticInit();
         AgresticMenuTypes.staticInit();
 
+        NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, (event) -> afterDataReloadOrDataSync(event.getRegistryAccess()));
         modEventBus.addListener(AgresticBlockEntities::addBlockEntities);
         modEventBus.addListener(this::loadComplete);
         modContainer.registerConfig(ModConfig.Type.SERVER, AgresticConfig.serverSpec);
@@ -75,6 +79,10 @@ public class Agrestic {
         modContainer.registerConfig(ModConfig.Type.COMMON, AgresticConfig.commonSpec);
 
         registerIntegration();
+    }
+
+    private static void afterDataReloadOrDataSync(RegistryAccess registryAccess) {
+        RegistryAccessJsonReloadListener.runReloads(registryAccess);
     }
 
     private void loadComplete(FMLLoadCompleteEvent event) {

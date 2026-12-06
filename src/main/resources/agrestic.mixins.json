@@ -10,11 +10,19 @@
     "MobEffectInstanceAccessor",
     "ModelBuilderMixin",
     "RecipeManagerAccessor",
-    "appleskin.FoodHelperMixin",
-    "mantle.MantleAttributesMixin"
+    "compat.appleskin.FoodHelperMixin",
+    "compat.mantle.MantleAttributesMixin",
+    "mob_effect.ItemStackMixin",
+    "mob_effect.LivingEntityMixin",
+    "mob_effect.MobEffectInstanceAccessor",
+    "mob_effect.MobEffectInstanceMixin",
+    "mob_effect.PlayerMixin",
+    "mob_effect.PotionContentsMixin"
   ],
   "client": [
-    "PoseStackMixin"
+    "PoseStackMixin",
+    "mob_effect.client.EffectRenderingInventoryScreenMixin",
+    "mob_effect.client.GuiMixin"
   ],
   "injectors": {
     "defaultRequire": 1
