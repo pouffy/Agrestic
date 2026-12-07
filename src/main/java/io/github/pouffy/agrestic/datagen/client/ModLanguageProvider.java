@@ -4,52 +4,53 @@
 
 package io.github.pouffy.agrestic.datagen.client;
 
-import com.pouffydev.krystal_core.foundation.data.provider.client.KrystalLanguageProvider;
-import com.pouffydev.krystal_core.foundation.data.provider.client.KrystalSoundsProvider;
-import com.pouffydev.krystal_core.foundation.registry.definition.block.BlockDefinition;
-import com.pouffydev.krystal_core.foundation.registry.definition.item.ItemDefinition;
+import com.mojang.datafixers.util.Pair;
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.common.item.BoozeBottleItem;
+import io.github.pouffy.agrestic.core.TextUtils;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticEffects;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
+import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import slimeknights.mantle.registration.object.FluidObject;
 
-public class ModLanguageProvider extends KrystalLanguageProvider {
+import java.util.HashMap;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
-    public ModLanguageProvider(PackOutput output, KrystalSoundsProvider soundsProvider) {
-        super(output, Agrestic.MODID, "en_us", soundsProvider);
+import static io.github.pouffy.agrestic.init.AgresticItems.*;
+
+public class ModLanguageProvider extends LanguageProvider {
+    private final ModSoundsProvider soundsProvider;
+
+    public ModLanguageProvider(PackOutput output, ModSoundsProvider soundsProvider) {
+        super(output, Agrestic.MODID, "en_us");
+        this.soundsProvider = soundsProvider;
     }
 
-    @Override
     protected void extraTranslations() {
         add("itemGroup.agrestic.agriculture", "Agrestic Agriculture");
         add("itemGroup.agrestic.decoration", "Agrestic Decorations");
         add("itemGroup.agrestic.alchemy", "Agrestic Alchemy");
-        for(BlockDefinition<?> definition : AgresticBlocks.BLOCK_DEFINITIONS) {
-            String customLang = definition.customLang();
-            if (customLang == null) continue;
-            if (!customLang.isEmpty()) {
-                this.add(definition.langKey(), customLang);
-            } else {
-                this.add(definition.langKey(), definition.langName());
-            }
-        }
-
-        for(ItemDefinition<?> definition : AgresticItems.ITEM_DEFINITIONS) {
-            if (!definition.isBlockItem() || definition.get() instanceof ItemNameBlockItem) {
-                String customLang = definition.customLang();
-                if (customLang == null) continue;
-                if (!customLang.isEmpty()) {
-                    this.add(definition.langKey(), customLang);
-                } else {
-                    this.add(definition.langKey(), definition.langName());
-                }
-            }
-        }
 
         add("agrestic.elixir.prefix", "Elixir of ");
         add("agrestic.elixir.separator", ", ");
@@ -165,6 +166,98 @@ public class ModLanguageProvider extends KrystalLanguageProvider {
         quality("lowest.7", "Wants You Gone");
     }
 
+    protected void addTranslations() {
+        for(Pair<Supplier<SoundEvent>, String> entry : this.soundsProvider.getSubtitles()) {
+            ResourceLocation id = entry.getFirst().get().getLocation();
+            super.add("%s.subtitle.%s".formatted(id.getNamespace(), id.getPath()), entry.getSecond());
+        }
+
+        for(DeferredHolder<Item, ? extends Item> registry : AgresticItems.getItems()) {
+            if (!(registry.get() instanceof BlockItem)) {
+                boolean overridden = false;
+
+                for(Map.Entry<Predicate<Holder<Item>>, Function<Holder<Item>, String>> entry : this.itemOverrides().entrySet()) {
+                    if (entry.getKey().test(registry)) {
+                        this.addItem(registry, entry.getValue().apply(registry));
+                        overridden = true;
+                        break;
+                    }
+                }
+
+                if (!overridden) {
+                    this.item(registry);
+                }
+            }
+        }
+
+        for(DeferredHolder<Block, ? extends Block> registry : AgresticBlocks.getBlocks()) {
+            boolean overridden = false;
+
+            for(Map.Entry<Predicate<Holder<Block>>, Function<Holder<Block>, String>> entry : this.blockOverrides().entrySet()) {
+                if (entry.getKey().test(registry)) {
+                    this.addBlock(registry, entry.getValue().apply(registry));
+                    overridden = true;
+                    break;
+                }
+            }
+
+            if (!overridden) {
+                this.block(registry);
+            }
+        }
+
+        this.extraTranslations();
+    }
+
+    @SuppressWarnings("deprecation")
+    public Map<Predicate<Holder<Item>>, Function<Holder<Item>, String>> itemOverrides() {
+        HashMap<Predicate<Holder<Item>>, Function<Holder<Item>, String>> map = new HashMap<>();
+        map.put((i) -> i.is(OLIVE_CHEST_BOAT), (i) -> "Olive Boat with Chest");
+        map.put((i) -> i.is(IRONWOOD_CHEST_BOAT), (i) -> "Ironwood Boat with Chest");
+        map.put((i) -> i.value() instanceof BoozeBottleItem, (i) -> "Bottle of %s".formatted(transform(i.getKey().location().getPath().replace("_bottle", ""))));
+        map.put((i) -> i.is(APPLE_JUICE_BOTTLE), (i) -> "Bottle of Apple Juice");
+        map.put((i) -> i.is(GOLDEN_APPLE_JUICE_BOTTLE), (i) -> "Bottle of Golden Apple Juice");
+        map.put((i) -> i.is(GRAPE_JUICE_BOTTLE), (i) -> "Bottle of Grape Juice");
+        map.put((i) -> i.is(SWEET_BERRY_JUICE_BOTTLE), (i) -> "Bottle of Sweet Berry Juice");
+        map.put((i) -> i.is(IRONBERRY_JUICE_BOTTLE), (i) -> "Bottle of Ironberry Juice");
+        map.put((i) -> i.is(ALE_WORT_BOTTLE), (i) -> "Bottle of Ale Wort");
+        map.put((i) -> i.is(OLIVE_OIL_BOTTLE), (i) -> "Bottle of Olive Oil");
+        map.put((i) -> i.is(VANTA_OIL_BOTTLE), (i) -> "Bottle of Vanta Oil");
+        return map;
+    }
+
+    public Map<Predicate<Holder<Block>>, Function<Holder<Block>, String>> blockOverrides() {
+        return Map.of();
+    }
+
+    public void tab(Holder<CreativeModeTab> tabHolder) {
+        this.add(tabHolder, "itemGroup");
+    }
+
+    public void block(Holder<Block> blockHolder) {
+        this.add(blockHolder, "block");
+    }
+
+    public void item(Holder<Item> itemHolder) {
+        this.add(itemHolder, "item");
+    }
+
+    public void fluid(Holder<FluidType> fluidHolder) {
+        this.add(fluidHolder, "fluid_type");
+    }
+
+    public void enchantment(Holder<Enchantment> holder) {
+        this.add(holder, "enchantment");
+    }
+
+    public void mobEffect(Holder<MobEffect> mobEffectHolder) {
+        this.add(mobEffectHolder, "effect");
+    }
+
+    public void entity(Holder<EntityType<?>> holder) {
+        this.add(holder, "entity");
+    }
+
     public void config(String key, String value) {
         add("agrestic.configuration." + key, value);
     }
@@ -178,5 +271,19 @@ public class ModLanguageProvider extends KrystalLanguageProvider {
         if (fluid.getBucket() != null) {
             add("item.agrestic.%s_bucket".formatted(NeoForgeRegistries.FLUID_TYPES.getKey(fluid.getType()).getPath()), "Bucket of %s".formatted(transform(NeoForgeRegistries.FLUID_TYPES.getKey(fluid.getType()))));
         }
+    }
+
+    public void add(Holder<?> holder, String type) {
+        ResourceKey<?> resourceKey = holder.unwrapKey().orElseThrow(() -> new NoSuchElementException("No respective key. Check log"));
+        ResourceLocation path = resourceKey.location();
+        super.add(path.toLanguageKey(type), this.transform(path));
+    }
+
+    public String transform(ResourceLocation id) {
+        return this.transform(id.getPath());
+    }
+
+    public String transform(String path) {
+        return TextUtils.transform(path);
     }
 }

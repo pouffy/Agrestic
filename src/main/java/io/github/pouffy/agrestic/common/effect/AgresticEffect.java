@@ -4,7 +4,7 @@
 
 package io.github.pouffy.agrestic.common.effect;
 
-import com.pouffydev.krystal_core.foundation.utility.Couple;
+import io.github.pouffy.agrestic.core.utility.Couple;
 import net.minecraft.core.Holder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.CommonComponents;

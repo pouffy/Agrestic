@@ -4,7 +4,6 @@
 
 package io.github.pouffy.agrestic.datagen.server.bootstrap;
 
-import com.pouffydev.krystal_core.foundation.registry.definition.block.BlockDefinition;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.block.HerbBlock;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
@@ -33,6 +32,7 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvi
 import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Arrays;
 
@@ -100,22 +100,22 @@ public class AgresticConfiguredFeatures {
     }
 
     @SafeVarargs
-    private static RandomPatchConfiguration createHerb(BlockDefinition<HerbBlock> block, TagKey<Block>... supportTags) {
+    private static RandomPatchConfiguration createHerb(DeferredHolder<Block, HerbBlock> block, TagKey<Block>... supportTags) {
         BlockPredicate[] supports = Arrays.stream(supportTags).map((t) -> BlockPredicate.matchesTag(Direction.DOWN.getNormal(), t)).toArray(BlockPredicate[]::new);
         return new RandomPatchConfiguration(96, 7, 3,
                 PlacementUtils.filtered(
                         Feature.SIMPLE_BLOCK,
-                        new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(block.block().defaultBlockState().setValue(HerbBlock.AGE, 6)))),
+                        new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(block.get().defaultBlockState().setValue(HerbBlock.AGE, 6)))),
                         BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.anyOf(supports))));
     }
 
     @SafeVarargs
-    private static RandomPatchConfiguration createHerb(BlockDefinition<HerbBlock> block, int tries, int xzSpread, int ySpread, TagKey<Block>... supportTags) {
+    private static RandomPatchConfiguration createHerb(DeferredHolder<Block, HerbBlock> block, int tries, int xzSpread, int ySpread, TagKey<Block>... supportTags) {
         BlockPredicate[] supports = Arrays.stream(supportTags).map((t) -> BlockPredicate.matchesTag(Direction.DOWN.getNormal(), t)).toArray(BlockPredicate[]::new);
         return new RandomPatchConfiguration(tries, xzSpread, ySpread,
                 PlacementUtils.filtered(
                         Feature.SIMPLE_BLOCK,
-                        new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(block.block().defaultBlockState().setValue(HerbBlock.AGE, 6)))),
+                        new SimpleBlockConfiguration(new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder().add(block.get().defaultBlockState().setValue(HerbBlock.AGE, 6)))),
                         BlockPredicate.allOf(BlockPredicate.ONLY_IN_AIR_PREDICATE, BlockPredicate.anyOf(supports))));
     }
 

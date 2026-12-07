@@ -7,7 +7,6 @@ package io.github.pouffy.agrestic.mixin.mob_effect;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.pouffydev.krystal_core.content.effect.ExtendedMobEffect;
 import io.github.pouffy.agrestic.common.effect.AgresticEffect;
 import io.github.pouffy.agrestic.common.effect.AgresticEffectHolder;
 import net.minecraft.world.effect.MobEffect;

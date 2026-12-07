@@ -4,8 +4,6 @@
 
 package io.github.pouffy.agrestic.datagen.server.tags;
 
-import com.pouffydev.krystal_core.foundation.registry.definition.block.BlockDefinition;
-import com.pouffydev.krystal_core.foundation.registry.definition.item.ItemDefinition;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.item.DrinkableItem;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
@@ -26,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.mantle.registration.object.FluidObject;
 
@@ -40,33 +39,33 @@ public class ModItemTagsProvider extends ItemTagsProvider {
     @SuppressWarnings("unchecked")
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        for(BlockDefinition<?> definition : AgresticBlocks.BLOCK_DEFINITIONS) {
-            if (definition.hasItem()) {
-                if (definition.get() instanceof FlowerBlock) {
-                    this.tag(ItemTags.SMALL_FLOWERS).add(definition.item());
+        for(DeferredHolder<Block, ? extends Block> holder : AgresticBlocks.getBlocks()) {
+            if (holder.get().asItem() != Items.AIR) {
+                if (holder.get() instanceof FlowerBlock) {
+                    this.tag(ItemTags.SMALL_FLOWERS).add(holder.get().asItem());
                 }
 
-                if (definition.get() instanceof WallBlock) {
-                    this.tag(ItemTags.WALLS).add(definition.item());
+                if (holder.get() instanceof WallBlock) {
+                    this.tag(ItemTags.WALLS).add(holder.get().asItem());
                 }
 
-                if (definition.get() instanceof SaplingBlock) {
-                    this.tag(ItemTags.SAPLINGS).add(definition.item());
+                if (holder.get() instanceof SaplingBlock) {
+                    this.tag(ItemTags.SAPLINGS).add(holder.get().asItem());
                 }
 
-                if (definition.get() instanceof LeavesBlock) {
-                    this.tag(ItemTags.LEAVES).add(definition.item());
+                if (holder.get() instanceof LeavesBlock) {
+                    this.tag(ItemTags.LEAVES).add(holder.get().asItem());
                 }
 
-                if (definition.get() instanceof SlabBlock) {
-                    this.tag(ItemTags.SLABS).add(definition.item());
+                if (holder.get() instanceof SlabBlock) {
+                    this.tag(ItemTags.SLABS).add(holder.get().asItem());
                 }
             }
         }
 
-        for(ItemDefinition<?> definition : AgresticItems.ITEM_DEFINITIONS) {
-            if (definition.hasItem() && definition.get() instanceof BoatItem) {
-                this.tag(ItemTags.BOATS).add(definition.item());
+        for(DeferredHolder<Item, ? extends Item> holder : AgresticItems.getItems()) {
+            if (holder.get() instanceof BoatItem) {
+                this.tag(ItemTags.BOATS).add(holder.get());
             }
         }
 
@@ -107,22 +106,22 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         );
 
         this.tag(Tags.Items.FOODS_BERRY).add(
-                AgresticItems.GRAPES.item(),
-                AgresticItems.IRONBERRIES.item(),
-                AgresticItems.CHILLI_PEPPER.item(),
-                AgresticItems.GHOST_PEPPER.item()
+                AgresticItems.GRAPES.get(),
+                AgresticItems.IRONBERRIES.get(),
+                AgresticItems.CHILLI_PEPPER.get(),
+                AgresticItems.GHOST_PEPPER.get()
         );
         this.tag(Tags.Items.FOODS_FRUIT).add(
-                AgresticItems.OLIVES.item(),
-                AgresticItems.TOMATO.item()
+                AgresticItems.OLIVES.get(),
+                AgresticItems.TOMATO.get()
         );
         this.tag(Tags.Items.SEEDS).add(
                 AgresticBlocks.APPLE_SEEDS.item(),
-                AgresticItems.CHILLI_PEPPER_SEEDS.item()
+                AgresticItems.CHILLI_PEPPER_SEEDS.get()
         );
 
         AgresticFluids.REGISTERED_FLUIDS.forEach(this::bucketTag);
-        AgresticItems.ITEM_DEFINITIONS.forEach(this::drinkTag);
+        AgresticItems.getItems().forEach(this::drinkTag);
     }
 
     @SafeVarargs
@@ -142,12 +141,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         this.tag(Tags.Items.BUCKETS).add(fluidObject.getBucket());
     }
 
-    protected final void drinkTag(ItemDefinition<?> definition) {
-        if (!(definition.asItem() instanceof DrinkableItem)) return;
-        String noBottle = definition.getKey().location().getPath().replace("_bottle", "");
+    protected final void drinkTag(DeferredHolder<Item, ? extends Item> holder) {
+        if (!(holder.get() instanceof DrinkableItem)) return;
+        String noBottle = holder.getKey().location().getPath().replace("_bottle", "");
         TagKey<Item> drinksTag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "drinks/" + noBottle));
-        this.tag(drinksTag).add(definition.asItem());
-        this.tag(Tags.Items.DRINKS).add(definition.asItem());
-        this.tag(Tags.Items.FOODS).add(definition.asItem());
+        this.tag(drinksTag).add(holder.get());
+        this.tag(Tags.Items.DRINKS).add(holder.get());
+        this.tag(Tags.Items.FOODS).add(holder.get());
     }
 }

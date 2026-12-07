@@ -4,7 +4,6 @@
 
 package io.github.pouffy.agrestic.mixin.mob_effect;
 
-import com.pouffydev.krystal_core.content.effect.ExtendedMobEffect;
 import io.github.pouffy.agrestic.common.effect.AgresticEffect;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.minecraft.core.Holder;

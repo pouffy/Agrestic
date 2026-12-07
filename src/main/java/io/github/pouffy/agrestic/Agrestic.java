@@ -59,9 +59,9 @@ public class Agrestic {
         INSTANCE = this;
         this.registryHelper = new RegistryHelper(MODID, modEventBus);
         AgresticFluids.init(modEventBus);
-        AgresticCreativeTab.staticInit();
-        AgresticBlocks.staticInit(modEventBus);
-        AgresticItems.staticInit(modEventBus);
+        AgresticCreativeTab.init(modEventBus);
+        AgresticBlocks.init(modEventBus);
+        AgresticItems.init(modEventBus);
         AgresticBlockEntities.staticInit();
         AgresticEntities.staticInit();
         AgresticRecipeTypes.staticInit();

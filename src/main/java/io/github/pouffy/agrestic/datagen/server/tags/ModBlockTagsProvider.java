@@ -4,7 +4,6 @@
 
 package io.github.pouffy.agrestic.datagen.server.tags;
 
-import com.pouffydev.krystal_core.foundation.registry.definition.block.BlockDefinition;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticTags;
@@ -16,6 +15,7 @@ import net.minecraft.world.level.block.*;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -28,29 +28,29 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @SuppressWarnings("unchecked")
     protected void addTags(HolderLookup.Provider provider) {
-        for(BlockDefinition<?> definition : AgresticBlocks.BLOCK_DEFINITIONS) {
-            if (definition.get() instanceof FlowerBlock) {
-                this.tag(BlockTags.SMALL_FLOWERS).add(definition.block());
+        for(DeferredHolder<Block, ? extends Block> holder : AgresticBlocks.getBlocks()) {
+            if (holder.get() instanceof FlowerBlock) {
+                this.tag(BlockTags.SMALL_FLOWERS).add(holder.get());
             }
 
-            if (definition.get() instanceof WallBlock) {
-                this.tag(BlockTags.WALLS).add(definition.block());
+            if (holder.get() instanceof WallBlock) {
+                this.tag(BlockTags.WALLS).add(holder.get());
             }
 
-            if (definition.get() instanceof SaplingBlock) {
-                this.tag(BlockTags.SAPLINGS).add(definition.block());
+            if (holder.get() instanceof SaplingBlock) {
+                this.tag(BlockTags.SAPLINGS).add(holder.get());
             }
 
-            if (definition.get() instanceof LeavesBlock) {
-                this.tag(BlockTags.LEAVES).add(definition.block());
+            if (holder.get() instanceof LeavesBlock) {
+                this.tag(BlockTags.LEAVES).add(holder.get());
             }
 
-            if (definition.get() instanceof SlabBlock) {
-                this.tag(BlockTags.SLABS).add(definition.block());
+            if (holder.get() instanceof SlabBlock) {
+                this.tag(BlockTags.SLABS).add(holder.get());
             }
 
-            if (definition.get() instanceof StairBlock) {
-                this.tag(BlockTags.STAIRS).add(definition.block());
+            if (holder.get() instanceof StairBlock) {
+                this.tag(BlockTags.STAIRS).add(holder.get());
             }
         }
 

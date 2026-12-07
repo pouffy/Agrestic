@@ -4,21 +4,24 @@
 
 package io.github.pouffy.agrestic.datagen.client;
 
-import com.pouffydev.krystal_core.foundation.data.provider.client.KrystalItemModelProvider;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
-public class ModItemModelProvider extends KrystalItemModelProvider {
+public class ModItemModelProvider extends ItemModelProvider {
     public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, Agrestic.MODID, existingFileHelper);
     }
@@ -101,9 +104,27 @@ public class ModItemModelProvider extends KrystalItemModelProvider {
         this.customModel(AgresticBlocks.BASIC_RETORT::asItem, Agrestic.location("block/retort"));
         this.customModel(AgresticBlocks.ADVANCED_RETORT::asItem, Agrestic.location("block/advanced_retort"));
 
-        this.getBuilder(itemName(AgresticItems.ELIXIR.item())).parent(new ModelFile.UncheckedModelFile("item/generated"))
+        this.getBuilder(itemName(AgresticItems.ELIXIR.get())).parent(new ModelFile.UncheckedModelFile("item/generated"))
                 .texture("layer0", Agrestic.location("item/elixir_bottle"))
                 .texture("layer1", Agrestic.location("item/elixir_overlay"));
+    }
+
+    public void basicItem(Supplier<? extends Item> item) {
+        super.basicItem(item.get());
+    }
+
+    public ItemModelBuilder basicItem(Supplier<? extends Item> item, String texture, String nameSuffix) {
+        String name = BuiltInRegistries.ITEM.getKey(item.get()).getPath();
+        return this.getBuilder(name + nameSuffix).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", ResourceLocation.fromNamespaceAndPath(this.modid, "item/%s".formatted(texture)));
+    }
+
+    public ItemModelBuilder basicItem(Supplier<? extends Item> item, String texture) {
+        return this.basicItem(item, texture, "");
+    }
+
+    public ItemModelBuilder basicItem(DeferredHolder<Item, ? extends Item> item, UnaryOperator<ResourceLocation> modelLocationModifier) {
+        ResourceLocation name = item.getKey().location().withPrefix("item/");
+        return this.getBuilder(modelLocationModifier.apply(name).getPath()).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", ResourceLocation.fromNamespaceAndPath(this.modid, modelLocationModifier.apply(name).getPath()));
     }
 
     public ItemModelBuilder customModel(Supplier<? extends Item> item, ResourceLocation parent) {
@@ -130,5 +151,10 @@ public class ModItemModelProvider extends KrystalItemModelProvider {
         return this.getBuilder(itemName(item.get())).parent(new ModelFile.UncheckedModelFile("item/generated"))
                 .texture("layer0", Agrestic.location("item/bottle/" + itemName(item.get()).replace("_bottle", "")))
                 .texture("layer1", Agrestic.location("item/booze_label"));
+    }
+
+    public String itemName(Item item) {
+        ResourceLocation location = BuiltInRegistries.ITEM.getKey(item);
+        return location.getPath();
     }
 }

@@ -4,16 +4,18 @@
 
 package io.github.pouffy.agrestic;
 
-import com.pouffydev.krystal_core.foundation.registry.CreativeTabRegistryHelper;
 import io.github.pouffy.agrestic.common.item.ElixirItem;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticDataComponents;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.Objects;
 import java.util.Set;
@@ -22,7 +24,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class AgresticCreativeTab {
-    private static final CreativeTabRegistryHelper HELPER = Agrestic.getRegistryHelper().getCreativeTabHelper();
+    private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Agrestic.MODID);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> AGRICULTURE = registerTab("agriculture", () -> AgresticItems.OLIVES, AgresticCreativeTab::popAgriculture, (a) -> {});
 
@@ -30,7 +32,9 @@ public class AgresticCreativeTab {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALCHEMY = registerTab("alchemy", () -> AgresticBlocks.ALOE_VERA, AgresticCreativeTab::popAlchemy, (a) -> {});
 
-    public static void staticInit() {}
+    public static void init(IEventBus modEventBus) {
+        TABS.register(modEventBus);
+    }
 
     private static void popAgriculture(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         Consumer<ItemStack> consumer = output::accept;
@@ -55,33 +59,33 @@ public class AgresticCreativeTab {
         ///consumer.accept(AgresticBlocks.STAKE.stack());
         ///consumer.accept(AgresticBlocks.ROPE.stack());
         //Seeds
-        consumer.accept(AgresticItems.CHILLI_PEPPER_SEEDS.stack());
+        consumer.accept(AgresticItems.CHILLI_PEPPER_SEEDS.toStack());
         ///consumer.accept(AgresticItems.TOMATO_SEEDS.stack());
         ///consumer.accept(AgresticItems.GRAPE_SEEDS.stack());
         consumer.accept(AgresticBlocks.APPLE_SEEDS.stack());
         //Crops
-        consumer.accept(AgresticItems.OLIVES.stack());
-        consumer.accept(AgresticItems.IRONBERRIES.stack());
-        consumer.accept(AgresticItems.GRAPES.stack());
-        consumer.accept(AgresticItems.TOMATO.stack());
-        consumer.accept(AgresticItems.CHILLI_PEPPER.stack());
-        consumer.accept(AgresticItems.GHOST_PEPPER.stack());
+        consumer.accept(AgresticItems.OLIVES.toStack());
+        consumer.accept(AgresticItems.IRONBERRIES.toStack());
+        consumer.accept(AgresticItems.GRAPES.toStack());
+        consumer.accept(AgresticItems.TOMATO.toStack());
+        consumer.accept(AgresticItems.CHILLI_PEPPER.toStack());
+        consumer.accept(AgresticItems.GHOST_PEPPER.toStack());
         //Ingredients
-        consumer.accept(AgresticItems.TALLOW.stack());
-        consumer.accept(AgresticItems.GOLD_DUST.stack());
-        consumer.accept(AgresticItems.TINY_GOLD_DUST.stack());
-        consumer.accept(AgresticItems.IRON_DUST.stack());
-        consumer.accept(AgresticItems.TINY_IRON_DUST.stack());
+        consumer.accept(AgresticItems.TALLOW.toStack());
+        consumer.accept(AgresticItems.GOLD_DUST.toStack());
+        consumer.accept(AgresticItems.TINY_GOLD_DUST.toStack());
+        consumer.accept(AgresticItems.IRON_DUST.toStack());
+        consumer.accept(AgresticItems.TINY_IRON_DUST.toStack());
         ///consumer.accept(AgresticItems.TINY_GLOWSTONE_DUST.stack());
         //Drinks
-        consumer.accept(AgresticItems.IRONBERRY_JUICE_BOTTLE.stack());
-        consumer.accept(AgresticItems.VANTA_OIL_BOTTLE.stack());
-        consumer.accept(AgresticItems.ALE_WORT_BOTTLE.stack());
-        consumer.accept(AgresticItems.OLIVE_OIL_BOTTLE.stack());
-        consumer.accept(AgresticItems.GOLDEN_APPLE_JUICE_BOTTLE.stack());
-        consumer.accept(AgresticItems.APPLE_JUICE_BOTTLE.stack());
-        consumer.accept(AgresticItems.SWEET_BERRY_JUICE_BOTTLE.stack());
-        consumer.accept(AgresticItems.GRAPE_JUICE_BOTTLE.stack());
+        consumer.accept(AgresticItems.IRONBERRY_JUICE_BOTTLE.toStack());
+        consumer.accept(AgresticItems.VANTA_OIL_BOTTLE.toStack());
+        consumer.accept(AgresticItems.ALE_WORT_BOTTLE.toStack());
+        consumer.accept(AgresticItems.OLIVE_OIL_BOTTLE.toStack());
+        consumer.accept(AgresticItems.GOLDEN_APPLE_JUICE_BOTTLE.toStack());
+        consumer.accept(AgresticItems.APPLE_JUICE_BOTTLE.toStack());
+        consumer.accept(AgresticItems.SWEET_BERRY_JUICE_BOTTLE.toStack());
+        consumer.accept(AgresticItems.GRAPE_JUICE_BOTTLE.toStack());
         //Buckets
         consumer.accept(AgresticFluids.IRONBERRY_JUICE.getBucket().getDefaultInstance());
         consumer.accept(AgresticFluids.VANTA_OIL.getBucket().getDefaultInstance());
@@ -109,15 +113,15 @@ public class AgresticCreativeTab {
             consumer.accept(woodset.button().stack());
         }
         consumer.accept(AgresticBlocks.OLIVE.button().stack());
-        consumer.accept(AgresticItems.OLIVE_SIGN.stack());
-        consumer.accept(AgresticItems.OLIVE_HANGING_SIGN.stack());
-        consumer.accept(AgresticItems.OLIVE_BOAT.stack());
-        consumer.accept(AgresticItems.OLIVE_CHEST_BOAT.stack());
+        consumer.accept(AgresticItems.OLIVE_SIGN.toStack());
+        consumer.accept(AgresticItems.OLIVE_HANGING_SIGN.toStack());
+        consumer.accept(AgresticItems.OLIVE_BOAT.toStack());
+        consumer.accept(AgresticItems.OLIVE_CHEST_BOAT.toStack());
         consumer.accept(AgresticBlocks.IRONWOOD.button().stack());
-        consumer.accept(AgresticItems.IRONWOOD_SIGN.stack());
-        consumer.accept(AgresticItems.IRONWOOD_HANGING_SIGN.stack());
-        consumer.accept(AgresticItems.IRONWOOD_BOAT.stack());
-        consumer.accept(AgresticItems.IRONWOOD_CHEST_BOAT.stack());
+        consumer.accept(AgresticItems.IRONWOOD_SIGN.toStack());
+        consumer.accept(AgresticItems.IRONWOOD_HANGING_SIGN.toStack());
+        consumer.accept(AgresticItems.IRONWOOD_BOAT.toStack());
+        consumer.accept(AgresticItems.IRONWOOD_CHEST_BOAT.toStack());
     }
 
     private static void popAlchemy(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
@@ -125,14 +129,14 @@ public class AgresticCreativeTab {
         consumer.accept(AgresticBlocks.ALOE_VERA.stack());
         consumer.accept(AgresticBlocks.BLOOD_ORCHID.stack());
         consumer.accept(AgresticBlocks.CHAMOMILE.stack());
-        consumer.accept(AgresticItems.CLOUDSBLUFF.stack());
+        consumer.accept(AgresticItems.CLOUDSBLUFF.toStack());
         consumer.accept(AgresticBlocks.COHOSH.stack());
         consumer.accept(AgresticBlocks.HORSETAIL.stack());
         consumer.accept(AgresticBlocks.VANTA_LILY.stack());
         consumer.accept(AgresticBlocks.WIND_THISTLE.stack());
-        consumer.accept(AgresticItems.CORE_ROOT.stack());
-        consumer.accept(AgresticItems.GINSENG.stack());
-        consumer.accept(AgresticItems.MARSH_MALLOW.stack());
+        consumer.accept(AgresticItems.CORE_ROOT.toStack());
+        consumer.accept(AgresticItems.GINSENG.toStack());
+        consumer.accept(AgresticItems.MARSH_MALLOW.toStack());
         consumer.accept(AgresticBlocks.MOONCAP.stack());
         consumer.accept(AgresticBlocks.DEATHSTALK.stack());
         consumer.accept(AgresticBlocks.BASIC_CONDENSER.stack());
@@ -169,7 +173,7 @@ public class AgresticCreativeTab {
     }
 
     public static DeferredHolder<CreativeModeTab, CreativeModeTab> registerTab(String name, Supplier<ItemLike> icon, BiConsumer<CreativeModeTab.ItemDisplayParameters, CreativeModeTab.Output> displayItems, Consumer<CreativeModeTab.Builder> additionalProperties) {
-        return HELPER.TABS.register(name, (id) -> {
+        return TABS.register(name, (id) -> {
             CreativeModeTab.Builder builder = CreativeModeTab.builder();
             CreativeModeTab.Builder var10000 = builder.title(Component.translatable(id.toLanguageKey("itemGroup"))).icon(() -> new ItemStack(icon.get()));
             Objects.requireNonNull(displayItems);

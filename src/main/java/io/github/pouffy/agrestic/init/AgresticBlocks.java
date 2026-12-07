@@ -25,11 +25,13 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -139,8 +141,12 @@ public class AgresticBlocks {
     });
     public static final BlockDefinition<ChilliPepperBlock> CHILLI_PEPPERS = registerNoItem("chilli_peppers", () -> new ChilliPepperBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)));
 
-    public static void staticInit(IEventBus bus) {
+    public static void init(IEventBus bus) {
         HELPER.register(bus);
+    }
+
+    public static Collection<DeferredHolder<Block, ? extends Block>> getBlocks() {
+        return HELPER.getEntries();
     }
 
     public static class Woodset {
