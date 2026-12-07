@@ -6,7 +6,6 @@ package io.github.pouffy.agrestic;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.pouffydev.krystal_core.foundation.registry.RegistryHelper;
 import io.github.pouffy.agrestic.common.VersionHandler;
 import io.github.pouffy.agrestic.common.data.EvaporationBoosterManager;
 import io.github.pouffy.agrestic.compat.appleskin.AppleskinIntegration;
@@ -48,8 +47,6 @@ public class Agrestic {
     public static final Logger LOGGER = LogManager.getLogger();
 
     private final IEventBus modEventBus;
-    //TODO: Migrate registry stuff to Agrestic or just use Mantle and find a better way to automate loot/lang
-    private final RegistryHelper registryHelper;
 
     public Agrestic(IEventBus modEventBus, ModContainer modContainer) {
         //TODO: Drop Krystal Core dependency and just rely on Mantle
@@ -57,19 +54,18 @@ public class Agrestic {
         EvaporationBoosterManager.INSTANCE.init();
         this.modEventBus = modEventBus;
         INSTANCE = this;
-        this.registryHelper = new RegistryHelper(MODID, modEventBus);
         AgresticFluids.init(modEventBus);
         AgresticCreativeTab.init(modEventBus);
         AgresticBlocks.init(modEventBus);
         AgresticItems.init(modEventBus);
-        AgresticBlockEntities.staticInit();
-        AgresticEntities.staticInit();
-        AgresticRecipeTypes.staticInit();
-        AgresticIngredientTypes.staticInit();
-        AgresticDataComponents.staticInit();
-        AgresticEffects.staticInit();
-        AgresticAttachmentTypes.staticInit();
-        AgresticMenuTypes.staticInit();
+        AgresticBlockEntities.init(modEventBus);
+        AgresticEntities.init(modEventBus);
+        AgresticRecipeTypes.init(modEventBus);
+        AgresticIngredientTypes.init(modEventBus);
+        AgresticDataComponents.init(modEventBus);
+        AgresticEffects.init(modEventBus);
+        AgresticAttachmentTypes.init(modEventBus);
+        AgresticMenuTypes.init(modEventBus);
 
         NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, (event) -> afterDataReloadOrDataSync(event.getRegistryAccess()));
         modEventBus.addListener(AgresticBlockEntities::addBlockEntities);
@@ -101,10 +97,6 @@ public class Agrestic {
 
     public static IEventBus getEventBus() {
         return INSTANCE.modEventBus;
-    }
-
-    public static RegistryHelper getRegistryHelper() {
-        return INSTANCE.registryHelper;
     }
 
     @Contract("_ -> new")

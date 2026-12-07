@@ -8,13 +8,14 @@ import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.effect.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
 
 public class AgresticEffects {
-    public static final DeferredRegister<MobEffect> HELPER = Agrestic.getRegistryHelper().createRegister(Registries.MOB_EFFECT);
+    public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, Agrestic.MODID);
 
     public static final DeferredHolder<MobEffect, IronskinEffect> IRONSKIN = register("ironskin", IronskinEffect::new);
     public static final DeferredHolder<MobEffect, BlazingTrailEffect> BLAZING_TRAIL = register("blazing_trail", BlazingTrailEffect::new);
@@ -30,8 +31,10 @@ public class AgresticEffects {
     public static final DeferredHolder<MobEffect, TipsyEffect> TIPSY = register("tipsy", TipsyEffect::new);
 
     private static <P extends MobEffect> DeferredHolder<MobEffect, P> register(String name, Supplier<P> supplier) {
-        return HELPER.register(name, supplier);
+        return EFFECTS.register(name, supplier);
     }
 
-    public static void staticInit() {}
+    public static void init(IEventBus modEventBus) {
+        EFFECTS.register(modEventBus);
+    }
 }

@@ -10,6 +10,7 @@ import io.github.pouffy.agrestic.common.block.entity.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -20,22 +21,24 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber
 public class AgresticBlockEntities {
-    public static final DeferredRegister<BlockEntityType<?>> HELPER = Agrestic.getRegistryHelper().createRegister(Registries.BLOCK_ENTITY_TYPE);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Agrestic.MODID);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrushingTubBlockEntity>> CRUSHING_TUB = HELPER.register("crushing_tub", () -> BlockEntityType.Builder.of(CrushingTubBlockEntity::new, AgresticBlocks.CRUSHING_TUB.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EvaporatingBasinBlockEntity>> EVAPORATING_BASIN = HELPER.register("evaporating_basin", () -> BlockEntityType.Builder.of(EvaporatingBasinBlockEntity::new, AgresticBlocks.EVAPORATING_BASIN.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidBarrelBlockEntity>> FLUID_BARREL = HELPER.register("fluid_barrel", () -> BlockEntityType.Builder.of(FluidBarrelBlockEntity::new, AgresticBlocks.FLUID_BARREL.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrewingBarrelBlockEntity>> BREWING_BARREL = HELPER.register("brewing_barrel", () -> BlockEntityType.Builder.of(BrewingBarrelBlockEntity::new, AgresticBlocks.BREWING_BARREL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrushingTubBlockEntity>> CRUSHING_TUB = BLOCK_ENTITIES.register("crushing_tub", () -> BlockEntityType.Builder.of(CrushingTubBlockEntity::new, AgresticBlocks.CRUSHING_TUB.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EvaporatingBasinBlockEntity>> EVAPORATING_BASIN = BLOCK_ENTITIES.register("evaporating_basin", () -> BlockEntityType.Builder.of(EvaporatingBasinBlockEntity::new, AgresticBlocks.EVAPORATING_BASIN.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidBarrelBlockEntity>> FLUID_BARREL = BLOCK_ENTITIES.register("fluid_barrel", () -> BlockEntityType.Builder.of(FluidBarrelBlockEntity::new, AgresticBlocks.FLUID_BARREL.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BrewingBarrelBlockEntity>> BREWING_BARREL = BLOCK_ENTITIES.register("brewing_barrel", () -> BlockEntityType.Builder.of(BrewingBarrelBlockEntity::new, AgresticBlocks.BREWING_BARREL.get()).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CondenserBlockEntity>> BASIC_CONDENSER = HELPER.register("basic_condenser", () -> BlockEntityType.Builder.of(CondenserBlockEntity::new, AgresticBlocks.BASIC_CONDENSER.get()).build(null));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvancedCondenserBlockEntity>> ADVANCED_CONDENSER = HELPER.register("advanced_condenser", () -> BlockEntityType.Builder.of(AdvancedCondenserBlockEntity::new, AgresticBlocks.ADVANCED_CONDENSER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CondenserBlockEntity>> BASIC_CONDENSER = BLOCK_ENTITIES.register("basic_condenser", () -> BlockEntityType.Builder.of(CondenserBlockEntity::new, AgresticBlocks.BASIC_CONDENSER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AdvancedCondenserBlockEntity>> ADVANCED_CONDENSER = BLOCK_ENTITIES.register("advanced_condenser", () -> BlockEntityType.Builder.of(AdvancedCondenserBlockEntity::new, AgresticBlocks.ADVANCED_CONDENSER.get()).build(null));
 
     public static void addBlockEntities(BlockEntityTypeAddBlocksEvent event) {
         event.modify(BlockEntityType.SIGN, AgresticBlocks.OLIVE.sign().get(), AgresticBlocks.OLIVE.wallSign().get(), AgresticBlocks.IRONWOOD.sign().get(), AgresticBlocks.IRONWOOD.wallSign().get());
         event.modify(BlockEntityType.HANGING_SIGN, AgresticBlocks.OLIVE.hangingSign().get(), AgresticBlocks.OLIVE.hangingWallSign().get(), AgresticBlocks.IRONWOOD.hangingSign().get(), AgresticBlocks.IRONWOOD.hangingWallSign().get());
     }
 
-    public static void staticInit() {}
+    public static void init(IEventBus modEventBus) {
+        BLOCK_ENTITIES.register(modEventBus);
+    }
 
     @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
