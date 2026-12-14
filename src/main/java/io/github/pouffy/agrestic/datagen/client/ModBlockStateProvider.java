@@ -6,6 +6,8 @@ package io.github.pouffy.agrestic.datagen.client;
 
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.block.*;
+import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;
@@ -53,6 +55,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
             justParticle(woodset.wallSign(), Agrestic.location("block/wooden/%s/planks".formatted(name)));
             justParticle(woodset.hangingSign(), Agrestic.location("block/wooden/%s/stripped_log".formatted(name)));
             justParticle(woodset.hangingWallSign(), Agrestic.location("block/wooden/%s/stripped_log".formatted(name)));
+        }
+        if (CompatManager.NOMANSLAND.isLoaded()) {
+            NoMansLandIntegration.trimmedPlanksState(this);
+            NoMansLandIntegration.bookshelfState(this);
         }
         simpleExisting(AgresticBlocks.CRUSHING_TUB, Agrestic.location("block/crushing_tub"));
         simpleExisting(AgresticBlocks.EVAPORATING_BASIN, Agrestic.location("block/evaporating_basin"));

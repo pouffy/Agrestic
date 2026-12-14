@@ -5,6 +5,8 @@
 package io.github.pouffy.agrestic.datagen.client;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import net.minecraft.data.PackOutput;
 import slimeknights.mantle.fluid.texture.AbstractFluidTextureProvider;
@@ -43,6 +45,9 @@ public class ModFluidTextureProvider extends AbstractFluidTextureProvider {
         booze(AgresticFluids.SWEET_BERRY_WINE);
         booze(AgresticFluids.WINE);
         booze(AgresticFluids.AMBROSIA);
+        if (CompatManager.NOMANSLAND.isLoaded()) {
+            root(NoMansLandIntegration.MAPLE_SYRUP);
+        }
     }
 
     @Override

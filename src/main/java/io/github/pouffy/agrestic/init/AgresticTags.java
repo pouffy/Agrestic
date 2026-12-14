@@ -44,6 +44,9 @@ public class AgresticTags {
     public static final TagKey<Fluid> WINE = createFluidTag("wine");
     public static final TagKey<Fluid> AMBROSIA = createFluidTag("ambrosia");
 
+    public static final TagKey<Fluid> RESIN_OIL = createFluidTag("nomansland:resin_oil");
+    public static final TagKey<Fluid> RESIN_OIL_C = createFluidTag("c:resin_oil");
+
     public static final TagKey<EntityType<?>> DENSE_HERB_UNAFFECTED = createEntityTag("dense_herb_unaffected");
     public static final TagKey<EntityType<?>> PRICKLY_HERB_UNAFFECTED = createEntityTag("prickly_herb_unaffected");
 

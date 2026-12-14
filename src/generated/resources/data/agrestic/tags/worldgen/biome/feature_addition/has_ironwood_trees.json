@@ -3,10 +3,7 @@
     "#c:is_dry"
   ],
   "values": [
-    "#c:is_plains",
-    "#c:is_forest",
-    "#c:is_swamp",
-    "#c:is_hill",
-    "#c:is_jungle"
+    "#c:is_spooky",
+    "#c:is_forest"
   ]
 }

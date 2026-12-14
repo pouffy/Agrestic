@@ -5,6 +5,7 @@
 package io.github.pouffy.agrestic.datagen;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.datagen.client.*;
 import io.github.pouffy.agrestic.datagen.server.AgresticDatapackProvider;
 import io.github.pouffy.agrestic.datagen.server.ModAdvancementProvider;
@@ -24,7 +25,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = Agrestic.MODID)
-public class ExampleDataGenerator {
+public class AgresticDataGenerator {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {

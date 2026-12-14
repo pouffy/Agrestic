@@ -78,7 +78,7 @@ public class ChilliPepperBlock extends CropBlock {
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        return new ItemStack(AgresticItems.CHILLI_PEPPER_SEEDS.item());
+        return new ItemStack(AgresticItems.CHILLI_PEPPER_SEEDS.get());
     }
 
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {

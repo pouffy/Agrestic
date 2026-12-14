@@ -24,7 +24,7 @@
         "custom_effects": [
           {
             "duration": 9600,
-            "id": "minecraft:regeneration",
+            "id": "minecraft:speed",
             "neoforge:cures": [
               "protected_by_totem",
               "milk"

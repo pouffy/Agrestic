@@ -134,7 +134,7 @@ public class AgresticJEIConstants {
 
                 List<List<ItemStack>> inputs = new ArrayList<>();
                 inputs.add(foods);
-                inputs.add(List.of(AgresticItems.OLIVE_OIL_BOTTLE.stack()));
+                inputs.add(List.of(AgresticItems.OLIVE_OIL_BOTTLE.toStack()));
 
                 craftingGridHelper.createAndSetInputs(builder, VanillaTypes.ITEM_STACK, inputs, 0, 0);
                 craftingGridHelper.createAndSetOutputs(builder, VanillaTypes.ITEM_STACK, outPuts);

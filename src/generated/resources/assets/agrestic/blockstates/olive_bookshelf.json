@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "agrestic:block/olive_bookshelf"
+      },
+      {
+        "model": "agrestic:block/olive_bookshelf_alt"
+      }
+    ]
+  }
+}

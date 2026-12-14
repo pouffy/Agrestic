@@ -25,8 +25,8 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
 
     @SuppressWarnings("unchecked")
     protected void addTags(HolderLookup.Provider provider) {
-        this.tag(AgresticTags.FeatureAddition.HAS_IRONWOOD_TREES).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST, Tags.Biomes.IS_SWAMP, Tags.Biomes.IS_HILL, Tags.Biomes.IS_JUNGLE).remove(Tags.Biomes.IS_DRY);
-        this.tag(AgresticTags.FeatureAddition.HAS_OLIVE_TREES).addTags(Tags.Biomes.IS_PLAINS, Tags.Biomes.IS_FOREST, Tags.Biomes.IS_HILL).remove(Tags.Biomes.IS_SNOWY);
+        this.tag(AgresticTags.FeatureAddition.HAS_IRONWOOD_TREES).addTags(Tags.Biomes.IS_SPOOKY, Tags.Biomes.IS_FOREST).remove(Tags.Biomes.IS_DRY);
+        this.tag(AgresticTags.FeatureAddition.HAS_OLIVE_TREES).addTags(Tags.Biomes.IS_TEMPERATE_OVERWORLD, Tags.Biomes.IS_FOREST).remove(Tags.Biomes.IS_SNOWY, Tags.Biomes.IS_WET);
 
         this.tag(AgresticTags.FeatureAddition.HAS_ALOE_VERA).addTags(Tags.Biomes.IS_SANDY, Tags.Biomes.IS_SAVANNA, Tags.Biomes.IS_BADLANDS);
         this.tag(AgresticTags.FeatureAddition.HAS_BLOOD_ORCHID).addTags(Tags.Biomes.IS_JUNGLE);

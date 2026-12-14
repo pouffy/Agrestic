@@ -63,7 +63,7 @@ public record ShameFXPayload(int count, Vec3 pos, Vec3 movement, float width, fl
                         x += this.width * 0.5;
                         break;
                 }
-                world.addParticle(new ItemParticleOption(ParticleTypes.ITEM, AgresticItems.TOMATO.stack()), true, x, y, z, this.movement().x(), this.movement().y(), this.movement().z());
+                world.addParticle(new ItemParticleOption(ParticleTypes.ITEM, AgresticItems.TOMATO.toStack()), true, x, y, z, this.movement().x(), this.movement().y(), this.movement().z());
             }
         }
     }

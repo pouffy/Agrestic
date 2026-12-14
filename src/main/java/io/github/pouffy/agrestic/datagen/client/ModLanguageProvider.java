@@ -55,7 +55,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("agrestic.elixir.prefix", "Elixir of ");
         add("agrestic.elixir.separator", ", ");
 
-        AgresticEffects.HELPER.getEntries().forEach((effect) -> this.add(effect.get().getDescriptionId(), transform(effect.getId())));
+        AgresticEffects.EFFECTS.getEntries().forEach((effect) -> this.add(effect.get().getDescriptionId(), transform(effect.getId())));
 
         add("emi.category.agrestic.tub_crushing", "Tub Crushing");
         add("emi.category.agrestic.basin_evaporating", "Basin Evaporating");

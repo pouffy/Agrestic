@@ -103,7 +103,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         ).remove(
                 Items.CHORUS_FRUIT,
                 Items.ENCHANTED_GOLDEN_APPLE
-        );
+        ).addOptional(Agrestic.location("nomansland:hardtack"))
+         .addOptional(Agrestic.location("nomansland:grilled_mushrooms"))
+         .addOptional(Agrestic.location("nomansland:mashed_potatoes_with_mushrooms"))
+         .addOptional(Agrestic.location("nomansland:pine_nuts"))
+         .addOptional(Agrestic.location("nomansland:walnuts"))
+         .addOptional(Agrestic.location("nomansland:trail_mix"))
+        ;
 
         this.tag(Tags.Items.FOODS_BERRY).add(
                 AgresticItems.GRAPES.get(),

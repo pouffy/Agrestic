@@ -26,13 +26,13 @@ public class AgresticFluids {
     public static final FluidObject<UnplaceableFluid> ALE_WORT = create("ale_wort");
     public static final FluidObject<UnplaceableFluid> GOLDEN_APPLE_JUICE = create("golden_apple_juice");
     public static final FluidObject<UnplaceableFluid> VANTA_OIL = create("vanta_oil");
-    public static final FluidObject<UnplaceableFluid> ALE = createBooze("ale");
-    public static final FluidObject<UnplaceableFluid> CIDER = createBooze("cider");
-    public static final FluidObject<UnplaceableFluid> IRON_WINE = createBooze("iron_wine");
-    public static final FluidObject<UnplaceableFluid> MEAD = createBooze("mead");
-    public static final FluidObject<UnplaceableFluid> SWEET_BERRY_WINE = createBooze("sweet_berry_wine");
-    public static final FluidObject<UnplaceableFluid> WINE = createBooze("wine");
-    public static final FluidObject<UnplaceableFluid> AMBROSIA = createBooze("ambrosia");
+    public static final FluidObject<UnplaceableFluid> ALE = createNoBucket("ale");
+    public static final FluidObject<UnplaceableFluid> CIDER = createNoBucket("cider");
+    public static final FluidObject<UnplaceableFluid> IRON_WINE = createNoBucket("iron_wine");
+    public static final FluidObject<UnplaceableFluid> MEAD = createNoBucket("mead");
+    public static final FluidObject<UnplaceableFluid> SWEET_BERRY_WINE = createNoBucket("sweet_berry_wine");
+    public static final FluidObject<UnplaceableFluid> WINE = createNoBucket("wine");
+    public static final FluidObject<UnplaceableFluid> AMBROSIA = createNoBucket("ambrosia");
 
     public static void init(IEventBus bus) {
         FLUIDS.register(bus);
@@ -45,7 +45,7 @@ public class AgresticFluids {
         return toRet;
     }
 
-    public static FluidObject<UnplaceableFluid> createBooze(String name) {
+    public static FluidObject<UnplaceableFluid> createNoBucket(String name) {
         var toRet = FLUIDS.register(name).commonTag().unplacable();
         REGISTERED_FLUIDS.add(toRet);
         return toRet;

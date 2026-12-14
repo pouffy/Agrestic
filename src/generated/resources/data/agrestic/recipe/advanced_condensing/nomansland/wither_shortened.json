@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "type": "agrestic:advanced_condensing",
+  "base": {
+    "amount": 250,
+    "tag": "c:water"
+  },
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "ingredients": [
+    {
+      "item": "agrestic:deathstalk"
+    },
+    {
+      "type": "neoforge:block_tag",
+      "tag": "minecraft:wither_summon_base_blocks"
+    }
+  ],
+  "modifier": {
+    "item": "nomansland:awkward_residue"
+  },
+  "output": {
+    "components": {
+      "minecraft:potion_contents": {
+        "custom_effects": [
+          {
+            "duration": 450,
+            "id": "minecraft:wither",
+            "neoforge:cures": [
+              "protected_by_totem",
+              "milk"
+            ],
+            "show_icon": true
+          }
+        ],
+        "potion": "minecraft:water"
+      }
+    },
+    "count": 1,
+    "id": "agrestic:elixir"
+  },
+  "time": 400
+}

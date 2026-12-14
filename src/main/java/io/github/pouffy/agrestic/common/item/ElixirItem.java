@@ -36,7 +36,7 @@ public class ElixirItem extends Item {
     }
 
     public static ItemStack withEffect(Holder<MobEffect> effect, int duration, int amplifier) {
-        ItemStack stack = AgresticItems.ELIXIR.stack();
+        ItemStack stack = AgresticItems.ELIXIR.toStack();
         stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.of(Potions.WATER),
                 Optional.empty(), List.of(new MobEffectInstance(effect, duration, amplifier))));
         return stack;

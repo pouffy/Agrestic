@@ -133,16 +133,12 @@ public class AgresticItems {
         return ITEMS.getEntries();
     }
 
-    public static <T extends Item> DeferredItem<T> registerWithoutTab(String name, Supplier<T> item) {
-        return ITEMS.register(name, item);
-    }
-
     public static <T extends Item> DeferredItem<T> register(String name, Function<Item.Properties, T> constructor) {
         return register(name, () -> constructor.apply(new Item.Properties()));
     }
 
     public static <T extends Item> DeferredItem<T> register(String name, Supplier<T> item) {
-        return register(name, item);
+        return ITEMS.register(name, item);
     }
 
     public static <T extends Item> DeferredItem<T> registerBottle(String name, Function<Item.Properties, T> constructor) {

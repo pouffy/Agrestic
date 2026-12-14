@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "agrestic:block/ironwood_bookshelf"
+      },
+      {
+        "model": "agrestic:block/ironwood_bookshelf_alt"
+      }
+    ]
+  }
+}

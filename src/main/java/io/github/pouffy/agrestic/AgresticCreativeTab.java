@@ -5,6 +5,8 @@
 package io.github.pouffy.agrestic;
 
 import io.github.pouffy.agrestic.common.item.ElixirItem;
+import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticDataComponents;
 import io.github.pouffy.agrestic.init.AgresticFluids;
@@ -105,10 +107,16 @@ public class AgresticCreativeTab {
             consumer.accept(woodset.planks().stack());
             consumer.accept(woodset.stairs().stack());
             consumer.accept(woodset.slab().stack());
+            if (CompatManager.NOMANSLAND.isLoaded()) {
+                consumer.accept(NoMansLandIntegration.trimmedPlanks(woodset));
+            }
             consumer.accept(woodset.fence().stack());
             consumer.accept(woodset.fenceGate().stack());
             consumer.accept(woodset.door().stack());
             consumer.accept(woodset.trapdoor().stack());
+            if (CompatManager.NOMANSLAND.isLoaded()) {
+                consumer.accept(NoMansLandIntegration.bookshelf(woodset));
+            }
             consumer.accept(woodset.pressurePlate().stack());
             consumer.accept(woodset.button().stack());
         }

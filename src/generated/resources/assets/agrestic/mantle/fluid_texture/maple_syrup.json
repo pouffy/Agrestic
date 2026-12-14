@@ -1,0 +1,5 @@
+{
+  "color": "FFFFFFFF",
+  "flowing": "agrestic:fluid/maple_syrup_flowing",
+  "still": "agrestic:fluid/maple_syrup_still"
+}

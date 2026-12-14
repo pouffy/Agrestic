@@ -4,6 +4,8 @@
 
 package io.github.pouffy.agrestic.datagen.server.recipe;
 
+import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.datagen.server.FluidTransferProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
@@ -35,5 +37,9 @@ public class AgresticRecipeCollector {
         generator.addProvider(server, new AgresticEvaporationBoosters(packOutput, lookupProvider));
         generator.addProvider(server, new AgresticCraftingProvider(packOutput, lookupProvider));
         generator.addProvider(server, new AgresticFurnaceProvider(packOutput, lookupProvider));
+        if (CompatManager.NOMANSLAND.isLoaded()) {
+            generator.addProvider(server, new NoMansLandIntegration.FluidTransfer(packOutput, lookupProvider));
+            generator.addProvider(server, new NoMansLandIntegration.Condensing(packOutput, lookupProvider));
+        }
     }
 }

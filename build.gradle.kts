@@ -154,6 +154,9 @@ dependencies {
     compileOnly("maven.modrinth:ceramics:${property("ceramics_version")}")
     localRuntime("maven.modrinth:ceramics:${property("ceramics_version")}")
 
+    compileOnly("maven.modrinth:no-mans-land:1.6.4")
+    localRuntime("maven.modrinth:no-mans-land:1.6.4")
+
     implementation("org.projectlombok:lombok:1.18.46")
     runtimeOnly("me.djtheredstoner:DevAuth-neoforge:1.2.1")
 }

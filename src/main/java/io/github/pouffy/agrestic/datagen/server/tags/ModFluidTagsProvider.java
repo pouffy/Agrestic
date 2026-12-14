@@ -5,6 +5,8 @@
 package io.github.pouffy.agrestic.datagen.server.tags;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticTags;
 import net.minecraft.core.HolderLookup;
@@ -44,7 +46,11 @@ public class ModFluidTagsProvider extends FluidTagsProvider {
         addTags(AgresticFluids.SWEET_BERRY_WINE);
         addTags(AgresticFluids.WINE);
         addTags(AgresticFluids.AMBROSIA);
-
+        if (CompatManager.NOMANSLAND.isLoaded()) {
+            addTags(NoMansLandIntegration.MAPLE_SYRUP);
+            tag(AgresticTags.RESIN_OIL).addOptional(Agrestic.location("nomansland:resin_oil")).addOptional(Agrestic.location("nomansland:flowing_resin_oil"));
+            tag(AgresticTags.RESIN_OIL_C).addOptional(Agrestic.location("nomansland:resin_oil")).addOptional(Agrestic.location("nomansland:flowing_resin_oil"));
+        }
     }
 
     protected final void addToTag(TagKey<Fluid> tagKey, Fluid... fluids) {

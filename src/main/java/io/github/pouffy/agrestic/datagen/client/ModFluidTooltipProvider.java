@@ -5,7 +5,10 @@
 package io.github.pouffy.agrestic.datagen.client;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticFluids;
+import io.github.pouffy.agrestic.init.AgresticTags;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.fluids.FluidType;
 import slimeknights.mantle.datagen.MantleValues;
@@ -35,6 +38,12 @@ public class ModFluidTooltipProvider extends AbstractFluidTooltipProvider {
         booze(AgresticFluids.AMBROSIA);
         booze(AgresticFluids.SWEET_BERRY_WINE);
         booze(AgresticFluids.WINE);
+        if (CompatManager.NOMANSLAND.isLoaded()) {
+            drink(NoMansLandIntegration.MAPLE_SYRUP);
+            add("resin_oil", AgresticTags.RESIN_OIL_C)
+                    .addUnit("bottle", MantleValues.BOTTLE)
+                    .addUnit("drop", MantleValues.DROP);
+        }
     }
 
     private void drink(FluidObject<?> fluid) {

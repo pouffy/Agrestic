@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "agrestic:block/wooden/olive/trimmed_planks_top",
+    "side": "agrestic:block/wooden/olive/trimmed_planks_lower"
+  }
+}

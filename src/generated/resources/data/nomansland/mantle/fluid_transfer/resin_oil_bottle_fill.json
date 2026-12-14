@@ -1,0 +1,17 @@
+{
+  "type": "mantle:fill_item",
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "nomansland"
+    }
+  ],
+  "fluid": {
+    "amount": 250,
+    "tag": "c:resin_oil"
+  },
+  "input": {
+    "item": "minecraft:glass_bottle"
+  },
+  "result": "nomansland:resin_oil_bottle"
+}

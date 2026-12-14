@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "agrestic:block/trimmed_ironwood_planks_middle"
+    },
+    "down=false,up=true": {
+      "model": "agrestic:block/trimmed_ironwood_planks_upper"
+    },
+    "down=true,up=false": {
+      "model": "agrestic:block/trimmed_ironwood_planks_lower"
+    },
+    "down=true,up=true": {
+      "model": "agrestic:block/trimmed_ironwood_planks"
+    }
+  }
+}

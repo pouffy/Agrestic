@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "nomansland:resin_oil",
+      "required": false
+    },
+    {
+      "id": "nomansland:flowing_resin_oil",
+      "required": false
+    }
+  ]
+}

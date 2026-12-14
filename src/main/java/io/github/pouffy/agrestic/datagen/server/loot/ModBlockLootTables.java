@@ -85,7 +85,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 
         LootItemCondition.Builder cloudsbluffCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(AgresticBlocks.CLOUDSBLUFF.block())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HerbBlock.AGE, HerbBlock.MAX_AGE));
-        this.add(AgresticBlocks.CLOUDSBLUFF.block(), this.createCropDrops(AgresticBlocks.CLOUDSBLUFF.block(), AgresticItems.CLOUDSBLUFF.item(), AgresticItems.CLOUDSBLUFF.item(), cloudsbluffCondition));
+        this.add(AgresticBlocks.CLOUDSBLUFF.block(), this.createCropDrops(AgresticBlocks.CLOUDSBLUFF.block(), AgresticItems.CLOUDSBLUFF.get(), AgresticItems.CLOUDSBLUFF.get(), cloudsbluffCondition));
 
         LootItemCondition.Builder bloodOrchidCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(AgresticBlocks.BLOOD_ORCHID.block())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HerbBlock.AGE, HerbBlock.MAX_AGE));
@@ -97,7 +97,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 
         LootItemCondition.Builder marshallowCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(AgresticBlocks.MARSH_MALLOW.block())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HerbBlock.AGE, HerbBlock.MAX_AGE));
-        this.add(AgresticBlocks.MARSH_MALLOW.block(), this.createCropDrops(AgresticBlocks.MARSH_MALLOW.block(), AgresticItems.MARSH_MALLOW.item(), AgresticItems.MARSH_MALLOW.item(), marshallowCondition));
+        this.add(AgresticBlocks.MARSH_MALLOW.block(), this.createCropDrops(AgresticBlocks.MARSH_MALLOW.block(), AgresticItems.MARSH_MALLOW.get(), AgresticItems.MARSH_MALLOW.get(), marshallowCondition));
 
         LootItemCondition.Builder vantaLilyCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(AgresticBlocks.VANTA_LILY.block())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HerbBlock.AGE, HerbBlock.MAX_AGE));
@@ -117,7 +117,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 
         LootItemCondition.Builder coreRootCondition = LootItemBlockStatePropertyCondition.hasBlockStateProperties(AgresticBlocks.CORE_ROOT.block())
                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HerbBlock.AGE, HerbBlock.MAX_AGE));
-        this.add(AgresticBlocks.CORE_ROOT.block(), this.createCropDrops(AgresticBlocks.CORE_ROOT.block(), AgresticItems.CORE_ROOT.item(), AgresticItems.CORE_ROOT.item(), coreRootCondition));
+        this.add(AgresticBlocks.CORE_ROOT.block(), this.createCropDrops(AgresticBlocks.CORE_ROOT.block(), AgresticItems.CORE_ROOT.get(), AgresticItems.CORE_ROOT.get(), coreRootCondition));
     }
 
     private void bearingLeaves(Block leaves, Block sapling, @NotNull Item fruit, float[] fruitChances, float... chances) {
