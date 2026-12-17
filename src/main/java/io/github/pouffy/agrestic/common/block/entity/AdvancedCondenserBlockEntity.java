@@ -5,21 +5,15 @@
 package io.github.pouffy.agrestic.common.block.entity;
 
 import com.google.common.collect.Lists;
-import com.mojang.datafixers.util.Pair;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.AgresticClient;
 import io.github.pouffy.agrestic.client.ui.AdvancedCondenserMenu;
-import io.github.pouffy.agrestic.client.ui.CondenserMenu;
 import io.github.pouffy.agrestic.common.block.AdvancedCondenserBlock;
 import io.github.pouffy.agrestic.common.block.AdvancedRetortBlock;
 import io.github.pouffy.agrestic.common.block.CondenserBlock;
-import io.github.pouffy.agrestic.common.block.RetortBlock;
 import io.github.pouffy.agrestic.common.recipe.AdvancedCondensingRecipe;
 import io.github.pouffy.agrestic.common.recipe.AdvancedCondensingRecipeInput;
-import io.github.pouffy.agrestic.common.recipe.BasicCondensingRecipe;
-import io.github.pouffy.agrestic.common.recipe.CondensingRecipeInput;
 import io.github.pouffy.agrestic.core.block.AgresticBlockEntity;
-import io.github.pouffy.agrestic.core.block.AgresticContainerBlockEntity;
 import io.github.pouffy.agrestic.core.fluid.AgresticFluidTank;
 import io.github.pouffy.agrestic.core.item.AgresticItemContainer;
 import io.github.pouffy.agrestic.init.AgresticBlockEntities;
@@ -54,7 +48,6 @@ import net.minecraft.world.inventory.StackedContentsCompatible;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -62,16 +55,15 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 import org.apache.commons.lang3.tuple.Triple;
-import oshi.util.tuples.Triplet;
 import slimeknights.mantle.fluid.FluidTransferHelper;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements RecipeCraftingHolder, StackedContentsCompatible, Container, MenuProvider, Nameable {
 
@@ -213,7 +205,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
             FluidStack fluidStack = this.tank.getFluid();
             boolean flag = !newFluids.isEmpty() && FluidStack.isSameFluidSameComponents(fluidStack, newFluids);
             if (!flag) {
-                this.progressTotal = getTotalCookTime(this.level);
+                this.progressTotal = getTotalCookTime();
                 this.progress = 0;
             }
         }
@@ -225,7 +217,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         ItemStack itemstack = backInv.getStackInSlot(slot);
         boolean flag = !stack.isEmpty() && ItemStack.isSameItemSameComponents(itemstack, stack);
         if (slot == 1 && !flag) {
-            this.progressTotal = getTotalCookTime(this.level);
+            this.progressTotal = getTotalCookTime();
             this.progress = 0;
         }
         this.markUpdated();
@@ -236,7 +228,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         ItemStack itemstack = sideInv.getStackInSlot(slot);
         boolean flag = !stack.isEmpty() && ItemStack.isSameItemSameComponents(itemstack, stack);
         if (!flag) {
-            this.progressTotal = getTotalCookTime(this.level);
+            this.progressTotal = getTotalCookTime();
             this.progress = 0;
         }
         this.markUpdated();
@@ -247,7 +239,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         ItemStack itemstack = topInv.getStackInSlot(slot);
         boolean flag = !stack.isEmpty() && ItemStack.isSameItemSameComponents(itemstack, stack);
         if (!flag) {
-            this.progressTotal = getTotalCookTime(this.level);
+            this.progressTotal = getTotalCookTime();
             this.progress = 0;
         }
         this.markUpdated();
@@ -349,9 +341,8 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         return stacks;
     }
 
-    private int getTotalCookTime(Level level) {
-        AdvancedCondensingRecipeInput recipeInput = new AdvancedCondensingRecipeInput(getTank().getFluid(), getInputStacks(), getContainerStack(), getModifierStack());
-        return quickCheck.getRecipeFor(recipeInput, level).map((holder) -> (holder.value()).getTime()).orElse(400);
+    private int getTotalCookTime() {
+        return Optional.ofNullable(findRecipe()).map(recipe -> recipe.value().getTime()).orElse(300);
     }
 
     @Override
@@ -391,7 +382,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         this.combinedCap.setStackInSlot(index, stack);
         stack.limitSize(this.getMaxStackSize(stack));
         if ((index == 0 || index == 1) && !flag) {
-            this.progressTotal = getTotalCookTime(this.level);
+            this.progressTotal = getTotalCookTime();
             this.progress = 0;
             markUpdated();
         }
@@ -485,7 +476,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         if (isLit() || hasFuel && hasInputStacks()) {
             RecipeHolder<AdvancedCondensingRecipe> recipeholder;
             if (hasInputStacks()) {
-                recipeholder = quickCheck.getRecipeFor(new AdvancedCondensingRecipeInput(getTank().getFluid(), getInputStacks(), getContainerStack(), getModifierStack()), level).orElse(null);
+                recipeholder = findRecipe();
             } else {
                 recipeholder = null;
             }
@@ -511,7 +502,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
                 ++progress;
                 if (progress == progressTotal) {
                     progress = 0;
-                    progressTotal = getTotalCookTime(level);
+                    progressTotal = getTotalCookTime();
                     if (condense(level.registryAccess(), recipeholder)) {
                         setRecipeUsed(recipeholder);
                     }
@@ -742,5 +733,10 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
     public @Nullable AbstractContainerMenu createMenu(int syncId, Inventory inventory, Player player) {
         if (!isController()) return null;
         return new AdvancedCondenserMenu(syncId, inventory, this, this.data);
+    }
+
+    //TODO: Search for all recipes with a modifier first, if unsuccessful, search for recipes without one.
+    public @Nullable RecipeHolder<AdvancedCondensingRecipe> findRecipe() {
+        return null;
     }
 }
