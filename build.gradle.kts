@@ -139,6 +139,9 @@ dependencies {
     if (property("recipe_viewer") == "jei") {
         compileOnly("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
         localRuntime("mezz.jei:jei-${property("minecraft_version")}-neoforge:${property("jei_version")}")
+        // Loot Info
+        localRuntime("maven.modrinth:BaR4ijFC:E8YNrktj")
+        localRuntime("maven.modrinth:PEPVViac:hb0eBM52")
     }
 
 
