@@ -50,10 +50,10 @@ public class AgresticPlacedFeatures {
         HolderGetter<ConfiguredFeature<?, ?>> featureLookup = context.lookup(Registries.CONFIGURED_FEATURE);
 
         // Ironwood Tree
-        register(context, IRONWOOD_TREE, featureLookup.getOrThrow(AgresticConfiguredFeatures.IRONWOOD_TREE), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), AgresticBlocks.IRONWOOD_SAPLING.block()));
+        register(context, IRONWOOD_TREE, featureLookup.getOrThrow(AgresticConfiguredFeatures.IRONWOOD_TREE), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), AgresticBlocks.IRONWOOD_SAPLING.get()));
 
         // Olive Tree
-        register(context, OLIVE_TREE, featureLookup.getOrThrow(AgresticConfiguredFeatures.OLIVE_TREE), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), AgresticBlocks.OLIVE_SAPLING.block()));
+        register(context, OLIVE_TREE, featureLookup.getOrThrow(AgresticConfiguredFeatures.OLIVE_TREE), VegetationPlacements.treePlacement(PlacementUtils.countExtra(0, 0.05f, 1), AgresticBlocks.OLIVE_SAPLING.get()));
 
         //Herbs
         register(context, ALOE_VERA, featureLookup.getOrThrow(AgresticConfiguredFeatures.ALOE_VERA), RarityFilter.onAverageOnceEvery(5), InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING), BiomeFilter.biome());

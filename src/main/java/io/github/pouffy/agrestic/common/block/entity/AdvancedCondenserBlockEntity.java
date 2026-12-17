@@ -443,13 +443,13 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         Direction leftDir = facing.getClockWise();
         Direction middleDir = facing.getOpposite();
         Direction rightDir = facing.getCounterClockWise();
-        if (level.getBlockState(worldPosition.relative(leftDir)).getBlock() == AgresticBlocks.ADVANCED_RETORT.block() && level.getBlockState(worldPosition.relative(leftDir)).getValue(AdvancedRetortBlock.FACING) == leftDir) {
+        if (level.getBlockState(worldPosition.relative(leftDir)).getBlock() == AgresticBlocks.ADVANCED_RETORT.get() && level.getBlockState(worldPosition.relative(leftDir)).getValue(AdvancedRetortBlock.FACING) == leftDir) {
             left = true;
         }
-        if (level.getBlockState(worldPosition.relative(middleDir)).getBlock() == AgresticBlocks.ADVANCED_RETORT.block() && level.getBlockState(worldPosition.relative(middleDir)).getValue(AdvancedRetortBlock.FACING) == middleDir) {
+        if (level.getBlockState(worldPosition.relative(middleDir)).getBlock() == AgresticBlocks.ADVANCED_RETORT.get() && level.getBlockState(worldPosition.relative(middleDir)).getValue(AdvancedRetortBlock.FACING) == middleDir) {
             middle = true;
         }
-        if (level.getBlockState(worldPosition.relative(rightDir)).getBlock() == AgresticBlocks.ADVANCED_RETORT.block() && level.getBlockState(worldPosition.relative(rightDir)).getValue(AdvancedRetortBlock.FACING) == rightDir) {
+        if (level.getBlockState(worldPosition.relative(rightDir)).getBlock() == AgresticBlocks.ADVANCED_RETORT.get() && level.getBlockState(worldPosition.relative(rightDir)).getValue(AdvancedRetortBlock.FACING) == rightDir) {
             right = true;
         }
         retorts = Triple.of(left, middle, right);
@@ -534,7 +534,7 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         if (level == null) return;
         if (!isController()) return;
         if (progress <= 0 || !hasRetorts()) return;
-        if (level.getBlockState(worldPosition).getBlock() == AgresticBlocks.ADVANCED_CONDENSER.block()) {
+        if (level.getBlockState(worldPosition).getBlock() == AgresticBlocks.ADVANCED_CONDENSER.get()) {
             Direction blockFacing = level.getBlockState(worldPosition).getValue(AdvancedCondenserBlock.FACING);
             double yVel = 0.125;
             switch (blockFacing) {

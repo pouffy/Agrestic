@@ -70,21 +70,21 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         }
 
         for(AgresticBlocks.Woodset woodset : AgresticBlocks.WOODSETS) {
-            this.tag(ItemTags.SIGNS).add(woodset.sign().item());
-            this.tag(ItemTags.HANGING_SIGNS).add(woodset.hangingSign().item());
-            this.tag(ItemTags.PLANKS).add(woodset.planks().item());
-            this.tag(Tags.Items.FENCE_GATES_WOODEN).add(woodset.fenceGate().item());
-            this.tag(Tags.Items.FENCES_WOODEN).add(woodset.fence().item());
-            this.tag(ItemTags.WOODEN_FENCES).add(woodset.fence().item());
-            this.tag(ItemTags.WOODEN_STAIRS).add(woodset.stairs().item());
-            this.tag(ItemTags.WOODEN_BUTTONS).add(woodset.button().item());
-            this.tag(ItemTags.WOODEN_DOORS).add(woodset.door().item());
-            this.tag(ItemTags.WOODEN_SLABS).add(woodset.slab().item());
-            this.tag(ItemTags.WOODEN_PRESSURE_PLATES).add(woodset.pressurePlate().item());
-            this.tag(ItemTags.WOODEN_TRAPDOORS).add(woodset.trapdoor().item());
-            this.tag(ItemTags.LOGS).add(woodset.log().item());
-            this.tag(Tags.Items.STRIPPED_LOGS).add(woodset.strippedLog().item());
-            this.tag(Tags.Items.STRIPPED_WOODS).add(woodset.strippedWood().item());
+            this.tag(ItemTags.SIGNS).add(woodset.sign().asItem());
+            this.tag(ItemTags.HANGING_SIGNS).add(woodset.hangingSign().asItem());
+            this.tag(ItemTags.PLANKS).add(woodset.planks().asItem());
+            this.tag(Tags.Items.FENCE_GATES_WOODEN).add(woodset.fenceGate().asItem());
+            this.tag(Tags.Items.FENCES_WOODEN).add(woodset.fence().asItem());
+            this.tag(ItemTags.WOODEN_FENCES).add(woodset.fence().asItem());
+            this.tag(ItemTags.WOODEN_STAIRS).add(woodset.stairs().asItem());
+            this.tag(ItemTags.WOODEN_BUTTONS).add(woodset.button().asItem());
+            this.tag(ItemTags.WOODEN_DOORS).add(woodset.door().asItem());
+            this.tag(ItemTags.WOODEN_SLABS).add(woodset.slab().asItem());
+            this.tag(ItemTags.WOODEN_PRESSURE_PLATES).add(woodset.pressurePlate().asItem());
+            this.tag(ItemTags.WOODEN_TRAPDOORS).add(woodset.trapdoor().asItem());
+            this.tag(ItemTags.LOGS).add(woodset.log().asItem());
+            this.tag(Tags.Items.STRIPPED_LOGS).add(woodset.strippedLog().asItem());
+            this.tag(Tags.Items.STRIPPED_WOODS).add(woodset.strippedWood().asItem());
         }
         this.tag(AgresticTags.OLIVE_LOGS.itemTag()).add(AgresticBlocks.OLIVE.log().asItem(), AgresticBlocks.OLIVE.wood().asItem(), AgresticBlocks.OLIVE.strippedLog().asItem(), AgresticBlocks.OLIVE.strippedWood().asItem());
         this.tag(AgresticTags.IRONWOOD_LOGS.itemTag()).add(AgresticBlocks.IRONWOOD.log().asItem(), AgresticBlocks.IRONWOOD.wood().asItem(), AgresticBlocks.IRONWOOD.strippedLog().asItem(), AgresticBlocks.IRONWOOD.strippedWood().asItem());
@@ -122,7 +122,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 AgresticItems.TOMATO.get()
         );
         this.tag(Tags.Items.SEEDS).add(
-                AgresticBlocks.APPLE_SEEDS.item(),
+                AgresticBlocks.APPLE_SEEDS.asItem(),
                 AgresticItems.CHILLI_PEPPER_SEEDS.get()
         );
 

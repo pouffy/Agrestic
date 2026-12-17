@@ -8,30 +8,22 @@ import com.farcr.nomansland.NoMansLand;
 import com.farcr.nomansland.common.block.TrimmedPlankBlock;
 import com.farcr.nomansland.common.registry.NMLFluids;
 import com.farcr.nomansland.common.registry.items.NMLItems;
-import com.pouffydev.krystal_core.foundation.data.loot.SelfBlockLootType;
-import com.pouffydev.krystal_core.foundation.registry.definition.block.BlockDefinition;
-import com.pouffydev.krystal_core.foundation.registry.definition.block.BlockProperties;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.item.ElixirItem;
 import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AdvancedCondensingRecipeBuilder;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AgresticRecipeProvider;
 import io.github.pouffy.agrestic.init.*;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -40,6 +32,7 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.BlockTagIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import slimeknights.mantle.fluid.UnplaceableFluid;
 import slimeknights.mantle.fluid.transfer.AbstractFluidContainerTransferProvider;
 import slimeknights.mantle.registration.object.FluidObject;
@@ -55,32 +48,30 @@ public class NoMansLandIntegration {
 
     public static final FluidObject<UnplaceableFluid> MAPLE_SYRUP = AgresticFluids.createNoBucket("maple_syrup");
 
-    public static final TagKey<Item> MAPLE_LOGS = TagKey.create(Registries.ITEM, Agrestic.location("nomansland:maple_logs"));
+    public static final DeferredBlock<Block> TRIMMED_OLIVE_PLANKS = AgresticBlocks.register("trimmed_olive_planks",
+            () -> new TrimmedPlankBlock(ofFullCopy(AgresticBlocks.OLIVE.planks().get())));
 
-    public static final BlockDefinition<Block> TRIMMED_OLIVE_PLANKS = AgresticBlocks.register("trimmed_olive_planks",
-            () -> new TrimmedPlankBlock(ofFullCopy(AgresticBlocks.OLIVE.planks().get())), new BlockProperties(new SelfBlockLootType(), ""));
+    public static final DeferredBlock<Block> TRIMMED_IRONWOOD_PLANKS = AgresticBlocks.register("trimmed_ironwood_planks",
+            () -> new TrimmedPlankBlock(ofFullCopy(AgresticBlocks.IRONWOOD.planks().get())));
 
-    public static final BlockDefinition<Block> TRIMMED_IRONWOOD_PLANKS = AgresticBlocks.register("trimmed_ironwood_planks",
-            () -> new TrimmedPlankBlock(ofFullCopy(AgresticBlocks.IRONWOOD.planks().get())), new BlockProperties(new SelfBlockLootType(), ""));
+    public static final DeferredBlock<Block> OLIVE_BOOKSHELF = AgresticBlocks.register("olive_bookshelf",
+            () -> new Block(ofFullCopy(AgresticBlocks.OLIVE.planks().get())));
 
-    public static final BlockDefinition<Block> OLIVE_BOOKSHELF = AgresticBlocks.register("olive_bookshelf",
-            () -> new Block(ofFullCopy(AgresticBlocks.OLIVE.planks().get())), new BlockProperties(new SelfBlockLootType(), ""));
-
-    public static final BlockDefinition<Block> IRONWOOD_BOOKSHELF = AgresticBlocks.register("ironwood_bookshelf",
-            () -> new Block(ofFullCopy(AgresticBlocks.IRONWOOD.planks().get())), new BlockProperties(new SelfBlockLootType(), ""));
+    public static final DeferredBlock<Block> IRONWOOD_BOOKSHELF = AgresticBlocks.register("ironwood_bookshelf",
+            () -> new Block(ofFullCopy(AgresticBlocks.IRONWOOD.planks().get())));
 
     public static void tagResinOil(Consumer<List<Fluid>> fluids) {
         fluids.accept(List.of(NMLFluids.RESIN_OIL.get(), NMLFluids.FLOWING_RESIN_OIL.get()));
     }
 
     public static ItemStack trimmedPlanks(AgresticBlocks.Woodset woodset) {
-        if (woodset == AgresticBlocks.OLIVE) return TRIMMED_OLIVE_PLANKS.stack();
-        return TRIMMED_IRONWOOD_PLANKS.stack();
+        if (woodset == AgresticBlocks.OLIVE) return TRIMMED_OLIVE_PLANKS.toStack();
+        return TRIMMED_IRONWOOD_PLANKS.toStack();
     }
 
     public static ItemStack bookshelf(AgresticBlocks.Woodset woodset) {
-        if (woodset == AgresticBlocks.OLIVE) return OLIVE_BOOKSHELF.stack();
-        return IRONWOOD_BOOKSHELF.stack();
+        if (woodset == AgresticBlocks.OLIVE) return OLIVE_BOOKSHELF.toStack();
+        return IRONWOOD_BOOKSHELF.toStack();
     }
 
     public static void trimmedPlanksState(BlockStateProvider stateProvider) {

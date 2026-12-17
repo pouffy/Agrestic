@@ -55,24 +55,24 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         }
 
         for(AgresticBlocks.Woodset woodset : AgresticBlocks.WOODSETS) {
-            this.tag(BlockTags.STANDING_SIGNS).add(woodset.sign().block());
-            this.tag(BlockTags.WALL_SIGNS).add(woodset.wallSign().block());
-            this.tag(BlockTags.CEILING_HANGING_SIGNS).add(woodset.hangingSign().block());
-            this.tag(BlockTags.WALL_HANGING_SIGNS).add(woodset.hangingWallSign().block());
-            this.tag(BlockTags.PLANKS).add(woodset.planks().block());
-            this.tag(Tags.Blocks.FENCE_GATES_WOODEN).add(woodset.fenceGate().block());
-            this.tag(BlockTags.FENCE_GATES).add(woodset.fenceGate().block());
-            this.tag(Tags.Blocks.FENCES_WOODEN).add(woodset.fence().block());
-            this.tag(BlockTags.WOODEN_FENCES).add(woodset.fence().block());
-            this.tag(BlockTags.WOODEN_STAIRS).add(woodset.stairs().block());
-            this.tag(BlockTags.WOODEN_BUTTONS).add(woodset.button().block());
-            this.tag(BlockTags.WOODEN_DOORS).add(woodset.door().block());
-            this.tag(BlockTags.WOODEN_SLABS).add(woodset.slab().block());
-            this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(woodset.pressurePlate().block());
-            this.tag(BlockTags.WOODEN_TRAPDOORS).add(woodset.trapdoor().block());
-            this.tag(BlockTags.LOGS).add(woodset.log().block());
-            this.tag(Tags.Blocks.STRIPPED_LOGS).add(woodset.strippedLog().block());
-            this.tag(Tags.Blocks.STRIPPED_WOODS).add(woodset.strippedWood().block());
+            this.tag(BlockTags.STANDING_SIGNS).add(woodset.sign().get());
+            this.tag(BlockTags.WALL_SIGNS).add(woodset.wallSign().get());
+            this.tag(BlockTags.CEILING_HANGING_SIGNS).add(woodset.hangingSign().get());
+            this.tag(BlockTags.WALL_HANGING_SIGNS).add(woodset.hangingWallSign().get());
+            this.tag(BlockTags.PLANKS).add(woodset.planks().get());
+            this.tag(Tags.Blocks.FENCE_GATES_WOODEN).add(woodset.fenceGate().get());
+            this.tag(BlockTags.FENCE_GATES).add(woodset.fenceGate().get());
+            this.tag(Tags.Blocks.FENCES_WOODEN).add(woodset.fence().get());
+            this.tag(BlockTags.WOODEN_FENCES).add(woodset.fence().get());
+            this.tag(BlockTags.WOODEN_STAIRS).add(woodset.stairs().get());
+            this.tag(BlockTags.WOODEN_BUTTONS).add(woodset.button().get());
+            this.tag(BlockTags.WOODEN_DOORS).add(woodset.door().get());
+            this.tag(BlockTags.WOODEN_SLABS).add(woodset.slab().get());
+            this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(woodset.pressurePlate().get());
+            this.tag(BlockTags.WOODEN_TRAPDOORS).add(woodset.trapdoor().get());
+            this.tag(BlockTags.LOGS).add(woodset.log().get());
+            this.tag(Tags.Blocks.STRIPPED_LOGS).add(woodset.strippedLog().get());
+            this.tag(Tags.Blocks.STRIPPED_WOODS).add(woodset.strippedWood().get());
         }
 
         this.tag(AgresticTags.OLIVE_LOGS.blockTag()).add(AgresticBlocks.OLIVE.log().get(), AgresticBlocks.OLIVE.wood().get(), AgresticBlocks.OLIVE.strippedLog().get(), AgresticBlocks.OLIVE.strippedWood().get());

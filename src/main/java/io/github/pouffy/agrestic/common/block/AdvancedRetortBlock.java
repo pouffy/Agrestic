@@ -57,7 +57,7 @@ public class AdvancedRetortBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         BlockState condenser = level.getBlockState(pos.relative(state.getValue(FACING).getOpposite()));
-        if (condenser.getBlock() == AgresticBlocks.ADVANCED_CONDENSER.block()) {
+        if (condenser.getBlock() == AgresticBlocks.ADVANCED_CONDENSER.get()) {
             return condenser.useWithoutItem(level, player, hitResult.withPosition(pos.relative(state.getValue(FACING).getOpposite())));
         }
         return InteractionResult.PASS;
@@ -66,7 +66,7 @@ public class AdvancedRetortBlock extends HorizontalDirectionalBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BlockState condenser = level.getBlockState(pos.relative(state.getValue(FACING).getOpposite()));
-        if (condenser.getBlock() == AgresticBlocks.ADVANCED_CONDENSER.block()) {
+        if (condenser.getBlock() == AgresticBlocks.ADVANCED_CONDENSER.get()) {
             return condenser.useItemOn(stack, level, player, hand, hitResult.withPosition(pos.relative(state.getValue(FACING).getOpposite())));
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

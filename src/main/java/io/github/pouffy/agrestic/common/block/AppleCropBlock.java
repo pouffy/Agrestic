@@ -88,7 +88,7 @@ public class AppleCropBlock extends CropBlock {
     }
 
     private void transformToSapling(Level level, BlockPos pos) {
-        level.setBlock(pos, AgresticBlocks.APPLE_SAPLING.block().defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
+        level.setBlock(pos, AgresticBlocks.APPLE_SAPLING.get().defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
     }
 
     @Override

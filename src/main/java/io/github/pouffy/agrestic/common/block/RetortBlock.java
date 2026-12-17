@@ -59,7 +59,7 @@ public class RetortBlock extends HorizontalDirectionalBlock {
         BlockState condenser = level.getBlockState(pos.relative(state.getValue(FACING).getOpposite()));
         Direction cFacing = condenser.getValue(CondenserBlock.FACING);
         if (cFacing.getOpposite() == state.getValue(FACING) || cFacing == state.getValue(FACING)) return InteractionResult.PASS;
-        if (condenser.getBlock() == AgresticBlocks.BASIC_CONDENSER.block()) {
+        if (condenser.getBlock() == AgresticBlocks.BASIC_CONDENSER.get()) {
             return condenser.useWithoutItem(level, player, hitResult.withPosition(pos.relative(state.getValue(FACING).getOpposite())));
         }
         return InteractionResult.PASS;
@@ -70,7 +70,7 @@ public class RetortBlock extends HorizontalDirectionalBlock {
         BlockState condenser = level.getBlockState(pos.relative(state.getValue(FACING).getOpposite()));
         Direction cFacing = condenser.getValue(CondenserBlock.FACING);
         if (cFacing.getOpposite() == state.getValue(FACING) || cFacing == state.getValue(FACING)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (condenser.getBlock() == AgresticBlocks.BASIC_CONDENSER.block()) {
+        if (condenser.getBlock() == AgresticBlocks.BASIC_CONDENSER.get()) {
             return condenser.useItemOn(stack, level, player, hand, hitResult.withPosition(pos.relative(state.getValue(FACING).getOpposite())));
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

@@ -127,10 +127,7 @@ repositories {
 }
 
 dependencies {
-    implementation("maven.modrinth:krystal-core:${property("krystal_version")}")
     implementation("slimeknights.mantle:Mantle:${property("mantle_version")}")
-
-
 
     if (property("recipe_viewer") == "emi") {
         compileOnlyApi("dev.emi:emi-neoforge:${property("emi_version")}:api")
@@ -167,8 +164,8 @@ val generateModMetadata by tasks.registering(ProcessResources::class) {
         "minecraft_version_range" to project.findProperty("minecraft_version_range") as String,
         "neo_version" to project.findProperty("neo_version") as String,
         "neo_version_range" to project.findProperty("neo_version_range") as String,
-        "krystal_version" to project.findProperty("krystal_version") as String,
-        "krystal_version_range" to project.findProperty("krystal_version_range") as String,
+        "mantle_version" to project.findProperty("mantle_version") as String,
+        "mantle_version_range" to project.findProperty("mantle_version_range") as String,
         "loader_version_range" to project.findProperty("loader_version_range") as String,
         "mod_id" to project.findProperty("mod_id") as String,
         "mod_name" to project.findProperty("mod_name") as String,

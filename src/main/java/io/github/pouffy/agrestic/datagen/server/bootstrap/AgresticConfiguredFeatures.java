@@ -61,13 +61,13 @@ public class AgresticConfiguredFeatures {
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
         // Ironwood Tree
-        register(context, IRONWOOD_TREE, Feature.TREE, createStraightBlobTree(AgresticBlocks.IRONWOOD.log().block(), AgresticBlocks.IRONWOOD.leaves().block(), 6, 7, 0, 2).ignoreVines().build());
+        register(context, IRONWOOD_TREE, Feature.TREE, createStraightBlobTree(AgresticBlocks.IRONWOOD.log().get(), AgresticBlocks.IRONWOOD.leaves().get(), 6, 7, 0, 2).ignoreVines().build());
 
         // Olive Tree
-        register(context, OLIVE_TREE, Feature.TREE, createStraightBlobTree(AgresticBlocks.OLIVE.log().block(), AgresticBlocks.OLIVE.leaves().block(), 4, 3, 0, 2).ignoreVines().build());
+        register(context, OLIVE_TREE, Feature.TREE, createStraightBlobTree(AgresticBlocks.OLIVE.log().get(), AgresticBlocks.OLIVE.leaves().get(), 4, 3, 0, 2).ignoreVines().build());
 
         // Apple Tree
-        register(context, APPLE_TREE, Feature.TREE, createStraightBlobTree(Blocks.OAK_LOG, AgresticBlocks.APPLE_LEAVES.block(), 4, 2, 0, 2).ignoreVines().build());
+        register(context, APPLE_TREE, Feature.TREE, createStraightBlobTree(Blocks.OAK_LOG, AgresticBlocks.APPLE_LEAVES.get(), 4, 2, 0, 2).ignoreVines().build());
 
 
         // Herbs

@@ -44,19 +44,19 @@ public class AgresticCreativeTab {
         ///consumer.accept(AgresticBlocks.FERTILE_SOIL.stack());
 
         for (AgresticBlocks.Woodset woodset : AgresticBlocks.WOODSETS) {
-            consumer.accept(woodset.log().stack());
-            consumer.accept(woodset.wood().stack());
-            consumer.accept(woodset.strippedLog().stack());
-            consumer.accept(woodset.strippedWood().stack());
-            consumer.accept(woodset.leaves().stack());
+            consumer.accept(woodset.log().toStack());
+            consumer.accept(woodset.wood().toStack());
+            consumer.accept(woodset.strippedLog().toStack());
+            consumer.accept(woodset.strippedWood().toStack());
+            consumer.accept(woodset.leaves().toStack());
         }
-        consumer.accept(AgresticBlocks.APPLE_LEAVES.stack());
-        consumer.accept(AgresticBlocks.APPLE_SAPLING.stack());
-        consumer.accept(AgresticBlocks.OLIVE_SAPLING.stack());
-        consumer.accept(AgresticBlocks.IRONWOOD_SAPLING.stack());
-        consumer.accept(AgresticBlocks.CRUSHING_TUB.stack());
-        consumer.accept(AgresticBlocks.EVAPORATING_BASIN.stack());
-        consumer.accept(AgresticBlocks.FLUID_BARREL.stack());
+        consumer.accept(AgresticBlocks.APPLE_LEAVES.toStack());
+        consumer.accept(AgresticBlocks.APPLE_SAPLING.toStack());
+        consumer.accept(AgresticBlocks.OLIVE_SAPLING.toStack());
+        consumer.accept(AgresticBlocks.IRONWOOD_SAPLING.toStack());
+        consumer.accept(AgresticBlocks.CRUSHING_TUB.toStack());
+        consumer.accept(AgresticBlocks.EVAPORATING_BASIN.toStack());
+        consumer.accept(AgresticBlocks.FLUID_BARREL.toStack());
         ///consumer.accept(AgresticBlocks.UNFIRED_DRYING_BASIN.stack());
         ///consumer.accept(AgresticBlocks.STAKE.stack());
         ///consumer.accept(AgresticBlocks.ROPE.stack());
@@ -64,7 +64,7 @@ public class AgresticCreativeTab {
         consumer.accept(AgresticItems.CHILLI_PEPPER_SEEDS.toStack());
         ///consumer.accept(AgresticItems.TOMATO_SEEDS.stack());
         ///consumer.accept(AgresticItems.GRAPE_SEEDS.stack());
-        consumer.accept(AgresticBlocks.APPLE_SEEDS.stack());
+        consumer.accept(AgresticBlocks.APPLE_SEEDS.toStack());
         //Crops
         consumer.accept(AgresticItems.OLIVES.toStack());
         consumer.accept(AgresticItems.IRONBERRIES.toStack());
@@ -97,35 +97,35 @@ public class AgresticCreativeTab {
         consumer.accept(AgresticFluids.APPLE_JUICE.getBucket().getDefaultInstance());
         consumer.accept(AgresticFluids.SWEET_BERRY_JUICE.getBucket().getDefaultInstance());
         consumer.accept(AgresticFluids.GRAPE_JUICE.getBucket().getDefaultInstance());
-        consumer.accept(AgresticBlocks.BREWING_BARREL.stack());
+        consumer.accept(AgresticBlocks.BREWING_BARREL.toStack());
         generateBooze(output, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY);
     }
 
     private static void popDecoration(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         Consumer<ItemStack> consumer = output::accept;
         for (AgresticBlocks.Woodset woodset : AgresticBlocks.WOODSETS) {
-            consumer.accept(woodset.planks().stack());
-            consumer.accept(woodset.stairs().stack());
-            consumer.accept(woodset.slab().stack());
+            consumer.accept(woodset.planks().toStack());
+            consumer.accept(woodset.stairs().toStack());
+            consumer.accept(woodset.slab().toStack());
             if (CompatManager.NOMANSLAND.isLoaded()) {
                 consumer.accept(NoMansLandIntegration.trimmedPlanks(woodset));
             }
-            consumer.accept(woodset.fence().stack());
-            consumer.accept(woodset.fenceGate().stack());
-            consumer.accept(woodset.door().stack());
-            consumer.accept(woodset.trapdoor().stack());
+            consumer.accept(woodset.fence().toStack());
+            consumer.accept(woodset.fenceGate().toStack());
+            consumer.accept(woodset.door().toStack());
+            consumer.accept(woodset.trapdoor().toStack());
             if (CompatManager.NOMANSLAND.isLoaded()) {
                 consumer.accept(NoMansLandIntegration.bookshelf(woodset));
             }
-            consumer.accept(woodset.pressurePlate().stack());
-            consumer.accept(woodset.button().stack());
+            consumer.accept(woodset.pressurePlate().toStack());
+            consumer.accept(woodset.button().toStack());
         }
-        consumer.accept(AgresticBlocks.OLIVE.button().stack());
+        consumer.accept(AgresticBlocks.OLIVE.button().toStack());
         consumer.accept(AgresticItems.OLIVE_SIGN.toStack());
         consumer.accept(AgresticItems.OLIVE_HANGING_SIGN.toStack());
         consumer.accept(AgresticItems.OLIVE_BOAT.toStack());
         consumer.accept(AgresticItems.OLIVE_CHEST_BOAT.toStack());
-        consumer.accept(AgresticBlocks.IRONWOOD.button().stack());
+        consumer.accept(AgresticBlocks.IRONWOOD.button().toStack());
         consumer.accept(AgresticItems.IRONWOOD_SIGN.toStack());
         consumer.accept(AgresticItems.IRONWOOD_HANGING_SIGN.toStack());
         consumer.accept(AgresticItems.IRONWOOD_BOAT.toStack());
@@ -134,23 +134,23 @@ public class AgresticCreativeTab {
 
     private static void popAlchemy(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         Consumer<ItemStack> consumer = output::accept;
-        consumer.accept(AgresticBlocks.ALOE_VERA.stack());
-        consumer.accept(AgresticBlocks.BLOOD_ORCHID.stack());
-        consumer.accept(AgresticBlocks.CHAMOMILE.stack());
+        consumer.accept(AgresticBlocks.ALOE_VERA.toStack());
+        consumer.accept(AgresticBlocks.BLOOD_ORCHID.toStack());
+        consumer.accept(AgresticBlocks.CHAMOMILE.toStack());
         consumer.accept(AgresticItems.CLOUDSBLUFF.toStack());
-        consumer.accept(AgresticBlocks.COHOSH.stack());
-        consumer.accept(AgresticBlocks.HORSETAIL.stack());
-        consumer.accept(AgresticBlocks.VANTA_LILY.stack());
-        consumer.accept(AgresticBlocks.WIND_THISTLE.stack());
+        consumer.accept(AgresticBlocks.COHOSH.toStack());
+        consumer.accept(AgresticBlocks.HORSETAIL.toStack());
+        consumer.accept(AgresticBlocks.VANTA_LILY.toStack());
+        consumer.accept(AgresticBlocks.WIND_THISTLE.toStack());
         consumer.accept(AgresticItems.CORE_ROOT.toStack());
         consumer.accept(AgresticItems.GINSENG.toStack());
         consumer.accept(AgresticItems.MARSH_MALLOW.toStack());
-        consumer.accept(AgresticBlocks.MOONCAP.stack());
-        consumer.accept(AgresticBlocks.DEATHSTALK.stack());
-        consumer.accept(AgresticBlocks.BASIC_CONDENSER.stack());
-        consumer.accept(AgresticBlocks.BASIC_RETORT.stack());
-        consumer.accept(AgresticBlocks.ADVANCED_CONDENSER.stack());
-        consumer.accept(AgresticBlocks.ADVANCED_RETORT.stack());
+        consumer.accept(AgresticBlocks.MOONCAP.toStack());
+        consumer.accept(AgresticBlocks.DEATHSTALK.toStack());
+        consumer.accept(AgresticBlocks.BASIC_CONDENSER.toStack());
+        consumer.accept(AgresticBlocks.BASIC_RETORT.toStack());
+        consumer.accept(AgresticBlocks.ADVANCED_CONDENSER.toStack());
+        consumer.accept(AgresticBlocks.ADVANCED_RETORT.toStack());
         ElixirItem.getElixirs().forEach(consumer);
     }
 

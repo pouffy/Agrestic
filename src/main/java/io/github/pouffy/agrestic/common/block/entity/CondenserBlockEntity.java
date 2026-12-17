@@ -164,10 +164,10 @@ public class CondenserBlockEntity extends AgresticContainerBlockEntity implement
         Direction facing = getBlockState().getValue(CondenserBlock.FACING);
         Direction leftDir = facing.getClockWise();
         Direction rightDir = facing.getCounterClockWise();
-        if (level.getBlockState(worldPosition.relative(leftDir)).getBlock() == AgresticBlocks.BASIC_RETORT.block() && level.getBlockState(worldPosition.relative(leftDir)).getValue(RetortBlock.FACING) == leftDir) {
+        if (level.getBlockState(worldPosition.relative(leftDir)).getBlock() == AgresticBlocks.BASIC_RETORT.get() && level.getBlockState(worldPosition.relative(leftDir)).getValue(RetortBlock.FACING) == leftDir) {
             left = true;
         }
-        if (level.getBlockState(worldPosition.relative(rightDir)).getBlock() == AgresticBlocks.BASIC_RETORT.block() && level.getBlockState(worldPosition.relative(rightDir)).getValue(RetortBlock.FACING) == rightDir) {
+        if (level.getBlockState(worldPosition.relative(rightDir)).getBlock() == AgresticBlocks.BASIC_RETORT.get() && level.getBlockState(worldPosition.relative(rightDir)).getValue(RetortBlock.FACING) == rightDir) {
             right = true;
         }
         retorts = Pair.of(left, right);
@@ -459,7 +459,7 @@ public class CondenserBlockEntity extends AgresticContainerBlockEntity implement
         if (level == null) return;
         if (!isController()) return;
         if (progress <= 0 || !hasRetorts()) return;
-        if (level.getBlockState(worldPosition).getBlock() == AgresticBlocks.BASIC_CONDENSER.block()) {
+        if (level.getBlockState(worldPosition).getBlock() == AgresticBlocks.BASIC_CONDENSER.get()) {
             Direction blockFacing = level.getBlockState(worldPosition).getValue(CondenserBlock.FACING);
             double yVel = 0.125;
             if (blockFacing == Direction.NORTH || blockFacing == Direction.SOUTH) {

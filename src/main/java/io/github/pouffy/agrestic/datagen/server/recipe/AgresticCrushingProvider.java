@@ -47,10 +47,6 @@ public class AgresticCrushingProvider extends AgresticRecipeProvider {
         recipe(new FluidStack(MantleFluids.honey.getStill(), 250), Ingredient.of(Items.HONEYCOMB), output, "honeycomb");
         recipe(new FluidStack(AgresticFluids.GOLDEN_APPLE_JUICE.get(), 100), Ingredient.of(Items.GOLDEN_APPLE), new RollableResult(new ItemStack(AgresticBlocks.APPLE_SEEDS), 0.75f), output, "golden_apple");
         recipe(new FluidStack(AgresticFluids.VANTA_OIL.get(), 250), Ingredient.of(AgresticBlocks.VANTA_LILY), output, "vanta_lily");
-        if (CompatManager.NOMANSLAND.isLoaded()) {
-            new CrushingTubRecipeBuilder(Ingredient.of(NoMansLandIntegration.MAPLE_LOGS), new FluidStack(NoMansLandIntegration.MAPLE_SYRUP.get(), 50))
-                    .save(output.withConditions(CompatManager.NOMANSLAND.condition()), Agrestic.location("crushing_tub/nomansland/maple_logs"));
-        }
     }
 
     public void recipe(FluidStack output, Ingredient ingredient, RecipeOutput recipeOutput, String path) {
