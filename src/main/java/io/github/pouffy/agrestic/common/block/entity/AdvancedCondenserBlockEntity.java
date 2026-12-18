@@ -23,10 +23,7 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import lombok.Getter;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -735,8 +732,17 @@ public class AdvancedCondenserBlockEntity extends AgresticBlockEntity implements
         return new AdvancedCondenserMenu(syncId, inventory, this, this.data);
     }
 
-    //TODO: Search for all recipes with a modifier first, if unsuccessful, search for recipes without one.
     public @Nullable RecipeHolder<AdvancedCondensingRecipe> findRecipe() {
-        return null;
+        RecipeHolder<AdvancedCondensingRecipe> foundRecipe = null;
+        if (this.level == null) return null;
+        AdvancedCondensingRecipeInput recipeInput = new AdvancedCondensingRecipeInput(getTank().getFluid(), getInputStacks(), getContainerStack(), getModifierStack());
+        for (var modifier : this.level.getRecipeManager().getAllRecipesFor(AgresticRecipeTypes.ADVANCED_CONDENSING.get()).stream().filter(r -> r.value().getModifier().isPresent()).toList()) {
+            if (modifier.value().matches(recipeInput, this.level))
+                foundRecipe = modifier;
+        }
+        if (foundRecipe == null) {
+            foundRecipe = quickCheck.getRecipeFor(recipeInput, this.level).orElse(null);
+        }
+        return foundRecipe;
     }
 }
