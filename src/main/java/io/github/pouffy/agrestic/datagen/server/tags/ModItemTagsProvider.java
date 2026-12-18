@@ -6,6 +6,7 @@ package io.github.pouffy.agrestic.datagen.server.tags;
 
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.item.DrinkableItem;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
@@ -85,7 +86,15 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             this.tag(ItemTags.LOGS).add(woodset.log().asItem());
             this.tag(Tags.Items.STRIPPED_LOGS).add(woodset.strippedLog().asItem());
             this.tag(Tags.Items.STRIPPED_WOODS).add(woodset.strippedWood().asItem());
+
+            if (CompatManager.NOMANSLAND.isLoaded()) {
+                String woodType = woodset.sign().get().type().name().replace("agrestic:", "");
+
+                this.tag(AgresticTags.BOOKSHELVES.itemTag()).addOptional(Agrestic.location(woodType + "_bookshelf"));
+                this.tag(AgresticTags.TRIMMED_PLANKS.itemTag()).addOptional(Agrestic.location("trimmed_" + woodType + "_planks"));
+            }
         }
+
         this.tag(AgresticTags.OLIVE_LOGS.itemTag()).add(AgresticBlocks.OLIVE.log().asItem(), AgresticBlocks.OLIVE.wood().asItem(), AgresticBlocks.OLIVE.strippedLog().asItem(), AgresticBlocks.OLIVE.strippedWood().asItem());
         this.tag(AgresticTags.IRONWOOD_LOGS.itemTag()).add(AgresticBlocks.IRONWOOD.log().asItem(), AgresticBlocks.IRONWOOD.wood().asItem(), AgresticBlocks.IRONWOOD.strippedLog().asItem(), AgresticBlocks.IRONWOOD.strippedWood().asItem());
         this.tag(ItemTags.LOGS_THAT_BURN).addTags(AgresticTags.OLIVE_LOGS.itemTag(), AgresticTags.IRONWOOD_LOGS.itemTag());

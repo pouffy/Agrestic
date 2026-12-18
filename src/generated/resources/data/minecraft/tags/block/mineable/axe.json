@@ -1,0 +1,57 @@
+{
+  "values": [
+    "agrestic:olive_sign",
+    "agrestic:olive_wall_sign",
+    "agrestic:olive_hanging_sign",
+    "agrestic:olive_wall_hanging_sign",
+    "agrestic:olive_planks",
+    "agrestic:olive_stairs",
+    "agrestic:olive_slab",
+    "agrestic:olive_fence_gate",
+    "agrestic:olive_fence",
+    "agrestic:olive_door",
+    "agrestic:olive_trapdoor",
+    "agrestic:olive_pressure_plate",
+    "agrestic:olive_button",
+    "agrestic:stripped_olive_log",
+    "agrestic:stripped_olive_wood",
+    "agrestic:olive_log",
+    "agrestic:olive_wood",
+    {
+      "id": "agrestic:olive_bookshelf",
+      "required": false
+    },
+    {
+      "id": "agrestic:trimmed_olive_planks",
+      "required": false
+    },
+    "agrestic:ironwood_sign",
+    "agrestic:ironwood_wall_sign",
+    "agrestic:ironwood_hanging_sign",
+    "agrestic:ironwood_wall_hanging_sign",
+    "agrestic:ironwood_planks",
+    "agrestic:ironwood_stairs",
+    "agrestic:ironwood_slab",
+    "agrestic:ironwood_fence_gate",
+    "agrestic:ironwood_fence",
+    "agrestic:ironwood_door",
+    "agrestic:ironwood_trapdoor",
+    "agrestic:ironwood_pressure_plate",
+    "agrestic:ironwood_button",
+    "agrestic:stripped_ironwood_log",
+    "agrestic:stripped_ironwood_wood",
+    "agrestic:ironwood_log",
+    "agrestic:ironwood_wood",
+    {
+      "id": "agrestic:ironwood_bookshelf",
+      "required": false
+    },
+    {
+      "id": "agrestic:trimmed_ironwood_planks",
+      "required": false
+    },
+    "agrestic:crushing_tub",
+    "agrestic:fluid_barrel",
+    "agrestic:brewing_barrel"
+  ]
+}

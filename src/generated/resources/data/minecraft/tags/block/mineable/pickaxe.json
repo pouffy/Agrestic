@@ -1,0 +1,9 @@
+{
+  "values": [
+    "agrestic:evaporating_basin",
+    "agrestic:basic_condenser",
+    "agrestic:basic_retort",
+    "agrestic:advanced_condenser",
+    "agrestic:advanced_retort"
+  ]
+}

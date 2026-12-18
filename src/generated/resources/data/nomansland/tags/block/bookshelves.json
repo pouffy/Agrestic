@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "agrestic:olive_bookshelf",
+      "required": false
+    },
+    {
+      "id": "agrestic:ironwood_bookshelf",
+      "required": false
+    }
+  ]
+}

@@ -47,6 +47,10 @@ public class AgresticTags {
     public static final TagKey<Fluid> RESIN_OIL = createFluidTag("nomansland:resin_oil");
     public static final TagKey<Fluid> RESIN_OIL_C = createFluidTag("c:resin_oil");
 
+
+    public static final SharedTag BOOKSHELVES = createSharedTag("nomansland", "bookshelves");
+    public static final SharedTag TRIMMED_PLANKS = createSharedTag("nomansland", "trimmed_planks");
+
     public static final TagKey<EntityType<?>> DENSE_HERB_UNAFFECTED = createEntityTag("dense_herb_unaffected");
     public static final TagKey<EntityType<?>> PRICKLY_HERB_UNAFFECTED = createEntityTag("prickly_herb_unaffected");
 
@@ -55,6 +59,10 @@ public class AgresticTags {
 
     private static SharedTag createSharedTag(String name) {
         return new SharedTag(name);
+    }
+
+    private static SharedTag createSharedTag(String namespace, String name) {
+        return new SharedTag(namespace, name);
     }
 
     private static TagKey<Item> createItemTag(String name) {

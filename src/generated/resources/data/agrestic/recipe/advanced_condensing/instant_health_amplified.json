@@ -26,8 +26,8 @@
             "amplifier": 1,
             "id": "minecraft:instant_health",
             "neoforge:cures": [
-              "protected_by_totem",
-              "milk"
+              "milk",
+              "protected_by_totem"
             ],
             "show_icon": true
           }

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "agrestic:trimmed_olive_planks",
+      "required": false
+    },
+    {
+      "id": "agrestic:trimmed_ironwood_planks",
+      "required": false
+    }
+  ]
+}
