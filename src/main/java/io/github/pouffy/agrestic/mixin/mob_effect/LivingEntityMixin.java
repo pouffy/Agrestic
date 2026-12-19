@@ -28,6 +28,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Collection;
@@ -192,17 +193,26 @@ public abstract class LivingEntityMixin {
             method = {"removeEffect"},
             at = {@At("HEAD")}
     )
-    private void onEffectRemoved(Holder<MobEffect> effect, CallbackInfoReturnable<Boolean> callback) {
+    private void removeEffect(Holder<MobEffect> effect, CallbackInfoReturnable<Boolean> callback) {
         Object var4 = effect.value();
         if (var4 instanceof AgresticEffect agresticEffect) {
             MobEffectInstance effectInstance = this.activeEffects.get(agresticEffect);
-            if (effectInstance instanceof MobEffectInstanceAccessor instance) {
-                if (instance.hasTicksRemaining()) {
-                    agresticEffect.onRemove(effectInstance, (LivingEntity) (Object) this);
-                }
+            if (effectInstance instanceof MobEffectInstanceAccessor instance && instance.hasTicksRemaining()) {
+                agresticEffect.onRemove(effectInstance, (LivingEntity) (Object) this);
             }
         }
+    }
 
+    @Inject(
+            method = {"onEffectRemoved"},
+            at = {@At("HEAD")}
+    )
+    private void onEffectRemoved(MobEffectInstance effectInstance, CallbackInfo ci) {
+        if (effectInstance.getEffect().value() instanceof AgresticEffect agresticEffect) {
+            if (effectInstance instanceof MobEffectInstanceAccessor instance && instance.hasTicksRemaining()) {
+                agresticEffect.onRemove(effectInstance, (LivingEntity) (Object) this);
+            }
+        }
     }
 
     @WrapOperation(

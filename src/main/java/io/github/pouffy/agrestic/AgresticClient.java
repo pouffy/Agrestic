@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import io.github.pouffy.agrestic.client.ClientTextHelper;
 import io.github.pouffy.agrestic.client.renderer.AgresticBoatRenderer;
-import io.github.pouffy.agrestic.client.renderer.FullmetalRenderLayer;
 import io.github.pouffy.agrestic.client.ui.AdvancedCondenserScreen;
 import io.github.pouffy.agrestic.client.ui.BrewingBarrelScreen;
 import io.github.pouffy.agrestic.client.ui.CondenserScreen;
@@ -22,10 +21,7 @@ import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.particle.Particle;
-import net.minecraft.client.renderer.BiomeColors;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderStateShard;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resources.PlayerSkin;
@@ -44,7 +40,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.FoliageColor;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -56,6 +51,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
@@ -66,6 +62,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import slimeknights.mantle.fluid.texture.ClientTextureFluidType;
 import slimeknights.mantle.registration.object.FluidObject;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.OptionalDouble;
 
@@ -74,6 +71,8 @@ import static net.minecraft.client.renderer.RenderStateShard.*;
 @Mod(value = Agrestic.MODID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = Agrestic.MODID, value = Dist.CLIENT)
 public class AgresticClient {
+
+    public static ShaderInstance greyscaleShader;
 
     public AgresticClient(ModContainer modContainer) {
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
@@ -92,16 +91,15 @@ public class AgresticClient {
         AgresticFluids.REGISTERED_FLUIDS.forEach((fluid) -> textureExtension(event, fluid));
     }
 
+    @SuppressWarnings("rawtypes")
     @SubscribeEvent
-    @SuppressWarnings({"unchecked", "rawtypes"})
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         addPlayerLayer(event, PlayerSkin.Model.WIDE);
         addPlayerLayer(event, PlayerSkin.Model.SLIM);
 
         BuiltInRegistries.ENTITY_TYPE.forEach((type) -> {
             EntityRenderer renderer = event.getRenderer(type);
-            if(renderer instanceof LivingEntityRenderer livingEntityRenderer)
-                livingEntityRenderer.addLayer(new FullmetalRenderLayer(livingEntityRenderer));
+
         });
     }
 
@@ -121,11 +119,11 @@ public class AgresticClient {
         event.registerEntityRenderer(AgresticEntities.CHEST_BOAT.get(), context -> new AgresticBoatRenderer(context, true));
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({"rawtypes"})
     private static void addPlayerLayer(EntityRenderersEvent.AddLayers event, PlayerSkin.Model skin) {
         EntityRenderer<? extends Player> renderer = event.getSkin(skin);
         if (renderer instanceof LivingEntityRenderer livingRenderer) {
-            livingRenderer.addLayer(new FullmetalRenderLayer(livingRenderer));
+
         }
     }
 
@@ -173,6 +171,10 @@ public class AgresticClient {
         event.register(AgresticMenuTypes.ADVANCED_CONDENSER.get(), AdvancedCondenserScreen::new);
     }
 
+    @SubscribeEvent
+    public static void onRegisterShaders(RegisterShadersEvent event) throws IOException {
+        event.registerShader(new ShaderInstance(event.getResourceProvider(), Agrestic.location("entity_greyscale"), DefaultVertexFormat.NEW_ENTITY), shader -> greyscaleShader = shader);
+    }
 
     @SubscribeEvent
     public static void registerItemColorHandlers(RegisterColorHandlersEvent.Item event) {

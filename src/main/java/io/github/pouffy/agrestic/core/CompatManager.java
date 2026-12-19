@@ -13,7 +13,8 @@ import java.util.Locale;
 public enum CompatManager {
     EMI,
     APPLESKIN,
-    NOMANSLAND
+    NOMANSLAND,
+    MIXED_LITTER
     ;
 
     private final String namespace;

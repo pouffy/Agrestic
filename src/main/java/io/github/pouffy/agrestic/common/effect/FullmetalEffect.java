@@ -9,6 +9,7 @@ import io.github.pouffy.agrestic.init.AgresticAttachmentTypes;
 import io.github.pouffy.agrestic.init.AgresticEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -38,6 +39,7 @@ public class FullmetalEffect extends AgresticEffect {
         addAttributeModifier(Attributes.FLYING_SPEED, Agrestic.location("fullmetal/flying_speed"), -1F, AttributeModifier.Operation.ADD_VALUE);
         addAttributeModifier(Attributes.ATTACK_SPEED, Agrestic.location("fullmetal/attack_speed"), -0.5F, AttributeModifier.Operation.ADD_VALUE);
         addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, Agrestic.location("fullmetal/knockback_resistance"), 9001F, AttributeModifier.Operation.ADD_VALUE);
+        addAttributeModifier(Attributes.JUMP_STRENGTH, Agrestic.location("fullmetal/jump_strength"), -1F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     }
 
     @Override
@@ -59,17 +61,28 @@ public class FullmetalEffect extends AgresticEffect {
         if (entity instanceof Player player) {
             player.getAbilities().flying = false;
         }
+        if (!entity.hasData(AgresticAttachmentTypes.IRON_SKIN)) {
+            entity.setData(AgresticAttachmentTypes.IRON_SKIN, true);
+        } else if (!entity.getData(AgresticAttachmentTypes.IRON_SKIN)) {
+            entity.setData(AgresticAttachmentTypes.IRON_SKIN, true);
+        }
         return true;
     }
 
     @Override
     public void onApplication(@Nullable MobEffectInstance effectInstance, @Nullable Entity source, LivingEntity entity, int amplifier) {
-        entity.setData(AgresticAttachmentTypes.IRON_SKIN, new IronSkin(true));
+        entity.setData(AgresticAttachmentTypes.IRON_SKIN, true);
     }
 
     @Override
     public void onExpiry(MobEffectInstance effectInstance, LivingEntity entity) {
-        entity.removeData(AgresticAttachmentTypes.IRON_SKIN);
+        entity.setData(AgresticAttachmentTypes.IRON_SKIN, false);
+    }
+
+    @Override
+    public boolean onRemove(MobEffectInstance effectInstance, LivingEntity entity) {
+        entity.setData(AgresticAttachmentTypes.IRON_SKIN, false);
+        return true;
     }
 
     @SubscribeEvent

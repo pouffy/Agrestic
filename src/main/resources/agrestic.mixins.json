@@ -20,6 +20,8 @@
     "mob_effect.PotionContentsMixin"
   ],
   "client": [
+    "LivingEntityRendererMixin",
+    "PlayerRendererMixin",
     "PoseStackMixin",
     "mob_effect.client.EffectRenderingInventoryScreenMixin",
     "mob_effect.client.GuiMixin"
