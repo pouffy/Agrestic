@@ -5,6 +5,7 @@
 package io.github.pouffy.agrestic.datagen.server.recipe;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.core.data.BooleanConfigCondition;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AgresticRecipeProvider;
 import io.github.pouffy.agrestic.init.AgresticItems;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
@@ -45,6 +46,8 @@ public class AgresticFurnaceProvider extends AgresticRecipeProvider {
         smeltAndBlast(RecipeCategory.MISC, Items.IRON_INGOT, AgresticItems.IRON_DUST, 0.3f, 200, output, "iron_ingot_from_dust");
         smeltAndBlast(RecipeCategory.MISC, Items.GOLD_NUGGET, AgresticItems.TINY_GOLD_DUST, 0.25f, 200, output, "gold_nugget_from_dust");
         smeltAndBlast(RecipeCategory.MISC, Items.GOLD_INGOT, AgresticItems.GOLD_DUST, 0.5f, 200, output, "gold_ingot_from_dust");
+
+        smeltAndSmoke(RecipeCategory.FOOD, AgresticItems.TALLOW.get(), 0.3f, 200, output.withConditions(new BooleanConfigCondition("rotten_flesh_tallow_cooking", true)), Items.ROTTEN_FLESH);
     }
 
     public static void smeltAndBlast(RecipeCategory category, Item result, ItemLike input, float xp, int time, RecipeOutput consumer, String recipeId) {

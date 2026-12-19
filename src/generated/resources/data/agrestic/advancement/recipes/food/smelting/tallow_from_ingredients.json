@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "agrestic:boolean_config",
+      "enabled_when": true,
+      "option": "rotten_flesh_tallow_cooking"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:rotten_flesh"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "agrestic:smelting/tallow_from_ingredients"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "agrestic:smelting/tallow_from_ingredients"
+    ]
+  }
+}

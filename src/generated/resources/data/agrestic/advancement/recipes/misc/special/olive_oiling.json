@@ -1,4 +1,11 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "agrestic:boolean_config",
+      "enabled_when": true,
+      "option": "olive_oiling"
+    }
+  ],
   "parent": "minecraft:recipes/root",
   "criteria": {
     "has_olive_oil": {

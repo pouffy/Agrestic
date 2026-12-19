@@ -46,7 +46,7 @@ public class AgresticTags {
 
     public static final TagKey<Fluid> RESIN_OIL = createFluidTag("nomansland:resin_oil");
     public static final TagKey<Fluid> RESIN_OIL_C = createFluidTag("c:resin_oil");
-
+    public static final TagKey<Item> MAKES_RESIN_OIL = createItemTag("nomansland:makes_resin_oil");
 
     public static final SharedTag BOOKSHELVES = createSharedTag("nomansland", "bookshelves");
     public static final SharedTag TRIMMED_PLANKS = createSharedTag("nomansland", "trimmed_planks");

@@ -4,6 +4,7 @@
 
 package io.github.pouffy.agrestic.compat.jei;
 
+import io.github.pouffy.agrestic.AgresticConfig;
 import io.github.pouffy.agrestic.client.AgresticSprites;
 import io.github.pouffy.agrestic.common.recipe.*;
 import io.github.pouffy.agrestic.core.item.OliveOiled;
@@ -20,9 +21,13 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jetbrains.annotations.NotNull;
 
@@ -84,6 +89,13 @@ public class AgresticJEIConstants {
         return new ICraftingCategoryExtension<>() {
             @Override
             public void setRecipe(RecipeHolder<OliveOilingRecipe> recipeHolder, IRecipeLayoutBuilder builder, ICraftingGridHelper craftingGridHelper, IFocusGroup focuses) {
+                if (!AgresticConfig.COMMON.RECIPES.get("olive_oiling").getAsBoolean()) {
+                    ItemStack notifier = Items.BARRIER.getDefaultInstance();
+                    notifier.set(DataComponents.ITEM_NAME, Component.translatable("agrestic.recipe_disabled.config"));
+                    craftingGridHelper.createAndSetInputs(builder, VanillaTypes.ITEM_STACK, List.of(List.of(notifier)), 0, 0);
+                    craftingGridHelper.createAndSetOutputs(builder, VanillaTypes.ITEM_STACK, List.of(notifier));
+                    return;
+                }
                 List<ItemStack> validFoods = getValidFoods();
                 if (validFoods.isEmpty()) return;
 

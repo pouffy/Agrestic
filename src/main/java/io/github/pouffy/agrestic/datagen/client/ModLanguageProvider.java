@@ -87,15 +87,29 @@ public class ModLanguageProvider extends LanguageProvider {
         AgresticFluids.REGISTERED_FLUIDS.forEach(this::fluid);
 
         config("title", "Agrestic");
-        config("all.general", "General");
-        config("all.general.button", "General");
-        config("all.general.tooltip", "General settings");
+        config("general", "General");
+        config("general.button", "General");
+        config("general.tooltip", "General settings");
+        config("recipes", "Recipes");
+        config("recipes.button", "Recipes");
+        config("recipes.tooltip", "Recipe settings");
+        config("debug", "Debug");
+        config("debug.button", "Debug");
+        config("debug.tooltip", "Debug settings");
+        config("blocks", "Blocks");
+        config("blocks.button", "Blocks");
+        config("blocks.tooltip", "Block settings");
 
         config("section.agrestic.client.toml", "Agrestic Client Configuration");
         config("foodEffectTooltips", "Food Effect Tooltips");
         config("foodEffectTooltips.tooltip", "whether to show tooltips for food effects on Agrestic foods");
         config("loginMessage", "Login Message");
         config("loginMessage.tooltip", "whether to show the login message. This will not disable the theft message");
+        config("displayContainedFluids", "Display Contained Fluids");
+        config("displayContainedFluids.tooltip", "whether to show the contained fluids within item fluid handlers in advanced tooltips");
+
+        config("disableRetortOutline", "Disable Retort Outline");
+        config("disableRetortOutline.tooltip", "whether to disable the in-world hints for condenser retort placement");
 
         config("section.agrestic.server.toml", "Agrestic Server Configuration");
         config("minQualityChange", "Minimum Change To Brew Quality");
@@ -104,9 +118,20 @@ public class ModLanguageProvider extends LanguageProvider {
         config("maxQualityChange.tooltip", "the maximum amount of increase that booze culture will provide to the new brew, in percent");
 
         config("section.agrestic.common.toml", "Agrestic Common Configuration");
+        config("honeyRegeneration", "Honey Regeneration");
+        config("honeyRegeneration.tooltip", "whether drinking Honey will grant Regeneration");
+        config("potionImprovements", "Potion Improvements");
+        config("potionImprovements.tooltip", "enables some potion related tweaks");
+
+        config("rotten_flesh_tallow_cooking", "Rotten Flesh Cooking");
+        config("rotten_flesh_tallow_cooking.tooltip", "enables cooking Tallow from Rotten Flesh");
+        config("olive_oiling", "Olive Oiling");
+        config("olive_oiling.tooltip", "enables oiling compatible foods to increase stats");
 
         add("config.jade.plugin_agrestic.evaporating_basin", "Evaporating Basin");
         add("config.jade.plugin_agrestic.brewing_barrel", "Brewing Barrel");
+
+        add("agrestic.recipe_disabled.config", "Recipe Disabled by Config");
 
         quality("highest.0", "Heavenly");
         quality("highest.1", "Exceptional");
@@ -210,6 +235,7 @@ public class ModLanguageProvider extends LanguageProvider {
         potions("fire_resistance", "inflammability");
         potions("strength", "strength");
         potions("slow_falling", "slow_falling");
+        potions("healing", "health");
 
         this.extraTranslations();
     }
@@ -273,17 +299,17 @@ public class ModLanguageProvider extends LanguageProvider {
 
     public void potions(AgresticPotions.PotionBag potionBag) {
         add("item.agrestic.elixir.effect." + potionBag.name, transform(potionBag.name));
-        add("item.agrestic.elixir.effect.long_" + potionBag.name, "Long " + transform(potionBag.name));
-        add("item.agrestic.elixir.effect.strong_" + potionBag.name, "Strong " + transform(potionBag.name));
-        add("item.agrestic.elixir.effect.short_" + potionBag.name, "Short " + transform(potionBag.name));
+        add("item.agrestic.elixir.effect.long_" + potionBag.name, "Lasting " + transform(potionBag.name));
+        add("item.agrestic.elixir.effect.strong_" + potionBag.name, "Greater " + transform(potionBag.name));
+        add("item.agrestic.elixir.effect.short_" + potionBag.name, "Limited " + transform(potionBag.name));
         add("item.minecraft.potion.effect." + potionBag.name, "Potion of " + transform(potionBag.name));
     }
 
     public void potions(String potionId, String elixirName) {
         add("item.agrestic.elixir.effect." + potionId, transform(elixirName));
-        add("item.agrestic.elixir.effect.long_" + potionId, "Long " + transform(elixirName));
-        add("item.agrestic.elixir.effect.strong_" + potionId, "Strong " + transform(elixirName));
-        add("item.agrestic.elixir.effect.short_" + potionId, "Short " + transform(elixirName));
+        add("item.agrestic.elixir.effect.long_" + potionId, "Lasting " + transform(elixirName));
+        add("item.agrestic.elixir.effect.strong_" + potionId, "Greater " + transform(elixirName));
+        add("item.agrestic.elixir.effect.short_" + potionId, "Limited " + transform(elixirName));
     }
 
     public void fluid(FluidObject<?> fluid) {

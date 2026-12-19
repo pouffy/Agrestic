@@ -17,13 +17,11 @@ import io.github.pouffy.agrestic.common.item.BoozeBottleItem;
 import io.github.pouffy.agrestic.common.item.BoozeItemColor;
 import io.github.pouffy.agrestic.common.recipe.BrewingBarrelRecipe;
 import io.github.pouffy.agrestic.init.*;
-import mezz.jei.library.color.ColorHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.particle.Particle;
-import net.minecraft.client.particle.SmokeParticle;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderStateShard;
@@ -31,12 +29,12 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
@@ -44,8 +42,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.FoliageColor;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -62,9 +61,8 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
-import slimeknights.mantle.fluid.MantleFluids;
-import slimeknights.mantle.fluid.UnplaceableFluid;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import slimeknights.mantle.fluid.texture.ClientTextureFluidType;
 import slimeknights.mantle.registration.object.FluidObject;
 
@@ -137,13 +135,21 @@ public class AgresticClient {
         Item.TooltipContext context = event.getContext();
         List<Component> tooltip = event.getToolTip();
         TooltipFlag flag = event.getFlags();
-        if (stack.getCapability(Capabilities.FluidHandler.ITEM) instanceof FluidBucketWrapper wrapper) {
-            tooltip.add(Component.translatable("ui.agrestic.tooltip.fluid", wrapper.getFluid().getHoverName(), wrapper.getFluid().getAmount(), 1000));
+        for(DeferredHolder<DataComponentType<?>, ? extends DataComponentType<?>> type : AgresticDataComponents.TYPES.getEntries()) {
+            var comp = stack.get(type);
+            if (comp instanceof TooltipProvider tooltipProvider) {
+                tooltipProvider.addToTooltip(context, tooltip::add, flag);
+            }
+        }
+        if (stack.getCapability(Capabilities.FluidHandler.ITEM) instanceof IFluidHandlerItem wrapper && flag.isAdvanced() && AgresticConfig.CLIENT.displayContainedFluids.getAsBoolean()) {
+            for (int i = 0; i < wrapper.getTanks(); i++) {
+                tooltip.add(Component.translatable("ui.agrestic.tooltip.fluid", wrapper.getFluidInTank(i).getHoverName(), wrapper.getFluidInTank(i).getAmount(), wrapper.getTankCapacity(i)));
+            }
         }
         if (stack.has(AgresticDataComponents.QUALITY)) {
             tooltip.add(ClientTextHelper.getQualityTooltip(stack.getOrDefault(AgresticDataComponents.QUALITY, BrewingBarrelRecipe.DEFAULT_QUALITY)));
         }
-        if (stack.is(Items.HONEY_BOTTLE)) {
+        if (stack.is(Items.HONEY_BOTTLE) && AgresticConfig.COMMON.honeyRegeneration.getAsBoolean()) {
             var effect = new MobEffectInstance(MobEffects.REGENERATION, 75, 0, false, false, true);
             MutableComponent text = Component.translatable(effect.getDescriptionId());
 

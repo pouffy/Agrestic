@@ -120,6 +120,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
          .addOptional(Agrestic.location("nomansland:trail_mix"))
         ;
 
+        this.tag(AgresticTags.MAKES_RESIN_OIL)
+                .add(AgresticItems.TALLOW.get());
+
         this.tag(Tags.Items.FOODS_BERRY).add(
                 AgresticItems.GRAPES.get(),
                 AgresticItems.IRONBERRIES.get(),

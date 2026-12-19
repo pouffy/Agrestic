@@ -67,6 +67,7 @@ public class Agrestic {
         AgresticEffects.init(modEventBus);
         AgresticPotions.init(modEventBus);
         AgresticAttachmentTypes.init(modEventBus);
+        AgresticConditionCodecs.init(modEventBus);
         AgresticMenuTypes.init(modEventBus);
 
         NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, (event) -> afterDataReloadOrDataSync(event.getRegistryAccess()));
@@ -75,6 +76,7 @@ public class Agrestic {
         modContainer.registerConfig(ModConfig.Type.SERVER, AgresticConfig.serverSpec);
         modContainer.registerConfig(ModConfig.Type.CLIENT, AgresticConfig.clientSpec);
         modContainer.registerConfig(ModConfig.Type.COMMON, AgresticConfig.commonSpec);
+        modContainer.registerConfig(ModConfig.Type.STARTUP, AgresticConfig.startupSpec);
 
         registerIntegration();
     }

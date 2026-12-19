@@ -42,8 +42,8 @@ public class AgresticCraftingProvider extends AgresticRecipeProvider {
     }
 
     protected void buildRecipes(RecipeOutput output) {
-        output.accept(Agrestic.location("special/olive_oiling"), new OliveOilingRecipe(CraftingBookCategory.MISC),
-                        output.withConditions(new BooleanConfigCondition("olive_oiling", true)).advancement()
+        output.withConditions(new BooleanConfigCondition("olive_oiling", true)).accept(Agrestic.location("special/olive_oiling"), new OliveOilingRecipe(CraftingBookCategory.MISC),
+                        output.advancement()
                                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(Agrestic.location("special/olive_oiling")))
                                 .rewards(AdvancementRewards.Builder.recipe(Agrestic.location("special/olive_oiling")))
                                 .requirements(AdvancementRequirements.Strategy.OR)

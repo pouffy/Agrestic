@@ -5,6 +5,7 @@
 package io.github.pouffy.agrestic.common.event;
 
 import io.github.pouffy.agrestic.Agrestic;
+import io.github.pouffy.agrestic.AgresticConfig;
 import io.github.pouffy.agrestic.network.LoginMessagePayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -21,7 +22,7 @@ public class PlayerEvents {
 
     @SubscribeEvent
     public static void finishUsingItem(final LivingEntityUseItemEvent.Finish event) {
-        if (event.getItem().is(Items.HONEY_BOTTLE)) {
+        if (event.getItem().is(Items.HONEY_BOTTLE) && AgresticConfig.COMMON.honeyRegeneration.getAsBoolean()) {
             event.getEntity().addEffect(new MobEffectInstance(MobEffects.REGENERATION, 75, 0, false, false, true));
         }
     }
