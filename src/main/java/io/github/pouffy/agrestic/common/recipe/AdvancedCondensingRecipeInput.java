@@ -11,10 +11,21 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 
-public record AdvancedCondensingRecipeInput(FluidStack base, List<ItemStack> ingredients, ItemStack container, ItemStack modifier) implements RecipeInput {
+public record AdvancedCondensingRecipeInput(FluidStack base, List<ItemStack> ingredients, ItemStack container, ItemStack modifier) implements ICondensingRecipeInput {
 
+    @Override
     public FluidStack getFluid() {
         return base;
+    }
+
+    @Override
+    public ItemStack getContainer() {
+        return container;
+    }
+
+    @Override
+    public ItemStack getModifier() {
+        return modifier;
     }
 
     @Override

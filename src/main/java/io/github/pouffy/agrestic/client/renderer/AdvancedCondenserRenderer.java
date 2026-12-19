@@ -7,6 +7,7 @@ package io.github.pouffy.agrestic.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.pouffy.agrestic.AgresticClient;
+import io.github.pouffy.agrestic.AgresticConfig;
 import io.github.pouffy.agrestic.common.block.CondenserBlock;
 import io.github.pouffy.agrestic.common.block.RetortBlock;
 import io.github.pouffy.agrestic.common.block.entity.AdvancedCondenserBlockEntity;
@@ -27,6 +28,7 @@ public class AdvancedCondenserRenderer implements BlockEntityRenderer<AdvancedCo
 
     @Override
     public void render(AdvancedCondenserBlockEntity blockEntity, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+        if (AgresticConfig.CLIENT.disableRetortOutline.getAsBoolean()) return;
         Level world = blockEntity.getLevel();
         if (world == null) return;
         if (!blockEntity.isController()) return;

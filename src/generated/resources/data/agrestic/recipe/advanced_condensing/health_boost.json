@@ -21,18 +21,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "duration": 3600,
-            "id": "minecraft:health_boost",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "agrestic:vigor"
       }
     },
     "count": 1,

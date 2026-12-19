@@ -4,12 +4,13 @@
 
 package io.github.pouffy.agrestic.common.item;
 
-import io.github.pouffy.agrestic.init.AgresticEffects;
+import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticItems;
+import io.github.pouffy.agrestic.init.AgresticPotions;
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,7 +19,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -27,6 +27,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.*;
 
@@ -39,6 +40,12 @@ public class ElixirItem extends Item {
         ItemStack stack = AgresticItems.ELIXIR.toStack();
         stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.of(Potions.WATER),
                 Optional.empty(), List.of(new MobEffectInstance(effect, duration, amplifier))));
+        return stack;
+    }
+
+    public static ItemStack withPotion(Holder<Potion> potion) {
+        ItemStack stack = AgresticItems.ELIXIR.toStack();
+        stack.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.of(potion), Optional.empty(), List.of()));
         return stack;
     }
 
@@ -92,6 +99,13 @@ public class ElixirItem extends Item {
         PotionContents potionContents = stack.get(DataComponents.POTION_CONTENTS);
 
         if (potionContents != null) {
+            if (potionContents.potion().isPresent()) {
+                if (potionContents.potion().get() != Potions.WATER) {
+                    name.append(Component.translatable(getPotionKey(potionContents)));
+                    if (!potionContents.customEffects().isEmpty())
+                        name.append(Component.translatable("agrestic.elixir.separator"));
+                }
+            }
             for (MobEffectInstance effect : potionContents.customEffects()) {
                 name.append(Component.translatable(effect.getDescriptionId()));
                 if (i < potionContents.customEffects().size() - 1) {
@@ -101,6 +115,17 @@ public class ElixirItem extends Item {
             }
         }
         return name;
+    }
+
+    @ApiStatus.Internal
+    private String getPotionKey(PotionContents potionContents) {
+        String potionKey = potionContents.potion().flatMap(Holder::unwrapKey).map((resourceKey) -> resourceKey.location().getPath()).orElse("empty");
+        String defaultKey = "item.minecraft.potion.effect." + potionKey;
+        String elixirKey = "item.agrestic.elixir.effect." + potionKey;
+        if (Language.getInstance().has(elixirKey)) {
+            return elixirKey;
+        }
+        return defaultKey;
     }
 
     public String getDescriptionId(ItemStack stack) {
@@ -130,37 +155,48 @@ public class ElixirItem extends Item {
     //TODO: Dynamically build this list from recipes
     public static List<ItemStack> getElixirs() {
         List<ItemStack> elixirs = new ArrayList<>();
-        elixirs.add(withEffect(MobEffects.HEAL, 0, 0));
-        elixirs.add(withEffect(MobEffects.HEAL, 0, 1));
-        elixirs.add(withEffect(MobEffects.REGENERATION, 900, 0));
-        elixirs.add(withEffect(MobEffects.REGENERATION, 1800, 0));
-        elixirs.add(withEffect(MobEffects.REGENERATION, 440, 1));
-        elixirs.add(withEffect(MobEffects.WITHER, 900, 0));
-        elixirs.add(withEffect(MobEffects.WITHER, 1800, 0));
-        elixirs.add(withEffect(MobEffects.WITHER, 440, 1));
-        elixirs.add(withEffect(MobEffects.NIGHT_VISION, 3600, 0));
-        elixirs.add(withEffect(MobEffects.NIGHT_VISION, 9600, 0));
-        elixirs.add(withEffect(MobEffects.MOVEMENT_SPEED, 3600, 0));
-        elixirs.add(withEffect(MobEffects.MOVEMENT_SPEED, 9600, 0));
-        elixirs.add(withEffect(MobEffects.MOVEMENT_SPEED, 1800, 1));
-        elixirs.add(withEffect(MobEffects.FIRE_RESISTANCE, 3600, 0));
-        elixirs.add(withEffect(MobEffects.FIRE_RESISTANCE, 9600, 0));
-        elixirs.add(withEffect(MobEffects.HEALTH_BOOST, 3600, 0));
-        elixirs.add(withEffect(MobEffects.HEALTH_BOOST, 9600, 0));
-        elixirs.add(withEffect(MobEffects.HEALTH_BOOST, 1800, 1));
-        elixirs.add(withEffect(MobEffects.DIG_SPEED, 3600, 0));
-        elixirs.add(withEffect(MobEffects.DIG_SPEED, 9600, 0));
-        elixirs.add(withEffect(MobEffects.DIG_SPEED, 1800, 1));
-        elixirs.add(withEffect(MobEffects.DAMAGE_BOOST, 3600, 0));
-        elixirs.add(withEffect(MobEffects.DAMAGE_BOOST, 9600, 0));
-        elixirs.add(withEffect(MobEffects.DAMAGE_BOOST, 1800, 1));
-        elixirs.add(withEffect(AgresticEffects.IRONSKIN, 3600, 0));
-        elixirs.add(withEffect(AgresticEffects.IRONSKIN, 9600, 0));
-        elixirs.add(withEffect(AgresticEffects.IRONSKIN, 1800, 1));
-        elixirs.add(withEffect(MobEffects.SLOW_FALLING, 3600, 0));
-        elixirs.add(withEffect(MobEffects.SLOW_FALLING, 9600, 0));
-        elixirs.add(withEffect(AgresticEffects.BLAZING_TRAIL, 3600, 0));
-        elixirs.add(withEffect(AgresticEffects.BLAZING_TRAIL, 9600, 0));
+        elixirs.add(ElixirItem.withPotion(Potions.HEALING));
+        elixirs.add(ElixirItem.withPotion(Potions.STRONG_HEALING));
+        elixirs.add(ElixirItem.withPotion(Potions.REGENERATION));
+        elixirs.add(ElixirItem.withPotion(Potions.LONG_REGENERATION));
+        elixirs.add(ElixirItem.withPotion(Potions.STRONG_REGENERATION));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.SHORT_REGENERATION));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.DECAY.get()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.DECAY.getLong()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.DECAY.getStrong()));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.DECAY.getShort()));
+        elixirs.add(ElixirItem.withPotion(Potions.NIGHT_VISION));
+        elixirs.add(ElixirItem.withPotion(Potions.LONG_NIGHT_VISION));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.SHORT_DARKVISION));
+        elixirs.add(ElixirItem.withPotion(Potions.SWIFTNESS));
+        elixirs.add(ElixirItem.withPotion(Potions.LONG_SWIFTNESS));
+        elixirs.add(ElixirItem.withPotion(Potions.STRONG_SWIFTNESS));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.SHORT_SWIFTNESS));
+        elixirs.add(ElixirItem.withPotion(Potions.FIRE_RESISTANCE));
+        elixirs.add(ElixirItem.withPotion(Potions.LONG_FIRE_RESISTANCE));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.SHORT_INFLAMMABILITY));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.VIGOR.get()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.VIGOR.getLong()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.VIGOR.getStrong()));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.VIGOR.getShort()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.HASTE.get()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.HASTE.getLong()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.HASTE.getStrong()));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.HASTE.getShort()));
+        elixirs.add(ElixirItem.withPotion(Potions.STRENGTH));
+        elixirs.add(ElixirItem.withPotion(Potions.LONG_STRENGTH));
+        elixirs.add(ElixirItem.withPotion(Potions.STRONG_STRENGTH));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.SHORT_STRENGTH));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.IRONSKIN.get()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.IRONSKIN.getLong()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.IRONSKIN.getStrong()));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.IRONSKIN.getShort()));
+        elixirs.add(ElixirItem.withPotion(Potions.SLOW_FALLING));
+        elixirs.add(ElixirItem.withPotion(Potions.LONG_SLOW_FALLING));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.SHORT_SLOW_FALLING));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.BLAZING_TRAIL.get()));
+        elixirs.add(ElixirItem.withPotion(AgresticPotions.BLAZING_TRAIL.getLong()));
+        if (CompatManager.NOMANSLAND.isLoaded()) elixirs.add(ElixirItem.withPotion(AgresticPotions.BLAZING_TRAIL.getShort()));
 
         return elixirs;
     }

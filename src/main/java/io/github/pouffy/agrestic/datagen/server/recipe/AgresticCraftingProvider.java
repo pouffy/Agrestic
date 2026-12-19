@@ -6,6 +6,7 @@ package io.github.pouffy.agrestic.datagen.server.recipe;
 
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.recipe.OliveOilingRecipe;
+import io.github.pouffy.agrestic.core.data.BooleanConfigCondition;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AgresticRecipeProvider;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.ShapelessNoReturnRecipeBuilder;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
@@ -42,7 +43,7 @@ public class AgresticCraftingProvider extends AgresticRecipeProvider {
 
     protected void buildRecipes(RecipeOutput output) {
         output.accept(Agrestic.location("special/olive_oiling"), new OliveOilingRecipe(CraftingBookCategory.MISC),
-                        output.advancement()
+                        output.withConditions(new BooleanConfigCondition("olive_oiling", true)).advancement()
                                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(Agrestic.location("special/olive_oiling")))
                                 .rewards(AdvancementRewards.Builder.recipe(Agrestic.location("special/olive_oiling")))
                                 .requirements(AdvancementRequirements.Strategy.OR)

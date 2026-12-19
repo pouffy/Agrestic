@@ -30,18 +30,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "duration": 1800,
-            "id": "minecraft:fire_resistance",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "agrestic:short_fire_resistance"
       }
     },
     "count": 1,

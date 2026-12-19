@@ -24,18 +24,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "duration": 9600,
-            "id": "agrestic:blazing_trail",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "agrestic:long_blazing_trail"
       }
     },
     "count": 1,

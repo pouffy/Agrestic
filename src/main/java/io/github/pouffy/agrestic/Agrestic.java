@@ -65,6 +65,7 @@ public class Agrestic {
         AgresticIngredientTypes.init(modEventBus);
         AgresticDataComponents.init(modEventBus);
         AgresticEffects.init(modEventBus);
+        AgresticPotions.init(modEventBus);
         AgresticAttachmentTypes.init(modEventBus);
         AgresticMenuTypes.init(modEventBus);
 

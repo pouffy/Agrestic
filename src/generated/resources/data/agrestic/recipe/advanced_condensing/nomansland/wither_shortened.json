@@ -28,18 +28,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "duration": 450,
-            "id": "minecraft:wither",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "agrestic:short_decay"
       }
     },
     "count": 1,

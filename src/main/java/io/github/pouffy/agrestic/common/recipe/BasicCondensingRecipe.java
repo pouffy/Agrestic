@@ -23,25 +23,10 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import java.util.List;
 import java.util.Optional;
 
-public class BasicCondensingRecipe implements Recipe<CondensingRecipeInput> {
-
-    @Getter
-    protected SizedFluidIngredient base;
-    protected List<Ingredient> ingredients;
-    @Getter
-    protected Optional<Ingredient> container;
-
-    @Getter
-    protected int time;
-    @Getter
-    public final ItemStack output;
+public class BasicCondensingRecipe extends AbstractCondensingRecipe<CondensingRecipeInput> {
 
     public BasicCondensingRecipe(SizedFluidIngredient base, List<Ingredient> ingredients, Optional<Ingredient> container, ItemStack output, int time) {
-        this.base = base;
-        this.ingredients = ingredients;
-        this.container = container;
-        this.output = output;
-        this.time = time;
+        super(base, ingredients, container, output, time);
     }
 
     public static final MapCodec<BasicCondensingRecipe> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
@@ -51,45 +36,6 @@ public class BasicCondensingRecipe implements Recipe<CondensingRecipeInput> {
             ItemStack.CODEC.fieldOf("output").forGetter((recipe) -> recipe.output),
             ExtraCodecs.POSITIVE_INT.fieldOf("time").forGetter((recipe) -> recipe.time)
     ).apply(obj, BasicCondensingRecipe::new));
-
-    @Override
-    public boolean matches(CondensingRecipeInput input, Level level) {
-        FluidStack in = input.getFluid();
-        boolean items = false;
-        for (int i = 0; i < ingredients.size(); i++) {
-            if (ingredients.get(i).test(input.getItem(i))) {
-                items = true;
-            } else {
-                items = false;
-                break;
-            }
-        }
-        boolean c = container.isEmpty();
-        if (container.isPresent()) {
-            c = container.get().test(input.container());
-        }
-        return items && base.test(in) && c;
-    }
-
-    @Override
-    public ItemStack assemble(CondensingRecipeInput input, HolderLookup.Provider provider) {
-        return getResultItem(provider).copy();
-    }
-
-    @Override
-    public NonNullList<Ingredient> getIngredients() {
-        return NonNullList.copyOf(ingredients);
-    }
-
-    @Override
-    public boolean canCraftInDimensions(int i, int i1) {
-        return true;
-    }
-
-    @Override
-    public ItemStack getResultItem(HolderLookup.Provider provider) {
-        return output;
-    }
 
     @Override
     public RecipeSerializer<?> getSerializer() {

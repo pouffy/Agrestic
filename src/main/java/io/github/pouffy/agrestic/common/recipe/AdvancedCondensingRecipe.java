@@ -23,28 +23,14 @@ import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import java.util.List;
 import java.util.Optional;
 
-public class AdvancedCondensingRecipe implements Recipe<AdvancedCondensingRecipeInput> {
+public class AdvancedCondensingRecipe extends AbstractCondensingRecipe<AdvancedCondensingRecipeInput> {
 
-    @Getter
-    protected SizedFluidIngredient base;
-    protected List<Ingredient> ingredients;
-    @Getter
-    protected Optional<Ingredient> container;
     @Getter
     protected Optional<Ingredient> modifier;
 
-    @Getter
-    protected int time;
-    @Getter
-    public final ItemStack output;
-
     public AdvancedCondensingRecipe(SizedFluidIngredient base, List<Ingredient> ingredients, Optional<Ingredient> container, Optional<Ingredient> modifier, ItemStack output, int time) {
-        this.base = base;
-        this.ingredients = ingredients;
-        this.container = container;
+        super(base, ingredients, container, output, time);
         this.modifier = modifier;
-        this.output = output;
-        this.time = time;
     }
 
     public static final MapCodec<AdvancedCondensingRecipe> CODEC = RecordCodecBuilder.mapCodec((obj) -> obj.group(
@@ -57,47 +43,8 @@ public class AdvancedCondensingRecipe implements Recipe<AdvancedCondensingRecipe
     ).apply(obj, AdvancedCondensingRecipe::new));
 
     @Override
-    public boolean matches(AdvancedCondensingRecipeInput input, Level level) {
-        FluidStack in = input.getFluid();
-        boolean items = false;
-        if (this.modifier.isPresent()) {
-            if (!this.modifier.get().test(input.modifier())) {
-                return false;
-            }
-        }
-        for (int i = 0; i < ingredients.size(); i++) {
-            if (ingredients.get(i).test(input.getItem(i))) {
-                items = true;
-            } else {
-                items = false;
-                break;
-            }
-        }
-        boolean c = container.isEmpty();
-        if (container.isPresent()) {
-            c = container.get().test(input.container());
-        }
-        return items && base.test(in) && c;
-    }
-
-    @Override
-    public ItemStack assemble(AdvancedCondensingRecipeInput input, HolderLookup.Provider provider) {
-        return getResultItem(provider).copy();
-    }
-
-    @Override
-    public NonNullList<Ingredient> getIngredients() {
-        return NonNullList.copyOf(ingredients);
-    }
-
-    @Override
-    public boolean canCraftInDimensions(int i, int i1) {
-        return true;
-    }
-
-    @Override
-    public ItemStack getResultItem(HolderLookup.Provider provider) {
-        return output;
+    public boolean matchModifier(AdvancedCondensingRecipeInput input, Level level) {
+        return this.modifier.map(ingredient -> ingredient.test(input.modifier())).orElse(true);
     }
 
     @Override

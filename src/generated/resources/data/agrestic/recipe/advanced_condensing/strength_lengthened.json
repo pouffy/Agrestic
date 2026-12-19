@@ -24,18 +24,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "duration": 9600,
-            "id": "minecraft:strength",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "minecraft:long_strength"
       }
     },
     "count": 1,

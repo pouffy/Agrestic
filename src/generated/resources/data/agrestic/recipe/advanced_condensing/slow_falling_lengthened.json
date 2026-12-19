@@ -24,18 +24,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "duration": 9600,
-            "id": "minecraft:slow_falling",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "minecraft:long_slow_falling"
       }
     },
     "count": 1,

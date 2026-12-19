@@ -8,10 +8,7 @@ import com.mojang.datafixers.util.Pair;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.item.BoozeBottleItem;
 import io.github.pouffy.agrestic.core.TextUtils;
-import io.github.pouffy.agrestic.init.AgresticBlocks;
-import io.github.pouffy.agrestic.init.AgresticEffects;
-import io.github.pouffy.agrestic.init.AgresticFluids;
-import io.github.pouffy.agrestic.init.AgresticItems;
+import io.github.pouffy.agrestic.init.*;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
@@ -206,6 +203,14 @@ public class ModLanguageProvider extends LanguageProvider {
             }
         }
 
+        AgresticPotions.getPotionBags().forEach(this::potions);
+        potions("regeneration", "regeneration");
+        potions("night_vision", "darkvision");
+        potions("swiftness", "swiftness");
+        potions("fire_resistance", "inflammability");
+        potions("strength", "strength");
+        potions("slow_falling", "slow_falling");
+
         this.extraTranslations();
     }
 
@@ -264,6 +269,21 @@ public class ModLanguageProvider extends LanguageProvider {
 
     public void quality(String key, String value) {
         add("ui.agrestic.tooltip.quality." + key, value);
+    }
+
+    public void potions(AgresticPotions.PotionBag potionBag) {
+        add("item.agrestic.elixir.effect." + potionBag.name, transform(potionBag.name));
+        add("item.agrestic.elixir.effect.long_" + potionBag.name, "Long " + transform(potionBag.name));
+        add("item.agrestic.elixir.effect.strong_" + potionBag.name, "Strong " + transform(potionBag.name));
+        add("item.agrestic.elixir.effect.short_" + potionBag.name, "Short " + transform(potionBag.name));
+        add("item.minecraft.potion.effect." + potionBag.name, "Potion of " + transform(potionBag.name));
+    }
+
+    public void potions(String potionId, String elixirName) {
+        add("item.agrestic.elixir.effect." + potionId, transform(elixirName));
+        add("item.agrestic.elixir.effect.long_" + potionId, "Long " + transform(elixirName));
+        add("item.agrestic.elixir.effect.strong_" + potionId, "Strong " + transform(elixirName));
+        add("item.agrestic.elixir.effect.short_" + potionId, "Short " + transform(elixirName));
     }
 
     public void fluid(FluidObject<?> fluid) {

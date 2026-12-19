@@ -21,18 +21,7 @@
   "output": {
     "components": {
       "minecraft:potion_contents": {
-        "custom_effects": [
-          {
-            "amplifier": 1,
-            "id": "minecraft:instant_health",
-            "neoforge:cures": [
-              "milk",
-              "protected_by_totem"
-            ],
-            "show_icon": true
-          }
-        ],
-        "potion": "minecraft:water"
+        "potion": "minecraft:strong_healing"
       }
     },
     "count": 1,
