@@ -7,7 +7,7 @@ package io.github.pouffy.agrestic.datagen.client;
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.block.*;
 import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.Direction;

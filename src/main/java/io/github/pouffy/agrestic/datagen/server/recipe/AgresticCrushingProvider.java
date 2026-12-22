@@ -5,15 +5,12 @@
 package io.github.pouffy.agrestic.datagen.server.recipe;
 
 import io.github.pouffy.agrestic.Agrestic;
-import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
-import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.core.recipe.RollableResult;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AgresticRecipeProvider;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.CrushingTubRecipeBuilder;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
-import io.github.pouffy.agrestic.init.AgresticTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -21,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.fluids.FluidStack;
 import slimeknights.mantle.fluid.MantleFluids;
 

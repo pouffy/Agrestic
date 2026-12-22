@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "agrestic:boolean_config",
+      "enabled_when": true,
+      "option": "vanta_oiling"
+    }
+  ],
+  "type": "agrestic:vanta_oiling",
+  "category": "misc"
+}

@@ -5,7 +5,7 @@
 package io.github.pouffy.agrestic.datagen.server.recipe;
 
 import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import io.github.pouffy.agrestic.datagen.server.FluidTransferProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;

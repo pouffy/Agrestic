@@ -117,6 +117,7 @@ public class AgresticJEIPlugin implements IModPlugin {
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
         registration.getCraftingCategory().addExtension(OliveOilingRecipe.class, AgresticJEIConstants.oliveOiling());
+        registration.getCraftingCategory().addExtension(VantaOilingRecipe.class, AgresticJEIConstants.vantaOiling());
     }
 
     @Override

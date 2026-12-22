@@ -80,6 +80,9 @@ public class ModLanguageProvider extends LanguageProvider {
         add("ui.agrestic.tooltip.fluid", "%s %smb / %smb");
         add("ui.agrestic.tooltip.item", "%s x%s");
         add("ui.agrestic.tooltip.olive_oiled", "Olive Oiled");
+        add("ui.agrestic.tooltip.vanta_oiled", "Vanta Oiled:");
+        add("ui.agrestic.tooltip.vanta_oiled.use", "1 use");
+        add("ui.agrestic.tooltip.vanta_oiled.uses", "%s uses");
         add("ui.agrestic.missing_retorts", "Missing Retorts");
 
         add("death.attack.bad_ambrosia", "%1$s tasted tainted divinity");
@@ -127,6 +130,8 @@ public class ModLanguageProvider extends LanguageProvider {
         config("rotten_flesh_tallow_cooking.tooltip", "enables cooking Tallow from Rotten Flesh");
         config("olive_oiling", "Olive Oiling");
         config("olive_oiling.tooltip", "enables oiling compatible foods to increase stats");
+        config("vanta_oiling", "Vanta Oiling");
+        config("vanta_oiling.tooltip", "enables oiling compatible weapons to imbue potions");
 
         add("config.jade.plugin_agrestic.evaporating_basin", "Evaporating Basin");
         add("config.jade.plugin_agrestic.brewing_barrel", "Brewing Barrel");
@@ -236,6 +241,7 @@ public class ModLanguageProvider extends LanguageProvider {
         potions("strength", "strength");
         potions("slow_falling", "slow_falling");
         potions("healing", "health");
+        potions("empty", "unknown");
 
         this.extraTranslations();
     }

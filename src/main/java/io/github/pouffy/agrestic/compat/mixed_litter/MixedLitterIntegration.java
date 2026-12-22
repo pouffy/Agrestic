@@ -6,7 +6,7 @@ package io.github.pouffy.agrestic.compat.mixed_litter;
 
 import dev.tazer.mixed_litter.RemodelRegistry;
 import dev.tazer.mixed_litter.VariantUtil;
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;

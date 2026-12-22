@@ -55,7 +55,7 @@ public class AgresticConfig {
 
     public static class Common {
         public static final List<String> RECIPE_KEYS = List.of(
-                "rotten_flesh_tallow_cooking", "olive_oiling"
+                "rotten_flesh_tallow_cooking", "olive_oiling", "vanta_oiling"
         );
         public final Map<String, ModConfigSpec.BooleanValue> RECIPES = new HashMap<>();
 

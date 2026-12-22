@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "agrestic:boolean_config",
+      "enabled_when": true,
+      "option": "vanta_oiling"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "agrestic:special/vanta_oiling"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vanta_oil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "agrestic:vanta_oil_bottle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vanta_oil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "agrestic:special/vanta_oiling"
+    ]
+  }
+}

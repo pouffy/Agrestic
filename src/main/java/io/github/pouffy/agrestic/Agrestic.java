@@ -10,7 +10,7 @@ import io.github.pouffy.agrestic.common.VersionHandler;
 import io.github.pouffy.agrestic.common.data.EvaporationBoosterManager;
 import io.github.pouffy.agrestic.compat.appleskin.AppleskinIntegration;
 import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import io.github.pouffy.agrestic.core.data.RegistryAccessJsonReloadListener;
 import io.github.pouffy.agrestic.init.*;
 import net.minecraft.Util;

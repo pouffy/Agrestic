@@ -4,7 +4,7 @@
 
 package io.github.pouffy.agrestic.common.item;
 
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticItems;
 import io.github.pouffy.agrestic.init.AgresticPotions;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -99,12 +99,11 @@ public class ElixirItem extends Item {
         PotionContents potionContents = stack.get(DataComponents.POTION_CONTENTS);
 
         if (potionContents != null) {
-            if (potionContents.potion().isPresent()) {
-                if (potionContents.potion().get() != Potions.WATER) {
-                    name.append(Component.translatable(getPotionKey(potionContents)));
-                    if (!potionContents.customEffects().isEmpty())
-                        name.append(Component.translatable("agrestic.elixir.separator"));
-                }
+            boolean water = potionContents.potion().isPresent() && potionContents.potion().get() == Potions.WATER;
+            if (!water) {
+                name.append(Component.translatable(getPotionKey(potionContents)));
+                if (!potionContents.customEffects().isEmpty())
+                    name.append(Component.translatable("agrestic.elixir.separator"));
             }
             for (MobEffectInstance effect : potionContents.customEffects()) {
                 name.append(Component.translatable(effect.getDescriptionId()));

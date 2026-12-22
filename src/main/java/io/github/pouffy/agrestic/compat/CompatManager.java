@@ -2,7 +2,7 @@
  * Copyright (c) 2026. PouffyDev. All Rights Reserved
  */
 
-package io.github.pouffy.agrestic.core;
+package io.github.pouffy.agrestic.compat;
 
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -14,7 +14,8 @@ public enum CompatManager {
     EMI,
     APPLESKIN,
     NOMANSLAND,
-    MIXED_LITTER
+    MIXED_LITTER,
+    FARMERSDELIGHT
     ;
 
     private final String namespace;

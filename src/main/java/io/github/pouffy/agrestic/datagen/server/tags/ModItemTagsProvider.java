@@ -6,7 +6,7 @@ package io.github.pouffy.agrestic.datagen.server.tags;
 
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.item.DrinkableItem;
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
@@ -120,6 +120,13 @@ public class ModItemTagsProvider extends ItemTagsProvider {
          .addOptional(Agrestic.location("nomansland:trail_mix"))
         ;
 
+        this.tag(AgresticTags.VANTA_OILING_WHITELIST).addTags(
+                ItemTags.SWORDS,
+                ItemTags.AXES
+        ).add(
+                Items.TRIDENT, Items.MACE
+        );
+
         this.tag(AgresticTags.MAKES_RESIN_OIL)
                 .add(AgresticItems.TALLOW.get());
 
@@ -130,12 +137,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 AgresticItems.GHOST_PEPPER.get()
         );
         this.tag(Tags.Items.FOODS_FRUIT).add(
-                AgresticItems.OLIVES.get(),
-                AgresticItems.TOMATO.get()
+                AgresticItems.OLIVES.get()
         );
         this.tag(Tags.Items.SEEDS).add(
                 AgresticBlocks.APPLE_SEEDS.asItem(),
                 AgresticItems.CHILLI_PEPPER_SEEDS.get()
+        );
+        this.tag(Tags.Items.POTION_BOTTLE).add(
+                AgresticItems.ELIXIR.get()
         );
 
         AgresticFluids.REGISTERED_FLUIDS.forEach(this::bucketTag);

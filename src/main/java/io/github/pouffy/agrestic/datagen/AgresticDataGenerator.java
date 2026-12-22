@@ -5,7 +5,6 @@
 package io.github.pouffy.agrestic.datagen;
 
 import io.github.pouffy.agrestic.Agrestic;
-import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.datagen.client.*;
 import io.github.pouffy.agrestic.datagen.server.AgresticDatapackProvider;
 import io.github.pouffy.agrestic.datagen.server.ModAdvancementProvider;

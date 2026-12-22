@@ -6,7 +6,7 @@ package io.github.pouffy.agrestic;
 
 import io.github.pouffy.agrestic.common.item.ElixirItem;
 import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
-import io.github.pouffy.agrestic.core.CompatManager;
+import io.github.pouffy.agrestic.compat.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticBlocks;
 import io.github.pouffy.agrestic.init.AgresticDataComponents;
 import io.github.pouffy.agrestic.init.AgresticFluids;

@@ -26,6 +26,7 @@ public class AgresticRecipeTypes {
     public static final DeferredHolder<RecipeType<?>, SimpleRecipeType<AdvancedCondensingRecipe>> ADVANCED_CONDENSING = TYPES.register("advanced_condensing", () -> registerRecipeType("advanced_condensing"));
 
     public static final DeferredHolder<RecipeType<?>, SimpleRecipeType<CraftingRecipe>> OLIVE_OILING = TYPES.register("olive_oiling", () -> registerRecipeType("olive_oiling"));
+    public static final DeferredHolder<RecipeType<?>, SimpleRecipeType<CraftingRecipe>> VANTA_OILING = TYPES.register("vanta_oiling", () -> registerRecipeType("vanta_oiling"));
 
     public static void init(IEventBus modEventBus) {
         TYPES.register(modEventBus);
@@ -48,6 +49,7 @@ public class AgresticRecipeTypes {
         // Crafting sub-types
         public static final DeferredHolder<RecipeSerializer<?>, SimpleRecipeSerializer<ShapelessNoReturnRecipe>> SHAPELESS_NO_RETURN = SERIALIZERS.register("shapeless_no_return", () -> new SimpleRecipeSerializer<>(ShapelessNoReturnRecipe.CODEC));
         public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<OliveOilingRecipe>> OLIVE_OILING = SERIALIZERS.register("olive_oiling", () -> new SimpleCraftingRecipeSerializer<>(OliveOilingRecipe::new));
+        public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<VantaOilingRecipe>> VANTA_OILING = SERIALIZERS.register("vanta_oiling", () -> new SimpleCraftingRecipeSerializer<>(VantaOilingRecipe::new));
 
         public static void init(IEventBus modEventBus) {
             SERIALIZERS.register(modEventBus);

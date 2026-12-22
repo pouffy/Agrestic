@@ -5,8 +5,6 @@
 package io.github.pouffy.agrestic.datagen.server;
 
 import io.github.pouffy.agrestic.Agrestic;
-import io.github.pouffy.agrestic.compat.nomansland.NoMansLandIntegration;
-import io.github.pouffy.agrestic.core.CompatManager;
 import io.github.pouffy.agrestic.init.AgresticFluids;
 import io.github.pouffy.agrestic.init.AgresticItems;
 import net.minecraft.core.HolderLookup;

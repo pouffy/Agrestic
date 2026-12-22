@@ -6,6 +6,7 @@ package io.github.pouffy.agrestic.datagen.server.recipe;
 
 import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.common.recipe.OliveOilingRecipe;
+import io.github.pouffy.agrestic.common.recipe.VantaOilingRecipe;
 import io.github.pouffy.agrestic.core.data.BooleanConfigCondition;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.AgresticRecipeProvider;
 import io.github.pouffy.agrestic.datagen.server.recipe.builder.ShapelessNoReturnRecipeBuilder;
@@ -49,6 +50,14 @@ public class AgresticCraftingProvider extends AgresticRecipeProvider {
                                 .requirements(AdvancementRequirements.Strategy.OR)
                                 .addCriterion("has_olive_oil", has(AgresticItems.OLIVE_OIL_BOTTLE))
                                 .build(Agrestic.location("recipes/misc/special/olive_oiling")));
+
+        output.withConditions(new BooleanConfigCondition("vanta_oiling", true)).accept(Agrestic.location("special/vanta_oiling"), new VantaOilingRecipe(CraftingBookCategory.MISC),
+                output.advancement()
+                        .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(Agrestic.location("special/vanta_oiling")))
+                        .rewards(AdvancementRewards.Builder.recipe(Agrestic.location("special/vanta_oiling")))
+                        .requirements(AdvancementRequirements.Strategy.OR)
+                        .addCriterion("has_vanta_oil", has(AgresticItems.VANTA_OIL_BOTTLE))
+                        .build(Agrestic.location("recipes/misc/special/vanta_oiling")));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AgresticBlocks.CRUSHING_TUB)
                 .pattern("P P")

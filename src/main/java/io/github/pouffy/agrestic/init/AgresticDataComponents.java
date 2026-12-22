@@ -9,6 +9,7 @@ import io.github.pouffy.agrestic.Agrestic;
 import io.github.pouffy.agrestic.core.item.OliveOiled;
 import io.github.pouffy.agrestic.core.item.StoredFluidStack;
 import io.github.pouffy.agrestic.core.item.StoredItemStack;
+import io.github.pouffy.agrestic.core.item.VantaOiled;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -29,6 +30,7 @@ public class AgresticDataComponents {
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Float>> QUALITY = TYPES.register("quality", () -> DataComponentType.<Float>builder().persistent(Codec.FLOAT).networkSynchronized(ByteBufCodecs.FLOAT).build());
     public static final Supplier<DataComponentType<OliveOiled>> OLIVE_OILED = TYPES.register("olive_oiled", () -> DataComponentType.<OliveOiled>builder().persistent(OliveOiled.CODEC).networkSynchronized(OliveOiled.STREAM_CODEC).build());
+    public static final Supplier<DataComponentType<VantaOiled>> VANTA_OILED = TYPES.register("vanta_oiled", () -> DataComponentType.<VantaOiled>builder().persistent(VantaOiled.CODEC).networkSynchronized(VantaOiled.STREAM_CODEC).build());
 
     public static void init(IEventBus modEventBus) {
         TYPES.register(modEventBus);
